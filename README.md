@@ -57,6 +57,17 @@ Touch the painted music notes on the title screen. Every coloured line is a note
 
 Recordings stay on the phone.
 
+### The sound garden
+
+Tap the flower button in the song meadow. The button with the coloured lines goes back.
+
+- Tap anywhere to plant the chosen symbol as a flower. High up sounds high, low down sounds low. Up to 20 flowers.
+- Cara rolls up and falls through the garden like a pinball. Every flower she bumps plays its sound.
+- Touch the bottom left or bottom right to flip the two petals. If she falls through the middle, she comes back at the top.
+- Tap Cara to give her a push. Drag a flower to move it, or into the tray to remove it.
+- A flower that is bumped too often curls up for a moment, so she never gets stuck.
+- Tap the sponge and Cara washes away the next flowers she touches.
+
 ## The story house
 
 Touch the painted teacup on the title screen to play house. The tray has seven groups: dolls, animals, clothes, furniture, food and tea, emojis, and places. Swipe the lower row to see more. Tap something or pull it out to use it, and drag it back to put it away.
