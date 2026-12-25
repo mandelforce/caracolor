@@ -24,6 +24,8 @@ An animal that sits on a flower sings that flower's note. When the garden gets f
 
 After about eight minutes it gets dark, and the garden goes to sleep with a lullaby.
 
+The app always starts on the title screen. To get back there, hold the little house in the top left corner for 3 seconds. The garden, the painting and the song are kept.
+
 ## The painting table
 
 Touch the rainbow with the fingerprints on the title screen. You get a sheet of paper, seven pots of wet finger paint and a row of stickers.
