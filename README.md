@@ -40,7 +40,7 @@ Touch the rainbow with the fingerprints on the title screen. You get a sheet of 
 - Drag Cara the snail through the wet paint. She has no paint of her own, but she smears the colours into each other, and her shell takes the colour she crosses.
 - Hold Cara for 3 seconds to go back to the title. This also works in the garden, when she is resting.
 
-There is no music here, only the sound of paint. It is thick and creamy when wet, gets drier as the finger runs out, and follows how fast the finger moves.
+There is no music here, only the sound of paint. It is thick and creamy when wet, gets drier as the finger runs out.
 
 The last painting is kept on the phone.
 
