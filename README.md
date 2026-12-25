@@ -103,6 +103,17 @@ To stop small hands from leaving the app, turn on Guided Access under Settings, 
 
 On Android, open the page in Chrome and choose Add to Home screen in the menu. To keep the app on the screen, use app pinning in the security settings.
 
+## The photo booth
+
+Tap the camera with the smile at the painting table or at the exhibition. The phone asks once whether the app may use the camera.
+
+- The upper row has twelve live filters, each shown with the picture of this moment. With the big-nose filter, touch the picture to choose what grows.
+- The lower row has things to wear. Tap one or pull it onto the picture. Use two fingers to make it bigger or turn it. Drag it into the tray to take it off.
+- The red smile takes the photo. It hangs in the gallery straight away. The arrows switch between the front and back camera.
+- After the photo: the camera takes another one, the brush turns the photo into finger paint, and the scissors cut out a round sticker. The last eight stickers stay in the sticker row of the painting table and in the booth.
+- The camera is only on while the booth is open. Photos stay on the device.
+- Without permission, the red button opens the phone's own camera or photo library instead.
+
 ## Cara's exhibition
 
 Touch the painted picture frame on the title screen. A red ribbon hangs across the hall. Swipe or tap to cut it, and all the pets come to the party. They wear what they last wore in the story house or the garden. People from the story house come too.
