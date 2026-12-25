@@ -112,6 +112,7 @@ Touch the painted picture frame on the title screen. A red ribbon hangs across t
 - A painting goes on the wall when the page is turned. The one still on the table hangs there too.
 - The camera button in the aquarium and in the story house takes a picture for the wall.
 - Swipe along the wall. Tap a picture to see it big. There you can give it a heart, hold the arrow to send it to Photos or to someone, or hold the bin for 3 seconds to delete it.
+- The brush in the big picture puts a copy on the painting table. The paint is still wet and the stickers are loose. The original stays on the wall, and so does the painting that was on the table. Photos can be painted over too.
 - 40 pictures and 30 tunes fit in. After that the oldest one without a heart makes room.
 
 **The DJ desk**
