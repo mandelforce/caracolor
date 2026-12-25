@@ -18,7 +18,9 @@ Open the page and touch anywhere.
 | Drag | Move animals, put hats and sunglasses on them, feed them, or let them ride on the snail |
 | Hold for 3 seconds | Keep something, so it is never cleared. Hold again to set it free |
 
-Animals only eat what they like. After about eight minutes it gets dark, and the garden goes to sleep with a lullaby.
+Animals only eat what they like: the dog bones, the cat fish, the mouse cheese, the bunny carrots, the chicken corn, the frog flies, and the turtle and the snail lettuce. The others shake their heads.
+
+After about eight minutes it gets dark, and the garden goes to sleep with a lullaby.
 
 ## Put it on an iPhone, also for offline use
 
