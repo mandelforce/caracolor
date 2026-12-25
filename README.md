@@ -103,6 +103,27 @@ To stop small hands from leaving the app, turn on Guided Access under Settings, 
 
 On Android, open the page in Chrome and choose Add to Home screen in the menu. To keep the app on the screen, use app pinning in the security settings.
 
+## Cara's exhibition
+
+Touch the painted picture frame on the title screen. A red ribbon hangs across the hall. Swipe or tap to cut it, and all the pets come to the party. They wear what they last wore in the story house or the garden. People from the story house come too.
+
+**The gallery fills itself**
+
+- A painting goes on the wall when the page is turned. The one still on the table hangs there too.
+- The camera button in the aquarium and in the story house takes a picture for the wall.
+- Swipe along the wall. Tap a picture to see it big. There you can give it a heart, hold the arrow to send it to Photos or to someone, or hold the bin for 3 seconds to delete it.
+- 40 pictures and 30 tunes fit in. After that the oldest one without a heart makes room.
+
+**The DJ desk**
+
+- The records are the songs of the app, the child's own melodies and sound gardens, recorded voices, and a drum beat. Coloured records are the child's own.
+- Tap a record, or drag it onto a turntable. Two can play at once, and the slider mixes them.
+- Move a finger on a record to scratch. The sound follows the finger, forwards and backwards, and the guests dance with it.
+- Tap a playing record to stop it, tap again to start it.
+- Four buttons play a drum, a wood block, a spring and an animal.
+
+A melody or a sound garden becomes a record when the child leaves it, or when the sponge is used.
+
 ## Tablets
 
 On a bigger screen the animals grow a little, and most of the space becomes room to play. The melody has 12 or 16 steps instead of 8 or 12, the sound garden holds 32 flowers, the aquarium holds more fish, and ten fingers can play at once, so two children can share it. It works upright, sideways and in split screen. On a slow device the app lowers the sharpness by itself.
@@ -113,7 +134,7 @@ On a bigger screen the animals grow a little, and most of the space becomes room
 - `sw.js`: keeps a copy on the phone for offline use. Change the name in the first line with every update, or phones keep the old version
 - `manifest.json`, `icon*.png`, `logo.png`: name and pictures
 
-The drawing is saved only on the phone itself. Nothing is sent anywhere.
+Everything is saved only on the device itself, and nothing is sent anywhere. If the app is deleted, the gallery goes with it, so send the best pictures to Photos.
 
 ## Music
 
