@@ -49,7 +49,7 @@ The last painting is kept on the phone.
 Touch the painted music notes on the title screen. Every coloured line is a note, low at the bottom and high at the top. All notes fit together.
 
 - Choose an animal and tap a dot, or draw a line across the dots. Cara slides by and plays it, over and over.
-- Tap the button with the four coloured notes for more: 36 animals, voices, instruments and other things, each with its own sound. Tap one to hear it and put it in the tray, in the place that was chosen. Tap it again or tap the button to close.
+- Tap the button with the four coloured notes for more: 37 animals, voices, instruments and other things. Tap one to hear it and put it in the tray, in the place that was chosen. Tap it again or tap the button to close. The dice plays a different sound every time, always in tune. The crossed arrows fill the tray with eight new symbols.
 - Tap an animal again to remove it. Drag it to move it.
 - Hold a microphone and speak, up to 2.5 seconds. Let go, and your voice is an instrument that sings high and low.
 - Tap Cara to go faster, then to let her sleep, then to start again. Hold her for 3 seconds to go back to the title.
