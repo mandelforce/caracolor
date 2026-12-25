@@ -24,7 +24,7 @@ When a line touches the start or end of another line, they become one road: Cara
 
 After about eight minutes it gets dark, and the garden goes to sleep with a lullaby.
 
-The app always starts on the title screen. To get back there, hold the little house in the top right corner for 3 seconds. The garden, the painting and the song are kept.
+The app always starts on the title screen. To get back there, hold the little house in the top right corner for a second and a half. The garden, the painting and the song are kept.
 
 In the garden, animals can also live in the house. Drag one onto it and it moves in, hat and all. Tap the house and one comes out again. The first one in is the first one out.
 
@@ -64,7 +64,9 @@ Tap the flower button in the song meadow. The button with the coloured lines goe
 - Tap anywhere to plant the chosen symbol as a flower. High up sounds high, low down sounds low. Up to 20 flowers.
 - Cara rolls up and falls through the garden like a pinball. Every flower she bumps plays its sound.
 - Touch the bottom left or bottom right to flip the two petals. If she falls through the middle, she comes back at the top.
-- Tap Cara to give her a push. Drag a flower to move it, or into the tray to remove it.
+- Tap Cara to give her a push. Drag a flower to move it.
+- Drag a flower onto the house and it moves in. Tap the house and it goes back to its own place. The first one in is the first one out.
+- Drag a flower into the tray to delete it.
 - A flower that is bumped too often curls up for a moment, so she never gets stuck.
 - Tap the sponge and Cara washes away the next flowers she touches.
 
