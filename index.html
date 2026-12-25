@@ -14,9 +14,15 @@
 <link rel="apple-touch-icon" sizes="152x152" href="icon-152.png">
 <link rel="apple-touch-icon" sizes="167x167" href="icon-167.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<script>if(navigator.standalone===true)document.documentElement.className='app'</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;position:fixed;inset:0;width:100%;background:#bfe6c4;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+/* Installed on an iPhone or iPad: iOS 26 gives an upright app a page that is one status bar too short,
+   unless the page itself is as tall as the screen. So here the page is an ordinary tall page, not a fixed one. */
+html.app{position:static;inset:auto;overflow:visible;height:auto;min-height:min(100lvh,calc(100% + env(safe-area-inset-top)))}
+html.app body{position:static;inset:auto;overflow:visible;height:auto;min-height:0}
+html.app #c{position:fixed;left:0;top:0}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 </style>
 </head>
@@ -1588,14 +1594,15 @@ function scene(dt){
   g.globalAlpha=1;holding();
   if(N>.3){if(stars.length<26&&Math.random()<dt*3)stars.push({x:rnd(0,W),y:rnd(0,H*.6),r:rnd(.04,.1)*U,p:rnd(0,9),t:0});g.fillStyle='#fff3b8';for(const s of stars){s.t+=dt;g.globalAlpha=N*clamp(s.t)*(.45+.4*Math.sin(time*1.6+s.p));g.beginPath();g.arc(s.x,s.y,s.r*2.4,0,TAU);g.globalAlpha*=.25;g.fill();g.globalAlpha*=4;g.beginPath();g.arc(s.x,s.y,s.r,0,TAU);g.fill()}g.globalAlpha=N;const mx=W*.8,my=H*.11;g.fillStyle='#fff1b0';g.beginPath();g.arc(mx,my,U*.75,0,TAU);g.fill();g.fillStyle='#2c3269';g.beginPath();g.arc(mx-U*.32,my-U*.14,U*.64,0,TAU);g.fill();g.globalAlpha=1}
 }
-function fullH(){let h=innerHeight;if(navigator.standalone&&Math.min(screen.width,screen.height)<560&&innerWidth<h&&insets().t>0){const f=Math.max(screen.width,screen.height)-h;if(f>0&&f<=100)h+=f}return h}
-let PAD=false,Q=1;const fit=()=>{if(innerWidth&&(innerWidth!==W||fullH()!==H))size()};
+let PAD=false,Q=1;const fit=()=>{if(innerWidth&&(innerWidth!==W||innerHeight!==H))size()};
 function size(){
-  const w=innerWidth,h=fullH();if(!w||!h)return;for(const e of[document.documentElement,document.body,c]){e.style.height=h+'px';e.style.bottom='auto';if(e!==c)e.style.position=h>innerHeight?'relative':''}const kx=w/W,ky=h/H,first=W===1,oU=U;W=w;H=h;PAD=Math.min(W,H)>=560;D=Math.min(devicePixelRatio||1,2,Math.max(1.5,Math.sqrt(4.4e6/(W*H))))*Q;{const m=Math.min(W,H);U=m<=400?Math.max(34,m*.108):Math.min(78,43.2+(m-400)*.045)}c.width=W*D;c.height=H*D;ground();sprites();
+  const w=innerWidth,h=innerHeight;if(!w||!h)return;c.style.height=h+'px';c.style.bottom='auto';if(scrollY)scrollTo(0,0);const kx=w/W,ky=h/H,first=W===1,oU=U;W=w;H=h;PAD=Math.min(W,H)>=560;D=Math.min(devicePixelRatio||1,2,Math.max(1.5,Math.sqrt(4.4e6/(W*H))))*Q;{const m=Math.min(W,H);U=m<=400?Math.max(34,m*.108):Math.min(78,43.2+(m-400)*.045)}c.width=W*D;c.height=H*D;ground();sprites();
   if(!first){const m=(o)=>{o.x*=kx;o.y*=ky};for(const s of strokes){let l=0;s.p.forEach((p,i)=>{m(p);if(i)l+=Math.hypot(p.x-s.p[i-1].x,p.y-s.p[i-1].y);p.s=l});const r=l/(s.len||1);s.len=l;s.nf*=r;s.w=U*.62;s.f.forEach(f=>{m(f);f.s*=r})}stick.forEach(m);m(sn);if(sn.mode==='roll')sn.mode='ride'}
   else{sn.x=W*.5;sn.y=H*.56}
 }
-addEventListener('resize',size);addEventListener('pageshow',fit);addEventListener('orientationchange',()=>setTimeout(fit,400));for(const t of[60,400,1500])setTimeout(fit,t);
+addEventListener('resize',size);addEventListener('pageshow',fit);addEventListener('orientationchange',()=>setTimeout(fit,400));for(const t of[60,400,1500,3000])setTimeout(fit,t);setInterval(fit,700);
+const push=()=>{const e=document.documentElement;if(navigator.standalone!==true||insets().t<1)return;const full=innerWidth<innerHeight?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);if(innerHeight>=full-1)return;e.style.minHeight='calc(100lvh + 1px)';requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.minHeight='';if(scrollY)scrollTo(0,0);fit()}))};
+for(const t of[900,2200,4500])setTimeout(push,t);addEventListener('pageshow',()=>setTimeout(push,500));addEventListener('orientationchange',()=>setTimeout(push,900));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(push,600)});
 let last=0,auto=true,slowT=0;function coarser(){Q*=.78;size();for(const m of[paint,song,story,tank,expo,booth])if(m)m.W=0;if(tank)tank.U=0}function loop(t){requestAnimationFrame(loop);if(!auto||document.hidden)return;{const e=t-last;if(last&&e<250){slowT=e>42?slowT+e:Math.max(0,slowT-e*2);if(slowT>4000&&Q>.62&&!ttl){slowT=0;coarser()}}}const d=last?Math.min(.05,(t-last)/1000):.016;last=t;try{step(d)}catch(e){console.error(e)}}
 ttl={t:0};size();load();faceLoad();window.SNAIL={get B(){return booth},get FACES(){return FACES},wear:putOn,FILT,get E(){return expo},get gal(){return gal},discs,needle,pressing,press,get flash(){return flash},coarser:()=>coarser(),get D(){return D},get T(){return tank},TKI,TK,tkMake,tkHit,fall:d=>{time+=d;fall(d)},pPos,pSet,pNote,spread:()=>spread(),switchPlot:()=>switchPlot(),moreGrid:()=>moreGrid(),roll,get spr(){return spr},ALLM,vcache,get ax(){return ax},get pb(){return pb},get out(){return out},hitS,get H(){return story},all:()=>all(),CATS,mk,land,seat,travel,szOf,get den(){return den},homeAt,get M(){return song},VO,inst,get rec(){return rec},sponge(){guest={x:W*.6,y:H*.3,c:'#fff',p:1,sp:1}},get P(){return paint},btnAt,start:begin,get ttl(){return ttl},step,party,add(k,x,y){const q={x,y,k,t:1,b:0,play:4,dir:1};stick.push(q);return stick.length},soak,get now(){return time},slide(){slide=.001;slideD=1},go:(p)=>{place=p;sky.d=sky.p[p]},guests(){guest={x:W*.7,y:H*.3,c:'#ff6f8f',p:1};rain=5},set placeT(v){placeT=v},get m(){return{music,cur,place,slide,fast,R:sn.R,mode:sn.mode,hide:sn.hide,guest,rain}},set auto(v){auto=v},get s(){return{strokes,stick,fly,bits,sn,day,night,nightT,live}},set day(v){day=v}};requestAnimationFrame(loop);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
