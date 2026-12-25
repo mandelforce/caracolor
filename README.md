@@ -81,15 +81,16 @@ Touch the painted teacup on the title screen to play house. The tray has seven g
 
 ## The aquarium
 
-Touch the painted fish on the title screen. The upper row of the tray has swimmers, the lower row has a crab, things for the sand, and fish food.
+Touch the painted fish on the title screen. The tray has swimmers, things for the sand, and fish food.
 
 - Tap something to drop it in, or pull it out and place it. Things for the sand sink to the bottom.
 - Tap anyone to see what they do. The pufferfish blows up, the octopus changes colour, the clam shows its pearl, the chest opens, the castle lights up.
+- Neon fish come in threes, in four colours, and swim together as a shoal. Tap one and the whole shoal lights up.
 - Keep a finger in the water and the fish come to look.
 - Pull the food over the water to sprinkle it, or tap it. Fish, seahorses, octopuses and crabs eat flakes. The turtle nibbles the water plants. Two well-fed fish of one kind can have a little one.
 - Green algae slowly grow on the glass. Rub them away with a finger, or let Cara do it. She can be dragged too.
 - Now and then a bubble rises and plays a soft note when it reaches the top.
-- The moon turns the light off. Everyone slows down, Cara sleeps, and the jellyfish glow. The sun turns it on again.
+- The moon turns the light off. Everyone slows down, Cara sleeps, and the glowing starts: neon fish, the lantern fish, jellyfish, coral, water plants, the castle windows, and small lights on most of the others. The sun turns it on again.
 - Drag anything onto the house to store it, and tap the house to get it back. The first one in is the first one out. Drag it into the tray to remove it.
 
 ## Put it on an iPhone, also for offline use
