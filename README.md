@@ -20,7 +20,7 @@ Open the page and touch anywhere.
 
 Animals only eat what they like: the dog bones, the cat fish, the mouse cheese, the bunny carrots, the chicken corn, the frog flies, and the turtle and the snail lettuce. The others shake their heads.
 
-When a line touches the start or end of another line, they become one road: Cara slides on and the song continues where it was. An animal that sits on a flower sings that flower's note. When the garden gets full, a sponge floats by in a bubble. Tap it and Cara washes the older lines and some of the stickers away. Whatever was kept with a long press stays. Drag the sponge over an animal to wash that animal.
+When a line touches the start or end of another line, they become one road: Cara slides on and the song continues where it was. Close a line into a ring and it becomes a music box: Cara goes round and round, and flowers higher up sound higher. It stops when you tap her, drag her away or draw a new line. Drop her on a ring to start it again. A ring made of several lines goes round too, and plays a song. An animal that sits on a flower sings that flower's note. When the garden gets full, a sponge floats by in a bubble. Tap it and Cara washes the older lines and some of the stickers away. Whatever was kept with a long press stays. Drag the sponge over an animal to wash that animal.
 
 After about eight minutes it gets dark, and the garden goes to sleep with a lullaby.
 
