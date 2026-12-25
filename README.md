@@ -37,7 +37,7 @@ Touch the rainbow with the fingerprints on the title screen. You get a sheet of 
 - Touch a pot to change colour, or slide from the pot straight onto the paper.
 - A tap leaves a fingerprint. The paint smears, mixes (blue and yellow make green) and runs out on a long line.
 - Keep the finger on one spot and more and more paint runs out into a puddle.
-- Tap the bucket and it jumps onto the paper and spills the chosen colour. Drag it to choose the spot. Throw it and the splash flies further.
+- Tap the bucket to make it small, medium or large. Carry it onto the paper and let go to pour out the chosen colour. Swipe it quickly and the paint splashes forward, the way you swiped. A faster swipe throws further.
 - Tap the arrow under the camera to take one step back. A second arrow then goes forward again. Hold the arrow and slide to move through many steps. A clean sheet can be taken back too.
 - Tap a sticker or drag it onto the paper. Drag it back to the tray to remove it.
 - Tap the sponge. It flies to Cara, and for a few seconds she cleans the paper. Drag her, or let her find the fullest spots herself. Rub the sponge over a sticker to wash it.
