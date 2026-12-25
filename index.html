@@ -355,12 +355,17 @@ function paintBus(){if(pb||!ax)return pb;const R=ax.sampleRate,rn=Math.random,bu
   // one tiny air bubble in something thick: a short tone that slides up and dies
   const bubble=(d,p,f,t,rise,a)=>{const n=d.length,L=Math.min(n,t*6*R|0);let h=rn()*6;for(let k=0;k<L;k++){const u=k/(t*R);h+=TAU*f*(1+rise*.38*Math.min(1,u*.4))/R;d[(p+k)%n]+=Math.sin(h)*Math.exp(-u)*Math.min(1,k/(R*.0012))*a}};
   const bed=(d,c,a,m)=>{const n=d.length,w=new Float32Array(n).map(()=>rn()*2-1);let x=0,y=0;for(let r=0;r<2;r++)for(let i=0;i<n;i++){x+=c*(w[i]-x);y+=c*(x-y);if(r)d[i]+=y*a*m(i/n)}};
-  const wet=buf(5,(d,n)=>{bed(d,.13,1.5,u=>.55+.45*Math.sin(u*TAU*17+2*Math.sin(u*TAU*5)));for(let c=0;c<120;c++){const p=rn()*n,k=2+rn()*7|0;for(let i=0;i<k;i++)bubble(d,(p+rn()*.07*R)%n|0,300*2**(rn()*2.4),.005+rn()*.016,.3+rn()*1.5,.10+rn()**2*.5)}norm(d,.8)});
+  // thick paint being pushed along: soft noise through a slowly wandering, mouth-like filter, dragging a little unevenly
+  const smooth=(n,k)=>{const o=new Float32Array(n),m=k|0;let a=rn(),z=a,b=rn();for(let i=0;i<n;i++){const u=(i%m)/m;if(i&&i%m===0){a=b;b=i+2*m>n?z:rn()}o[i]=a+(b-a)*u*u*(3-2*u)}return o};
+  const cream=(d,n,f0,f1,q,a,M)=>{const F=smooth(n,R*.11),w=new Float32Array(n).map(()=>rn()*2-1);let lo=0,ba=0;for(let r=0;r<2;r++)for(let i=0;i<n;i++){const c=2*Math.sin(Math.PI*(f0+(f1-f0)*F[i])/R);lo+=c*ba;const h=w[i]-lo-q*ba;ba+=c*h;if(r)d[i]+=(ba*.75+lo*.5)*a*M[i]}};
+  const wet=buf(6,(d,n)=>{const S1=smooth(n,R*.16),S2=smooth(n,R*.034),M=S1.map((v,i)=>(.5+.5*v)*(.62+.38*S2[i]));cream(d,n,260,620,.75,1,M);cream(d,n,700,1500,.6,.34,M);for(let i=0;i<9;i++)bubble(d,rn()*n|0,260+rn()*380,.006+rn()*.008,.5,.10+rn()*.12);norm(d,.8)});
   const dry=buf(4,(d,n)=>{const w=new Float32Array(n).map(()=>rn()*2-1);let g=.5,t=.5,x=0;for(let i=0;i<n;i++){if(i%(R/260|0)===0)t=.15+rn()**2;g+=(t-g)*.02;x+=.55*(w[i]-x);d[i]=(w[i]-x*.9)*g}const f=R*.03|0;for(let i=0;i<f;i++){const k=i/f;d[i]=d[i]*k+d[n-f+i]*(1-k)}norm(d,.7)});
   const some=(n,s,f,p)=>Array.from({length:n},()=>buf(s,(d,m)=>{f(d,m);const e=Math.min(m,R*.02|0);for(let i=0;i<e;i++)d[m-1-i]*=i/e;norm(d,p)}));
-  const squelch=some(9,.17,d=>{for(let i=0,k=3+rn()*4|0;i<k;i++)bubble(d,rn()*.06*R|0,240*2**(rn()*2),.007+rn()*.014,.6+rn()*2,.3+rn()*.7)},.8);
-  const splat=some(6,.30,d=>{let h=0,x=0;for(let i=0;i<d.length;i++){const t=i/R;h+=TAU*(75+130*Math.exp(-t*38))/R;x+=.17*(rn()*2-1-x);d[i]+=Math.sin(h)*Math.exp(-t*26)*.7+x*2.6*Math.exp(-t*30)*Math.min(1,t*500)}for(let i=0;i<6;i++)bubble(d,(.02+rn()*.09)*R|0,280*2**(rn()*2.1),.006+rn()*.012,.5+rn()*1.6,.12+rn()*.3)},.85);
-  const lift=some(5,.14,d=>{let x=0;for(let i=0;i<d.length;i++){const t=i/R;x+=(.1+t*3)*(rn()*2-1-x);d[i]=x*.7*Math.exp(-t*46)*Math.min(1,t*160)}bubble(d,.012*R|0,330+rn()*160,.013,2.6,.9);bubble(d,.03*R|0,620+rn()*300,.007,2,.35)},.7);
+  // a fold in the paint: the same thick noise, opening like a mouth
+  const fold=(d,t0,T,f0,f1,q,a)=>{let lo=0,ba=0;const p=t0*R|0,L=T*R|0;for(let k=0;k<L&&p+k<d.length;k++){const u=k/L,c=2*Math.sin(Math.PI*(f0+(f1-f0)*u*u)/R),h=(rn()*2-1)-lo-q*ba;lo+=c*ba;ba+=c*h;d[p+k]+=ba*a*Math.sin(Math.PI*Math.sqrt(u))}};
+  const squelch=some(9,.24,d=>{fold(d,0,.10+rn()*.09,300+rn()*140,700+rn()*500,.34,1);if(rn()<.4)fold(d,.07+rn()*.05,.07,420,900,.4,.5)},.8);
+  const splat=some(6,.30,d=>{let h=0,x=0;for(let i=0;i<d.length;i++){const t=i/R;h+=TAU*(75+130*Math.exp(-t*38))/R;x+=.17*(rn()*2-1-x);d[i]+=Math.sin(h)*Math.exp(-t*26)*.7+x*2.6*Math.exp(-t*30)*Math.min(1,t*500)}fold(d,.02,.15,280+rn()*80,640+rn()*220,.42,.42)},.85);
+  const lift=some(5,.14,d=>{let x=0;for(let i=0;i<d.length;i++){const t=i/R;x+=(.1+t*3)*(rn()*2-1-x);d[i]=x*.7*Math.exp(-t*46)*Math.min(1,t*160)}fold(d,.004,.10,380+rn()*120,1250+rn()*500,.30,1.1)},.7);
   const peel=some(4,.26,d=>{let x=0;for(let i=0;i<d.length;i++){const t=i/d.length,w=rn()*2-1;x+=.3*(w-x);d[i]=(w-x)*Math.sin(t*Math.PI)**.7*(.35+.65*(Math.sin(t*170+Math.sin(t*47)*3)>.1?1:.1))}},.45);
   const slap=some(3,.12,d=>{let x=0,h=0;for(let i=0;i<d.length;i++){const t=i/R;x+=.42*(rn()*2-1-x);h+=TAU*(120+150*Math.exp(-t*70))/R;d[i]=x*1.4*Math.exp(-t*75)+Math.sin(h)*.5*Math.exp(-t*52)}},.7);
   const swish=some(2,.75,d=>{let x=0,y=0;for(let i=0;i<d.length;i++){const t=i/d.length,w=rn()*2-1;x+=(.12+.5*t)*(w-x);y+=.03*(x-y);d[i]=(x-y)*Math.sin(t*Math.PI)**1.5*(.7+.3*Math.sin(t*60+rn()))}},.5);
@@ -376,7 +381,7 @@ function squish(v,wet=1,big=0,x=W/2,dt=.016){const B=v>0?paintBus():pb;if(!B)ret
   set(B.w.v.gain,v<.02?0:e*(.10+.90*q)*q**.5*.85,up);set(B.w.s.playbackRate,(big?.62:.78)+v*.62,.05);set(B.w.k.frequency,(big?520:700)+v*2600+q*500,.04);
   set(B.d.v.gain,v<.02?0:e*(1-q)**1.3*.95+e*.05,up);set(B.d.s.playbackRate,(big?.7:.85)+v*.5,.05);set(B.d.k.frequency,1100+v*1600,.05);
   if(B.w.p.pan){const p=clamp(x/W*1.2-.6,-.6,.6);set(B.w.p.pan,p,.05);set(B.d.p.pan,p,.05)}
-  if(v>.05&&Math.random()<dt*(1.5+9*v)*q)hitS('squelch',(.10+.24*Math.random())*q,big?.7:1,x)}
+  if(v>.05&&Math.random()<dt*(.5+1.7*v)*q)hitS('squelch',(.07+.15*Math.random())*q,big?.7:1,x)}
 const wetOf=F=>{let m=0;for(const v of F.m)m+=v;return clamp(m/BN*1.05)},under=(S,x,y)=>{const i=(clamp(y|0,0,S.h-1))*S.w+clamp(x|0,0,S.w-1);return clamp(S.z[i]*1.3)};
 const splop=(p=1)=>{tone(190*p,{to:95*p,d:.10,v:.24});tone(620*p,{to:260*p,at:.02,d:.06,v:.07,w:'triangle'})},pat=()=>{tone(240,{to:150,d:.07,v:.2,w:'triangle'});tone(1300,{at:.01,to:700,d:.04,v:.05})};
 const onPaper=(x,y)=>{const a=paint.area;return x<a[2]&&y<paint.bot},cell=(x,y)=>[(x-paint.ox)/paint.s*paint.q,(y-paint.oy)/paint.s*paint.q],toPap=(x,y)=>[(x-paint.ox)/paint.s,(y-paint.oy)/paint.s],R0=()=>FR()/paint.s*paint.q;
