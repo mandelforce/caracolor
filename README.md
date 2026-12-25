@@ -24,7 +24,9 @@ An animal that sits on a flower sings that flower's note. When the garden gets f
 
 After about eight minutes it gets dark, and the garden goes to sleep with a lullaby.
 
-The app always starts on the title screen. To get back there, hold the little house in the top left corner for 3 seconds. The garden, the painting and the song are kept.
+The app always starts on the title screen. To get back there, hold the little house in the top right corner for 3 seconds. The garden, the painting and the song are kept.
+
+In the garden, animals can also live in the house. Drag one onto it and it moves in, hat and all. Tap the house and one comes out again. The first one in is the first one out.
 
 ## The painting table
 
