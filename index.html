@@ -71,7 +71,7 @@ const SONG={
 };
 const OWN={dog:'marcha',cat:'gato',turtle:'roda',frog:'sapo',chick:'galo'},LIST=['roda','gato','head','sapo','marcha'];
 let cur='head',nextSong=0,music=null,beat=0,fast=1,lastSong='',lastEnd=-99;
-function party(k){if(sn.mode==='ride'&&sn.st){if(sn.R&&sn.R.k===k)return;startSong(k);const n=sn.R.N-sn.R.i;sn.R.k=k;sn.R.i0-=sn.R.i;sn.R.i=0;sn.R.N=Math.max(n,SONG[k].e[0]);return}if(music&&music.k===k)return;startSong(k);music={k,i:0,t:.12}}
+function party(k){if(sn.mode==='ride'&&sn.st){if(sn.R&&sn.R.k===k)return;startSong(k);if(!sn.R){sn.cont={k,i:0,rev:sn.cont?sn.cont.rev:sn.s>1?1:0};return}const n=sn.R.N-sn.R.i;sn.R.k=k;sn.R.i0-=sn.R.i;sn.R.i=0;sn.R.N=Math.max(n,SONG[k].e[0]);return}if(music&&music.k===k)return;startSong(k);music={k,i:0,t:.12}}
 function startSong(k){fast=k===lastSong&&time-lastEnd<25?Math.min(1.5,fast+.14):1;lastSong=cur=k}
 function sequencer(dt){
   if(music){music.t-=dt;if(music.t<=0){const S=SONG[music.k],q=S.n[music.i];if(!q){music=null;lastEnd=time;twinkle();for(const z of stick)z.b=1;sn.hap=1.2;return}const d=q[1]*S.b/fast;sing(q[0],.19*(1-night*.7),d);music.i++;music.t+=d;sn.sq=.5;nod()}}
