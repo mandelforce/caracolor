@@ -325,7 +325,7 @@ function table(){ // where everything lies
   P.blobs=INK.map(k=>{const z=Math.ceil(P.pr*2.3*D),q=Sheet(z,z,1);blob(q,k,z/2,z/2,z*.41);shade(q);return q.cv});for(const k in stk)delete stk[k]}
 function fresh(){const P=paint,a=P.area;if(!P.cx){P.cx=a[2]*.76;P.cy=a[3]-U*.55}P.cw=a[2];P.ch=a[3];P.q=Math.min(1.6,Math.sqrt(1.05e6/(P.cw*P.ch)));P.S=Sheet(P.cw*P.q|0,P.ch*P.q|0);dirty(P.S,0,0,P.S.w,P.S.h);P.st=[];P.used=0}
 function openPaint(){
-  paint={t:0,in:0,tray:[],next:0,col:4,st:[],foot:foot(),dir:0,go:0,soap:0,al:{},fl:new Map(),cw:1,ch:1,S:null,sq:0,wob:[],turn:0};table();fresh();table();ttl=null;live.clear();save();
+  paintBus();  paint={t:0,in:0,tray:[],next:0,col:4,st:[],foot:foot(),dir:0,go:0,soap:0,al:{},fl:new Map(),cw:1,ch:1,S:null,sq:0,wob:[],turn:0};table();fresh();table();ttl=null;live.clear();save();
   store('get').then(d=>{if(!d||!paint||paint.used||!d.w)return;const P=paint,S=Sheet(d.w,d.h),n=d.w*d.h;for(let i=0;i<n;i++){S.z[i]=d.z[i]/170;S.r[i]=d.r[i]/60;S.g[i]=d.g[i]/60;S.b[i]=d.b[i]/60}dirty(S,0,0,S.w,S.h);P.S=S;P.cw=d.cw;P.ch=d.ch;P.q=d.q;P.st=(d.st||[]).filter(s=>s.k==='heart2'||spr[s.k]).map(s=>({...s,b:0}));P.col=d.col|0;if(d.cx){P.cx=d.cx;P.cy=d.cy}P.used=1;table()}).catch(()=>{})}
 // Cara has no paint of her own. Her foot drags along whatever is wet, and her shell takes the colour
 function foot(){const F=tip([.1,.1,.1]);F.m.fill(.03);for(let j=0;j<BN;j++)F.s[j]=.85+.3*F.s[j]*.6;F.soft=1;return F}
