@@ -1,6 +1,6 @@
 <p align="center"><img src="logo.png" alt="Caracolor" width="520"></p>
 
-A finger painting and sound toy for toddlers, made for a phone.
+A finger painting and sound toy for toddlers, made for phones and tablets.
 
 A finger leaves a thick, colourful line. Flowers pop up along it, and a snail slides over the line and plays the flowers as a tune. A short tap plants an animal or a toy. There are no menus, no ads, and nothing to win or lose.
 
@@ -93,19 +93,25 @@ Touch the painted fish on the title screen. The tray has swimmers, things for th
 - The moon turns the light off. Everyone slows down, Cara sleeps, and the glowing starts: neon fish, the lantern fish, jellyfish, coral, water plants, the castle windows, and small lights on most of the others. The sun turns it on again.
 - Drag anything onto the house to store it, and tap the house to get it back. The first one in is the first one out. Drag it into the tray to remove it.
 
-## Put it on an iPhone, also for offline use
+## Put it on an iPhone or iPad, also for offline use
 
 1. Open the page in Safari.
 2. Tap Share, then Add to Home Screen.
 3. Open it once from the home screen while connected. After that it also works without a connection.
 
-To stop small hands from leaving the app, turn on Guided Access under Settings, Accessibility. Then triple-click the side button while the app is open.
+To stop small hands from leaving the app, turn on Guided Access under Settings, Accessibility. Then triple-click the side button while the app is open. On an iPad that is the top button, or the home button on older models.
+
+On Android, open the page in Chrome and choose Add to Home screen in the menu. To keep the app on the screen, use app pinning in the security settings.
+
+## Tablets
+
+On a bigger screen the animals grow a little, and most of the space becomes room to play. The melody has 12 or 16 steps instead of 8 or 12, the sound garden holds 32 flowers, the aquarium holds more fish, and ten fingers can play at once, so two children can share it. It works upright, sideways and in split screen. On a slow device the app lowers the sharpness by itself.
 
 ## Files
 
 - `index.html`: the whole app, with no libraries and no build step
 - `sw.js`: keeps a copy on the phone for offline use. Change the name in the first line with every update, or phones keep the old version
-- `manifest.json`, `icon.png`, `logo.png`: name and pictures
+- `manifest.json`, `icon*.png`, `logo.png`: name and pictures
 
 The drawing is saved only on the phone itself. Nothing is sent anywhere.
 
