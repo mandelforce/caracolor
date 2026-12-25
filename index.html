@@ -951,6 +951,7 @@ function toys(dt){
     for(const z of stick)if(z!==q&&!z.dead&&WEAR[z.k]&&z.k!=='dog'&&!(z.b>.2)&&Math.hypot(z.x-q.x,z.y-q.y)<U*1.1)z.b=.9}
 }
 function animals(dt){
+  for(const z of stick)if(!z.dead&&!z.ride&&!z.grab&&!z.hop)z.x=clamp(z.x,U*.5,W-U*.5);
   toys(dt);
   for(let i=stick.length-1;i>=0;i--){const z=stick[i];if(z.bub){z.bub+=dt;z.y-=U*1.25*dt;z.x+=Math.sin(time*2+z.y*.02)*U*.35*dt;if(z.y<-U*1.6)stick.splice(i,1)}}
   for(const z of stick)if(z.hop){const h=z.hop;h.t+=dt/.7;const k=ss(h.t);z.x=lerp(h.x,h.X,k);z.y=lerp(h.y,h.Y,k)-Math.sin(k*Math.PI)*U*.8;if(h.t>=1){z.hop=null;z.b=1;pat()}}
