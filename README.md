@@ -2,7 +2,7 @@
 
 A finger painting and sound toy for toddlers, made for a phone.
 
-A finger leaves a thick, colourful line. Flowers pop up along it, and a snail slides over the line and plays the flowers as a tune. A short tap plants an animal or a toy. There are no buttons, no menus, no ads, and nothing to win or lose.
+A finger leaves a thick, colourful line. Flowers pop up along it, and a snail slides over the line and plays the flowers as a tune. A short tap plants an animal or a toy. There are no menus, no ads, and nothing to win or lose.
 
 ## Play
 
@@ -21,6 +21,18 @@ Open the page and touch anywhere.
 Animals only eat what they like: the dog bones, the cat fish, the mouse cheese, the bunny carrots, the chicken corn, the frog flies, and the turtle and the snail lettuce. The others shake their heads.
 
 After about eight minutes it gets dark, and the garden goes to sleep with a lullaby.
+
+## The painting table
+
+Touch the rainbow with the fingerprints on the title screen. You get a sheet of paper, seven pots of wet finger paint and a row of stickers.
+
+- Touch a pot to change colour, or slide from the pot straight onto the paper.
+- A tap leaves a fingerprint. The paint smears, mixes (blue and yellow make green) and runs out on a long line.
+- Tap a sticker or drag it onto the paper. Drag it back to the tray to remove it.
+- Hold the page corner for 3 seconds for a clean sheet.
+- Hold the snail for 3 seconds to go back to the title. This also works in the garden, when the snail is resting.
+
+The last painting is kept on the phone.
 
 ## Put it on an iPhone, also for offline use
 
