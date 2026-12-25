@@ -54,6 +54,15 @@ Touch the painted music notes on the title screen. Every coloured line is a note
 
 Recordings stay on the phone.
 
+## The story house
+
+Touch the painted teacup on the title screen to play house. The tray has seven groups: dolls, animals, clothes, furniture, food and tea, emojis, and places. Swipe the lower row to see more. Tap something or pull it out to use it, and drag it back to put it away.
+
+- **Dress up:** drop clothes, hats, scarves and glasses on dolls and animals. A good shake takes them off.
+- **Play:** dolls and animals sit on chairs, sleep in beds, take a bath, drink tea and eat. The teapot fills empty cups. Animals still eat only what they like, but everybody likes cake.
+- **Talk:** drop an emoji on someone and it appears in a speech bubble, up to three at a time.
+- **Go places:** living room, kitchen, bedroom, playroom, kindergarten, garden, street, beach and snow. Dolls and animals come along with what they wear and hold. Everything else waits in its own place.
+
 ## Put it on an iPhone, also for offline use
 
 1. Open the page in Safari.
