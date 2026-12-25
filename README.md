@@ -30,7 +30,8 @@ Touch the rainbow with the fingerprints on the title screen. You get a sheet of 
 - A tap leaves a fingerprint. The paint smears, mixes (blue and yellow make green) and runs out on a long line.
 - Tap a sticker or drag it onto the paper. Drag it back to the tray to remove it.
 - Hold the page corner for 3 seconds for a clean sheet.
-- Hold the snail for 3 seconds to go back to the title. This also works in the garden, when the snail is resting.
+- Drag Cara the snail through the wet paint. She has no paint of her own, but she smears the colours into each other, and her shell takes the colour she crosses.
+- Hold Cara for 3 seconds to go back to the title. This also works in the garden, when she is resting.
 
 The last painting is kept on the phone.
 
