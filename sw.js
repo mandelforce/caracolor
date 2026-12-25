@@ -1,4 +1,4 @@
-const N='caracolor-35',F=['./','index.html','manifest.json','icon.png','icon-192.png','icon-180.png','icon-167.png','icon-152.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+const N='caracolor-36',F=['./','index.html','manifest.json','icon.png','icon-192.png','icon-180.png','icon-167.png','icon-152.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==N).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});

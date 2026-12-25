@@ -16,7 +16,7 @@ Open the page and touch anywhere.
 | Tap a line | It changes colour |
 | Start a line on a flower | The line takes the colour of the flower |
 | Drag | Move animals, put hats and sunglasses on them, feed them, or let them ride on the snail |
-| Hold for 3 seconds | Keep something, so it is never cleared. Hold again to set it free |
+| Hold for a second and a half | Keep something, so it is never cleared. Hold again to set it free |
 
 Animals only eat what they like: the dog bones, the cat fish, the mouse cheese, the bunny carrots, the chicken corn, the frog flies, and the turtle and the snail lettuce. The others shake their heads.
 
@@ -28,19 +28,24 @@ The app always starts on the title screen. To get back there, hold the little ho
 
 In the garden, animals can also live in the house. Drag one onto it and it moves in, hat and all. Tap the house and one comes out again. The first one in is the first one out.
 
+The garden has three places: the meadow, the beach and the snow. The round button in the top left corner shows the next one; tap it to go there. Each place keeps its own lines while the app is open. The places also change by themselves after a few minutes, or when Cara wanders off the edge.
+
 ## The painting table
 
 Touch the rainbow with the fingerprints on the title screen. You get a sheet of paper, seven pots of wet finger paint and a row of stickers.
 
 - Touch a pot to change colour, or slide from the pot straight onto the paper.
 - A tap leaves a fingerprint. The paint smears, mixes (blue and yellow make green) and runs out on a long line.
+- Keep the finger on one spot and more and more paint runs out into a puddle.
+- Tap the bucket and it jumps onto the paper and spills the chosen colour. Drag it to choose the spot. Throw it and the splash flies further.
+- Tap the arrow under the camera to take one step back. A second arrow then goes forward again. Hold the arrow and slide to move through many steps. A clean sheet can be taken back too.
 - Tap a sticker or drag it onto the paper. Drag it back to the tray to remove it.
 - Tap the sponge. It flies to Cara, and for a few seconds she cleans the paper. Drag her, or let her find the fullest spots herself. Rub the sponge over a sticker to wash it.
-- Hold the page corner for 3 seconds for a clean sheet.
+- Hold the page corner for a second and a half for a clean sheet.
 - Drag Cara the snail through the wet paint. She has no paint of her own, but she smears the colours into each other, and her shell takes the colour she crosses.
-- Hold Cara for 3 seconds to go back to the title. This also works in the garden, when she is resting.
+- Hold Cara for a second and a half to go back to the title. This also works in the garden, when she is resting.
 
-There is no music here, only the sound of paint. It is thick and creamy when wet, gets drier as the finger runs out.
+There is no music here, only the quiet sound of paint, and only while the finger moves.
 
 The last painting is kept on the phone.
 
@@ -52,8 +57,9 @@ Touch the painted music notes on the title screen. Every coloured line is a note
 - Tap the button with the four coloured notes for more: 37 animals, voices, instruments and other things. Tap one to hear it and put it in the tray, in the place that was chosen. Tap it again or tap the button to close. The dice plays a different sound every time, always in tune. The crossed arrows fill the tray with eight new symbols.
 - Tap an animal again to remove it. Drag it to move it.
 - Hold a microphone and speak, up to 2.5 seconds. Let go, and your voice is an instrument that sings high and low.
-- Tap Cara to go faster, then to let her sleep, then to start again. Hold her for 3 seconds to go back to the title.
+- Tap Cara to go faster, then to let her sleep, then to start again. Hold her for a second and a half to go back to the title.
 - Tap the sponge and Cara washes the song away on her next round.
+- The two arrows go a step back and forward, here and in the sound garden.
 
 Recordings stay on the phone.
 
@@ -122,7 +128,7 @@ Touch the painted picture frame on the title screen. A red ribbon hangs across t
 
 - A painting goes on the wall when the page is turned. The one still on the table hangs there too.
 - The camera button in the aquarium and in the story house takes a picture for the wall.
-- Swipe along the wall. Tap a picture to see it big. There you can give it a heart, hold the arrow to send it to Photos or to someone, or hold the bin for 3 seconds to delete it.
+- Swipe along the wall. Tap a picture to see it big. There you can give it a heart, hold the arrow to send it to Photos or to someone, or hold the bin for a second and a half to delete it.
 - The brush in the big picture puts a copy on the painting table. The paint is still wet and the stickers are loose. The original stays on the wall, and so does the painting that was on the table. Photos can be painted over too.
 - 40 pictures and 30 tunes fit in. After that the oldest one without a heart makes room.
 
