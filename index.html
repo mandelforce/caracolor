@@ -364,7 +364,6 @@ function paintBus(){if(pb||!ax)return pb;const R=ax.sampleRate,rn=Math.random,bu
   // a fold in the paint: the same thick noise, opening like a mouth
   const fold=(d,t0,T,f0,f1,q,a)=>{let lo=0,ba=0;const p=t0*R|0,L=T*R|0;for(let k=0;k<L&&p+k<d.length;k++){const u=k/L,c=2*Math.sin(Math.PI*(f0+(f1-f0)*u*u)/R),h=(rn()*2-1)-lo-q*ba;lo+=c*ba;ba+=c*h;d[p+k]+=ba*a*Math.sin(Math.PI*Math.sqrt(u))}};
   const squelch=some(9,.24,d=>{fold(d,0,.13+rn()*.09,260+rn()*80,330+rn()*110,.7,1)},.8);
-  const splat=some(6,.30,d=>{let h=0,x=0;for(let i=0;i<d.length;i++){const t=i/R;h+=TAU*(75+130*Math.exp(-t*38))/R;x+=.07*(rn()*2-1-x);d[i]+=Math.sin(h)*Math.exp(-t*26)*.7+x*3.6*Math.exp(-t*30)*Math.min(1,t*500)}fold(d,.02,.16,240+rn()*60,330+rn()*80,.7,.4)},.85);
   const lift=some(5,.14,d=>{let x=0;for(let i=0;i<d.length;i++){const t=i/R;x+=.06*(rn()*2-1-x);d[i]=x*.7*Math.exp(-t*46)*Math.min(1,t*160)}fold(d,.004,.10,300+rn()*60,420+rn()*90,.7,1)},.7);
   const peel=some(4,.26,d=>{let x=0;for(let i=0;i<d.length;i++){const t=i/d.length,w=rn()*2-1;x+=.3*(w-x);d[i]=(w-x)*Math.sin(t*Math.PI)**.7*(.35+.65*(Math.sin(t*170+Math.sin(t*47)*3)>.1?1:.1))}},.45);
   const slap=some(3,.12,d=>{let x=0,h=0;for(let i=0;i<d.length;i++){const t=i/R;x+=.16*(rn()*2-1-x);h+=TAU*(120+150*Math.exp(-t*70))/R;d[i]=x*1.4*Math.exp(-t*75)+Math.sin(h)*.5*Math.exp(-t*52)}},.7);
@@ -372,12 +371,12 @@ function paintBus(){if(pb||!ax)return pb;const R=ax.sampleRate,rn=Math.random,bu
   const bus=ax.createGain(),cp=ax.createDynamicsCompressor();bus.gain.value=1.1;cp.threshold.value=-14;cp.ratio.value=5;const soft=ax.createBiquadFilter(),soft2=ax.createBiquadFilter();for(const f of[soft,soft2]){f.type='lowpass';f.frequency.value=1500;f.Q.value=.5}bus.connect(soft);soft.connect(soft2);soft2.connect(cp);cp.connect(ax.destination);
   const pan=()=>ax.createStereoPanner?ax.createStereoPanner():ax.createGain();
   const loop=(b,type,f,q)=>{const s=ax.createBufferSource(),k=ax.createBiquadFilter(),v=ax.createGain(),p=pan();s.buffer=b;s.loop=true;k.type=type;k.frequency.value=f;k.Q.value=q;v.gain.value=0;s.connect(k);k.connect(v);v.connect(p);p.connect(bus);s.start();return{s,k,v,p}};
-  return pb={bus,end:cp,pan,squelch,splat,lift,peel,slap,swish,w:loop(wet,'lowpass',1200,.6),d:loop(dry,'bandpass',800,.8)}}
+  return pb={bus,end:cp,pan,squelch,lift,peel,slap,swish,w:loop(wet,'lowpass',1200,.6),d:loop(dry,'bandpass',800,.8)}}
 function hitS(k,v=1,r=1,x=W/2,at=0){const P=paintBus();if(!P||v<=.01)return;const L=P[k],s=ax.createBufferSource(),g1=ax.createGain(),p=P.pan();s.buffer=L[Math.random()*L.length|0];s.playbackRate.value=r*rnd(.9,1.12);g1.gain.value=v;if(p.pan)p.pan.value=clamp(x/W*1.2-.6,-.6,.6);s.connect(g1);g1.connect(p);p.connect(P.bus);s.start(ax.currentTime+at)}
 // how the finger moves: d in finger widths, wet 0 to 1, big for Cara's foot
 function feel(d,wet,big,x){const P=paint;P.sd=(P.sd||0)+d;P.sw=wet;P.sb=big;P.sx=x}
 function squish(v,wet=1,big=0,x=W/2,dt=.016){const B=v>0?paintBus():pb;if(!B)return;const t=ax.currentTime,e=v**.5,q=clamp(wet);
-  const set=(p,a,c)=>p.setTargetAtTime(a,t,c),up=v>.02?.07:.13;
+  const set=(p,a,c)=>p.setTargetAtTime(a,t,c),up=v>.02?.10:.13;
   set(B.w.v.gain,v<.02?0:e*(.10+.90*q)*q**.5*.85,up);set(B.w.s.playbackRate,big?.8:1,.1);set(B.w.k.frequency,(big?480:620)+v*260,.2);
   set(B.d.v.gain,v<.02?0:e*(1-q)**1.3*.95,up);set(B.d.s.playbackRate,big?.8:1,.1);
   if(B.w.p.pan){const p=clamp(x/W*1.2-.6,-.6,.6);set(B.w.p.pan,p,.05);set(B.d.p.pan,p,.05)}
@@ -385,13 +384,13 @@ function squish(v,wet=1,big=0,x=W/2,dt=.016){const B=v>0?paintBus():pb;if(!B)ret
 const wetOf=F=>{let m=0;for(const v of F.m)m+=v;return clamp(m/BN*1.05)},under=(S,x,y)=>{const i=(clamp(y|0,0,S.h-1))*S.w+clamp(x|0,0,S.w-1);return clamp(S.z[i]*1.3)};
 const splop=(p=1)=>{tone(190*p,{to:95*p,d:.10,v:.24});tone(620*p,{to:260*p,at:.02,d:.06,v:.07,w:'triangle'})},pat=()=>{tone(240,{to:150,d:.07,v:.2,w:'triangle'});tone(1300,{at:.01,to:700,d:.04,v:.05})};
 const onPaper=(x,y)=>{const a=paint.area;return x<a[2]&&y<paint.bot},cell=(x,y)=>[(x-paint.ox)/paint.s*paint.q,(y-paint.oy)/paint.s*paint.q],toPap=(x,y)=>[(x-paint.ox)/paint.s,(y-paint.oy)/paint.s],R0=()=>FR()/paint.s*paint.q;
-function lay(l,x,y){const P=paint,c=cell(x,y);l.k='paint';l.F=tip(INK[P.col]);l.cx=c[0];l.cy=c[1];l.R=R0()*rnd(.94,1.08);l.nd=0;print(P.S,l.F,c[0],c[1],l.R,rnd(-.4,.4));hitS('splat',.55+.35*under(P.S,l.cx,l.cy),rnd(.95,1.1),x);later()}
+function lay(l,x,y){const P=paint,c=cell(x,y);l.k='paint';l.F=tip(INK[P.col]);l.cx=c[0];l.cy=c[1];l.R=R0()*rnd(.94,1.08);l.nd=0;print(P.S,l.F,c[0],c[1],l.R,rnd(-.4,.4));later()}
 function pDown(e){const P=paint,[x,y]=XY(e);if(P.turn||P.in<.15)return;if(P.fl.has(e.pointerId))pUp(e);if(P.fl.size>4)return;const l={x,y,x0:x,y0:y,t:time,k:''};P.fl.set(e.pointerId,l);
   {const[a,b]=toPap(x,y);if(Math.hypot(a-P.cx,b-(P.cy-U*.65))<U*1.1){l.k='home';l.ox=P.cx-a;l.oy=P.cy-b;return}}
   if(Math.hypot(x-P.leaf[0],y-P.leaf[1])<U*1.05){l.k='leaf';P.lw=1;hitS('peel',.35,.8,x);return}
   if(Math.hypot(x-P.sponge[0],y-P.sponge[1])<U*.72){l.k='sponge';P.pw=1;for(let i=0;i<3;i++)hitS('squelch',.3,1.35,x,i*.06);return}
   if(!onPaper(x,y)){let b=-1,m=1e9,sl=0;P.pots.forEach((p,i)=>{const d=Math.hypot(x-p[0],y-p[1]);if(d<m){m=d;b=i}});P.slots.forEach((p,i)=>{const d=Math.hypot(x-p[0],y-p[1]);if(d<m){m=d;b=i;sl=1}});
-    if(sl){l.k='new';l.i=b;P.wob[10+b]=1;hitS('peel',.22,1.5,x)}else{l.k='pot';P.col=b;P.wob[b]=1;hitS('splat',.75,.82,x);hitS('squelch',.4,.8,x,.05)}return}
+    if(sl){l.k='new';l.i=b;P.wob[10+b]=1;hitS('peel',.22,1.5,x)}else{l.k='pot';P.col=b;P.wob[b]=1;hitS('squelch',.4,.8,x)}return}
   const[a,b]=toPap(x,y);for(let i=P.st.length-1;i>=0;i--){const s=P.st[i];if(Math.hypot(a-s.x,b-s.y)<U*.95&&!s.g){if(s.bub){s.bub=0;popS()}l.k='st';l.s=s;s.g=1;s.lift=0;l.ox=s.x-a;l.oy=s.y-b;P.st.splice(i,1);P.st.push(s);return}}
   lay(l,x,y)}
 function pMove(e){const P=paint,l=P.fl.get(e.pointerId);if(!l)return;const E=e.getCoalescedEvents?e.getCoalescedEvents():[e];
