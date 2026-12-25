@@ -20,6 +20,8 @@ Open the page and touch anywhere.
 
 Animals only eat what they like: the dog bones, the cat fish, the mouse cheese, the bunny carrots, the chicken corn, the frog flies, and the turtle and the snail lettuce. The others shake their heads.
 
+An animal that sits on a flower sings that flower's note. When the garden gets full, a sponge floats by in a bubble. Tap it and Cara washes the older lines and some of the stickers away. Whatever was kept with a long press stays. Drag the sponge over an animal to wash that animal.
+
 After about eight minutes it gets dark, and the garden goes to sleep with a lullaby.
 
 ## The painting table
@@ -29,11 +31,24 @@ Touch the rainbow with the fingerprints on the title screen. You get a sheet of 
 - Touch a pot to change colour, or slide from the pot straight onto the paper.
 - A tap leaves a fingerprint. The paint smears, mixes (blue and yellow make green) and runs out on a long line.
 - Tap a sticker or drag it onto the paper. Drag it back to the tray to remove it.
+- Tap the sponge. It flies to Cara, and for a few seconds she cleans the paper. Drag her, or let her find the fullest spots herself. Rub the sponge over a sticker to wash it.
 - Hold the page corner for 3 seconds for a clean sheet.
 - Drag Cara the snail through the wet paint. She has no paint of her own, but she smears the colours into each other, and her shell takes the colour she crosses.
 - Hold Cara for 3 seconds to go back to the title. This also works in the garden, when she is resting.
 
 The last painting is kept on the phone.
+
+## The song meadow
+
+Touch the painted music notes on the title screen. Every coloured line is a note, low at the bottom and high at the top. All notes fit together.
+
+- Choose an animal and tap a dot, or draw a line across the dots. Cara slides by and plays it, over and over.
+- Tap an animal again to remove it. Drag it to move it.
+- Hold a microphone and speak, up to 2.5 seconds. Let go, and your voice is an instrument that sings high and low.
+- Tap Cara to go faster, then to let her sleep, then to start again. Hold her for 3 seconds to go back to the title.
+- Tap the sponge and Cara washes the song away on her next round.
+
+Recordings stay on the phone.
 
 ## Put it on an iPhone, also for offline use
 
