@@ -107,7 +107,7 @@ Touch the little house on the title screen to play house. The tray has seven gro
 
 - **Dress up:** drop clothes, hats, scarves and glasses on dolls and animals. A good shake takes them off.
 - **Play:** dolls and animals sit on chairs, sleep in beds, take a bath, drink tea and eat. The teapot fills empty cups. Animals still eat only what they like, but everybody likes cake.
-- **Talk:** drop an emoji on someone and it appears in a speech bubble, up to three at a time.
+- **Talk:** drop an emoji on someone and it appears in a speech bubble. Anything else from the tray can go into a bubble too: tea, food, toys, clothes, furniture, dolls and animals. Drop it right on the bubble, which swells to show that it will catch it. Up to four things fit, and the bubble grows with them. A fifth one pushes out the oldest: emojis pop, everything else drops back into the room. Pull a thing out to use it again. For a bubble without an emoji, take an empty one from the emoji group.
 - **Go places:** living room, kitchen, bedroom, playroom, kindergarten, garden, street, beach and snow. Dolls and animals come along with what they wear and hold. Everything else waits in its own place.
 
 ## The aquarium
