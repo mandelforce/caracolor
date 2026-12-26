@@ -82,10 +82,12 @@ Touch the piano with the chicken on the title screen. It has eight coloured keys
 
 - The next note on the sheet glows, and so does its key. Play it and Cara slides on to the next one. There is no hurry, and any other key just sounds. A note with a tail is a long one: hold the key and it keeps sounding.
 - Tap the big blue button to hear the song. The keys go down by themselves. The tail of a long note fills up while it sounds. Tap it again to stop.
+- The bunny next to the blue button means normal speed. Tap it and it becomes a turtle: the song plays slowly, in the same tune. This works in the middle of a song too.
 - The two small sheets on the white bar show the song before and the song after. Swiping the sheet works too. The shortest and easiest songs come first, the long ones last.
 - The lower row chooses the sound: piano, soft electric piano (the star), harp, guitar, organ (the cloud), recorder, accordion, or the animals, with a different one on every key. Tablets also have a singing voice.
 - Slide a finger over the keys to play them all. Several fingers can play at once.
 - The sheet with Cara's shell is empty. It writes down whatever is played, up to 48 notes, and the blue button plays it back. The sponge washes it clean.
+- Tap the heart to keep a melody of three notes or more. It gets a pink sheet with a friend of its own, a frog or a kitten for example, and hangs just before the empty sheet. It can be played along like any other song. Twelve fit. To delete one, hold the sponge in its corner for a second and a half.
 - Tap a note on the sheet to hear it. Tap the animal in the picture and it answers.
 
 ## The garden drums
