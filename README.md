@@ -76,6 +76,18 @@ Tap the flower button in the song meadow. The button with the coloured lines goe
 - A flower that is bumped too often curls up for a moment, so she never gets stuck.
 - Tap the sponge and Cara washes away the next flowers she touches.
 
+## The animal piano
+
+Touch the painted piano on the title screen. It has eight coloured keys and five black ones, and song sheets with coloured notes. A note has the same colour as its key.
+
+- The next note on the sheet glows, and so does its key. Play it and Cara slides on to the next one. There is no hurry, and any other key just sounds. A note with a tail is a long one.
+- Tap the big blue button to hear the song. The keys go down by themselves. Tap it again to stop.
+- The two small sheets on the white bar show the song before and the song after. Swiping the sheet works too. Easy songs come first.
+- The lower row chooses who sings: the piano, one animal, or all of them together, with a different animal on every key.
+- Slide a finger over the keys to play them all. Several fingers can play at once.
+- The sheet with Cara's shell is empty. It writes down whatever is played, up to 48 notes, and the blue button plays it back. The sponge washes it clean.
+- Tap a note on the sheet to hear it. Tap the animal in the picture and it answers.
+
 ## The story house
 
 Touch the painted teacup on the title screen to play house. The tray has seven groups: dolls, animals, clothes, furniture, food and tea, emojis, and places. Swipe the lower row to see more. Tap something or pull it out to use it, and drag it back to put it away.
@@ -155,5 +167,7 @@ On a bigger screen the animals grow a little, and most of the space becomes room
 Everything is saved only on the device itself, and nothing is sent anywhere. If the app is deleted, the gallery goes with it, so send the best pictures to Photos.
 
 ## Music
+
+The piano plays "Mary had a little lamb", "Alle meine Entchen", "Twinkle, twinkle, little star", "Old MacDonald", "Frère Jacques", Beethoven's "Ode to joy" and three of the Brazilian songs below. All of them are old enough to be free for everyone.
 
 "Head, Shoulders, Knees and Toes" and the Brazilian songs "Atirei o pau no gato", "Ciranda, cirandinha", "O sapo não lava o pé" and "Marcha soldado" are traditional. The chicken's polka was written for this app.
