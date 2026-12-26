@@ -257,7 +257,7 @@ function titleStep(dt){
   g.setTransform(D,0,0,D,0,0);g.globalAlpha=1;g.drawImage(sky.d,0,0,W,H);
   trail(ttl.s);for(const f of ttl.s.f){f.t+=dt;f.b=Math.max(0,f.b-dt*1.7);put(kindOf(f),f.x,f.y,Math.sin(time*1.3+f.x)*.08+f.r,pop(f.t*2.2)*f.z)}
   ttl.L.forEach((l,i)=>letter(l,i,clamp((ttl.t-.35-i*.24)/.55)));
-  drawBtn();{const I=insets();g.fillStyle='#00000038';g.font='600 10px ui-rounded,system-ui,sans-serif';g.textAlign='left';g.fillText('41',I.l+10,H-Math.max(7,I.b*.45))}const rd=sn.rd;sn.rd=null;drawSnail();sn.rd=rd;specks(dt)}
+  drawBtn();{const I=insets();g.fillStyle='#00000038';g.font='600 10px ui-rounded,system-ui,sans-serif';g.textAlign='left';g.fillText('44',I.l+10,H-Math.max(7,I.b*.45))}const rd=sn.rd;sn.rd=null;drawSnail();sn.rd=rd;specks(dt)}
 function begin(){if(!ttl||ttl.out)return;ttl.out=.001;sn.w=null;sn.t=0;sn.hap=1.4;idle=0;
   ttl.L&&ttl.L.forEach((l,i)=>{pluck(i,.15,.001+i*.055);fly.push({x:l.x+l.w/2,y:l.y-ttl.S*.5,d:.15+i*.05,t:0,k:i%4,p:i,vx:rnd(-.6,.6)*U,vy:-rnd(1.1,1.9)*U})});
   if(ttl.s&&ttl.s.len>U*2&&strokes.filter(s=>!s.dead).length<5){strokes.push(ttl.s);sn.q=ttl.s}}
@@ -353,7 +353,7 @@ function creep(l,x,y){const P=paint,a=clamp(x,U*.9,P.cw-U*.9),b=clamp(y,U*1.5,P.
   if(v[3]>12){const c=[0,1,2].map(i=>Math.exp(-v[i]/v[3])),hi=Math.max(...c),lo=Math.min(...c),o=P.ink||[9,9,9];if((hi-lo>.52&&hi>.6||lo>.85)&&Math.hypot(c[0]-o[0],c[1]-o[1],c[2]-o[2])>.3&&time-(P.sk||0)>.5){P.sk=time;P.ink=c;soak('#'+c.map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join(''));sn.sq=.8;hitS('squelch',.4,.7,sn.x)}}
   later()}
 function closePaint(){keepSheet();shotPaint(1);squish(0);paint=null;toTitle()}
-function toTitle(){sn.sleep=0;sn.lp=null;toCara=null;sn.job=null;guest=null;live.clear();ttl={t:0};music=null;sn.mode='idle';sn.R=null;sn.q=null;sn.st=null;sn.hide=0;sn.grab=0;sn.a=0;sn.face=sn.fx=1}
+function toTitle(){if(night>0||dawn){night=nightT=dawn=day=0;stars=[]}sn.sleep=0;sn.lp=null;toCara=null;sn.job=null;guest=null;live.clear();ttl={t:0};music=null;sn.mode='idle';sn.R=null;sn.q=null;sn.st=null;sn.hide=0;sn.grab=0;sn.a=0;sn.face=sn.fx=1}
 // the painting is kept on the phone, in the browser's own store
 let dbp=null;
 function store(op,v,key='sheet'){dbp=dbp||new Promise((ok,no)=>{const r=indexedDB.open('caracolor',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});return dbp.then(d=>new Promise((ok,no)=>{const t=d.transaction('k',op==='get'?'readonly':'readwrite').objectStore('k'),r=op==='get'?t.get(key):t.put(v,key);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))}
@@ -1739,7 +1739,8 @@ const onBtn=(x,y)=>Array.from({length:NB},(_,i)=>i).find(i=>{const[a,b]=btnAt(i)
 const XY=e=>[e.clientX,e.clientY];
 addEventListener('pointerdown',e=>{e.preventDefault();audio();full();idle=0;{const[x,y]=XY(e);if(onHome(x,y)){hm={id:e.pointerId,t:time};if(paint)hitS('slap',.3,1.2);else pluck(5,.1);return}}if(paint){pDown(e);return}if(song){sDown(e);return}if(story){hDown(e);return}if(tank){tkDown(e);return}if(expo){exDown(e);return}if(pno){pnDown(e);return}if(drums){drDown(e);return}if(booth){bDown(e);return}const[x,y]=XY(e);if(slide)return;if(ttl&&!ttl.out&&ttl.L){const b=onBtn(x,y);if(b>=0){splop();if(b)[0,2,4,7].forEach((n,i)=>pluck(n,.13,.001+i*.06));[openPaint,openSong,openStory,openTank,openExpo,openBooth,openPno,openDrums][b]();return}}begin();
   if(!ttl&&night<.5){const q=placeAt();if(Math.hypot(x-q[0],y-q[1])<U*.76){nextPlace();return}}
-  if(night>.95&&nightT>40)dawn=1;
+  if(!ttl&&night>.4&&!dawn){const[a,b]=moonAt();if(Math.hypot(x-a,y-b)<U*1.15){wakeUp();return}}
+  if(night>.95&&nightT>8)wakeUp();
   if(live.has(e.pointerId))up(e);if(live.size>(PAD?9:5))return;const l={x0:x,y0:y,x,y,t:time,s:null};live.set(e.pointerId,l);
   if(guest&&Math.hypot(x-guest.x,y-guest.y)<U*1.6){if(guest.sp)l.gs=1;return}
   const w=wornAt(x,y);l.z=stickAt(x,y);if(w&&(!l.z||w.d<Math.hypot(x-l.z.x,y-l.z.y))){l.w=w;l.z=null;return}if(l.z){l.z.hop=null;if(l.z.bub){l.z.bub=0;l.z.y=clamp(l.z.y,U*1.4,H-U);popS();suds(x,y,8)}l.z.to=null;l.z.vx=l.z.vy=0;l.ox=l.z.x-x;l.oy=l.z.y-y;return}
@@ -1772,7 +1773,7 @@ addEventListener('pagehide',()=>{save();keepPno();keepTank();keepSheet()});
 
 // ---------- keep the picture if the page is closed by accident ----------
 function save(){if(paint&&!paint.S)return;try{const r=v=>Math.round(v*1000)/1000;localStorage.setItem('snail-garden',JSON.stringify({ts:ttl?0:Date.now(),pm:paint?1:song?2:0,day:Math.min(day,PLAY-30),c:nextCol,w:place,s:strokes.filter(s=>!s.dead).map(s=>({c:s.c,k:s.pin||0,l:s.loop||0,p:s.p.filter((_,i)=>i%2==0||i==s.p.length-1).map(p=>[r(p.x/W),r(p.y/H)])})),k:stick.filter(q=>!q.dead).map(q=>[r(q.x/W),r(q.y/H),q.k,q.pin||0,q.h||0,q.g||0,q.u||0,q.ride||0]),dn:den.map(d=>[d.k,d.h,d.g,d.u,d.pin]),n:[sn.h||0,sn.g||0,sn.u||0,sn.c??-1,sn.cols]}))}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem('snail-garden'));if(!d)return;day=d.day||0;place=(d.w|0)%3;sky.d=sky.p[place];nextCol=d.c||0;for(const q of d.s||[]){const s={p:[],f:[],c:q.c%PAL.length,len:0,nf:U*.5,w:U*.62};for(const p of q.p)addPoint(s,p[0]*W,p[1]*H);s.pin=q.k||0;s.loop=q.l||0;if(s.p.length>1)strokes.push(s)}stick=(d.k||[]).filter(q=>KIND.includes(q[2])).map(q=>({x:q[0]*W,y:q[1]*H,k:q[2],pin:q[3]||0,h:spr[q[4]]?q[4]:0,g:spr[q[5]]?q[5]:0,u:spr[q[6]]?q[6]:0,ride:q[7]||0,t:0,b:0,play:2,dir:1}));const r1=stick.filter(q=>q.ride);r1.forEach(q=>q.ride=0);if(r1[0]){r1[0].ride=1;sn.rd=r1[0]}den=(d.dn||[]).filter(q=>KIND.includes(q[0])&&WEAR[q[0]]).map(q=>({k:q[0],h:spr[q[1]]?q[1]:0,g:spr[q[2]]?q[2]:0,u:spr[q[3]]?q[3]:0,pin:q[4]||0}));if(d.n){[sn.h,sn.g,sn.u]=d.n;const cc=i=>typeof i==='string'?/^#[0-9a-f]{6}$/.test(i)?i:0:i%8;if(d.n[3]!==-1&&d.n[3]!=null)sn.c=cc(d.n[3]);sn.cols=(d.n[4]||[]).map(cc).slice(-9)}stick.n=stick.length-1;bits=[]}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem('snail-garden'));if(!d)return;day=d.day<PLAY-30?d.day:0;place=(d.w|0)%3;sky.d=sky.p[place];nextCol=d.c||0;for(const q of d.s||[]){const s={p:[],f:[],c:q.c%PAL.length,len:0,nf:U*.5,w:U*.62};for(const p of q.p)addPoint(s,p[0]*W,p[1]*H);s.pin=q.k||0;s.loop=q.l||0;if(s.p.length>1)strokes.push(s)}stick=(d.k||[]).filter(q=>KIND.includes(q[2])).map(q=>({x:q[0]*W,y:q[1]*H,k:q[2],pin:q[3]||0,h:spr[q[4]]?q[4]:0,g:spr[q[5]]?q[5]:0,u:spr[q[6]]?q[6]:0,ride:q[7]||0,t:0,b:0,play:2,dir:1}));const r1=stick.filter(q=>q.ride);r1.forEach(q=>q.ride=0);if(r1[0]){r1[0].ride=1;sn.rd=r1[0]}den=(d.dn||[]).filter(q=>KIND.includes(q[0])&&WEAR[q[0]]).map(q=>({k:q[0],h:spr[q[1]]?q[1]:0,g:spr[q[2]]?q[2]:0,u:spr[q[3]]?q[3]:0,pin:q[4]||0}));if(d.n){[sn.h,sn.g,sn.u]=d.n;const cc=i=>typeof i==='string'?/^#[0-9a-f]{6}$/.test(i)?i:0:i%8;if(d.n[3]!==-1&&d.n[3]!=null)sn.c=cc(d.n[3]);sn.cols=(d.n[4]||[]).map(cc).slice(-9)}stick.n=stick.length-1;bits=[]}catch(e){}}
 
 // ---------- the snail ----------
 const nextRide=()=>{const g2=[...new Set(stick.filter(z=>!z.dead&&OWN[z.k]).map(z=>OWN[z.k]))];if(music)return music.k;return g2.length&&Math.random()<.5?pick(g2):LIST[nextSong++%LIST.length]};
@@ -1904,6 +1905,11 @@ function animals(dt){
   const um=[];if(drops.length){for(const o of[sn,...stick])if(!o.dead){if(o.u&&o.up)um.push(o.up);if(o.k==='umb')um.push({x:o.x,y:o.y-U*.6})}}
   for(let i=drops.length-1;i>=0;i--){const q=drops[i];q.y+=U*13*dt;const m=um.find(m=>Math.abs(q.x-m.x)<U*1.05&&q.y>m.y-U*.5&&q.y<m.y+U*.3);if(m){drops.splice(i,1);puff(q.x,m.y-U*.4,'#bfe8ff',2,.7);pluck(rnd(5,10),.07);continue}if(q.y>q.e){drops.splice(i,1);puff(q.x,q.e,'#bfe8ff',2,.6);let hit=null;for(const s of strokes)if(!s.dead)for(const f of s.f)if(Math.hypot(f.x-q.x,f.y-q.e)<U)hit=f;if(hit){hit.b=1;pluck(noteAt(hit.y),.10)}}}
 }
+// ---------- the moon hangs beside the little house. A tap on it brings the morning, and so does any touch once it has been dark for a while ----------
+const moonAt=()=>{const p=homeAt();return[p.x-U*2.3,p.y+U*.1]};
+function wakeUp(){if(dawn)return;dawn=1;const[x,y]=moonAt();puff(x,y,'#fff1b0',14,1.3);[0,2,4,7].forEach((n,i)=>pluck(n,.11,.001+i*.09))}
+function drawMoon(N){const[x,y]=moonAt(),a=2.55,d=U*.42,r=U*.75,q=Math.acos(d/2/r),z=1+Math.sin(time*2.2)*.05;g.save();g.translate(x,y);g.scale(z,z);g.fillStyle='#fff1b0';for(const[k,v]of[[1.45,.10],[1.2,.14]]){g.globalAlpha=N*v;g.beginPath();g.arc(0,0,r*k,0,TAU);g.fill()}
+  g.globalAlpha=N;g.rotate(a+Math.PI+Math.sin(time*1.1)*.07);g.beginPath();g.arc(0,0,r,-(Math.PI-q),Math.PI-q);g.arc(-d,0,r,q,-q,true);g.closePath();g.fill();g.restore();g.globalAlpha=1}
 // ---------- lullaby, only at night ----------
 const LUL=[4,-1,5,-1,4,-1,2,-1,3,-1,4,-1,2,-1,-1,-1,2,-1,3,-1,2,-1,0,-1,1,-1,2,-1,0,-1,-1,-1];
 function lullaby(dt){if(night<.7)return;lull-=dt;if(lull<0){lull=.62;const i=lullaby.i=((lullaby.i??-1)+1)%32,n=LUL[i];const v=.07*clamp(1.500-nightT/200);if(v>.002){if(n>=0)tone(hz(60+SC[n]),{v,d:2,a:.03});if(i%8==0)tone(hz(48+[0,-3,5,7][i>>3]),{v:v*.8,d:4.500,a:.4})}}}
@@ -1986,7 +1992,7 @@ function scene(dt){
   for(let i=fly.length-1;i>=0;i--){const b=fly[i];if((b.d-=dt)>0)continue;b.t+=dt;b.x+=(b.vx+Math.sin(b.t*2.4+b.p)*U*1.1)*dt;b.y+=b.vy*dt;if(b.y<-U*2||b.t>18){fly.splice(i,1);continue}const w=.35+.65*Math.abs(Math.sin(b.t*9+b.p)),k=pop(b.t*2)*1.25;put('w'+b.k,b.x,b.y,.2,k*w,k);put('w'+b.k,b.x,b.y,-.2,-k*w,k);g.strokeStyle='#5a4038';g.lineWidth=U*.07;g.lineCap='round';g.beginPath();g.moveTo(b.x,b.y-U*.17);g.lineTo(b.x,b.y+U*.2);g.stroke()}
   specks(dt);if(ttl)titleOut(dt);
   g.globalAlpha=1;holding();
-  if(N>.3){if(stars.length<26&&Math.random()<dt*3)stars.push({x:rnd(0,W),y:rnd(0,H*.6),r:rnd(.04,.1)*U,p:rnd(0,9),t:0});g.fillStyle='#fff3b8';for(const s of stars){s.t+=dt;g.globalAlpha=N*clamp(s.t)*(.45+.4*Math.sin(time*1.6+s.p));g.beginPath();g.arc(s.x,s.y,s.r*2.4,0,TAU);g.globalAlpha*=.25;g.fill();g.globalAlpha*=4;g.beginPath();g.arc(s.x,s.y,s.r,0,TAU);g.fill()}g.globalAlpha=N;const mx=W*.8,my=H*.11;g.fillStyle='#fff1b0';g.beginPath();g.arc(mx,my,U*.75,0,TAU);g.fill();g.fillStyle='#2c3269';g.beginPath();g.arc(mx-U*.32,my-U*.14,U*.64,0,TAU);g.fill();g.globalAlpha=1}
+  if(N>.3){if(stars.length<26&&Math.random()<dt*3)stars.push({x:rnd(0,W),y:rnd(0,H*.6),r:rnd(.04,.1)*U,p:rnd(0,9),t:0});g.fillStyle='#fff3b8';for(const s of stars){s.t+=dt;g.globalAlpha=N*clamp(s.t)*(.45+.4*Math.sin(time*1.6+s.p));g.beginPath();g.arc(s.x,s.y,s.r*2.4,0,TAU);g.globalAlpha*=.25;g.fill();g.globalAlpha*=4;g.beginPath();g.arc(s.x,s.y,s.r,0,TAU);g.fill()}drawMoon(N)}
 }
 let PAD=false,Q=1;const fit=()=>{if(innerWidth&&(innerWidth!==W||innerHeight!==H))size()};
 function size(){
