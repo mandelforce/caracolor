@@ -1886,7 +1886,7 @@ function uCommit(){const m=uM(),A=m.ub;if(!A)return;m.ub=null;const B=uSnap(),H=
   else if(tank){const t=[];for(const o of new Set([...A.o.keys(),...B.o.keys()])){const a=A.o.get(o),b=B.o.get(o);if(!a||!b||o.mv)t.push([o,a,b])}if(t.length||A.hs.length!==B.hs.length)e=[{t,hs:A.hs},{t,hs:B.hs}]}
   else if(A.w!==B.w||A.q.some((v,i)=>v!==B.q[i]))e=[A,B];
   if(e){H.un.push(e);if(H.un.length>60)H.un.shift();H.re=[]}}
-function uSet(v,d){if(story){story.rooms[story.room]=thaw(JSON.parse(v.j));for(const o of all())if(o.k.startsWith('e:'))emo(o.k);keepStory()}
+function uSet(v,d){if(story){story.rooms[story.room]=thaw(JSON.parse(v.j));for(const o of all())if(o.k.startsWith('e:'))emo(o.k);repack();keepStory()}
   else if(tank){const T=tank;for(const[o,a,b]of v.t){const p=d<0?a:b,i=T.o.indexOf(o);if(!p){if(i>=0){T.o.splice(i,1);puff(o.x,o.y,'#ffffff',7)}continue}if(i<0){T.o.push(o);o.r=1}Object.assign(o,{x:p[0]*T.w,y:p[1]*T.h,g:0,vx:0,vy:0,nt:1,set:0});o.tx=o.x;o.ty=o.y;tkClamp(o)}T.hs=v.hs.slice();keepTank()}
   else{const M=drums;M.seq=v.q.slice();if(M.who!==v.w)M.in=0;M.who=v.w;M.lit=M.seq.map(()=>.6);keepDrums()}}
 function uHop(d){const m=uM();if(m.fl.size)return false;if(drums){toCara=null;drums.soap=0}uCommit();const A=d<0?m.hi.un:m.hi.re,B=d<0?m.hi.re:m.hi.un,e=A.pop();if(!e)return false;B.push(e);uSet(e[d<0?0:1],d);return true}
