@@ -80,10 +80,10 @@ Tap the flower button in the song meadow. The button with the coloured lines goe
 
 Touch the painted piano on the title screen. It has eight coloured keys and five black ones, and song sheets with coloured notes. A note has the same colour as its key.
 
-- The next note on the sheet glows, and so does its key. Play it and Cara slides on to the next one. There is no hurry, and any other key just sounds. A note with a tail is a long one.
-- Tap the big blue button to hear the song. The keys go down by themselves. Tap it again to stop.
-- The two small sheets on the white bar show the song before and the song after. Swiping the sheet works too. Easy songs come first.
-- The lower row chooses who sings: the piano, one animal, or all of them together, with a different animal on every key.
+- The next note on the sheet glows, and so does its key. Play it and Cara slides on to the next one. There is no hurry, and any other key just sounds. A note with a tail is a long one: hold the key and it keeps sounding.
+- Tap the big blue button to hear the song. The keys go down by themselves. The tail of a long note fills up while it sounds. Tap it again to stop.
+- The two small sheets on the white bar show the song before and the song after. Swiping the sheet works too. The shortest and easiest songs come first, the long ones last.
+- The lower row chooses the sound: piano, soft electric piano (the star), harp, guitar, organ (the cloud), recorder, accordion, or the animals, with a different one on every key. Tablets also have a singing voice.
 - Slide a finger over the keys to play them all. Several fingers can play at once.
 - The sheet with Cara's shell is empty. It writes down whatever is played, up to 48 notes, and the blue button plays it back. The sponge washes it clean.
 - Tap a note on the sheet to hear it. Tap the animal in the picture and it answers.
@@ -175,12 +175,13 @@ On a bigger screen the animals grow a little, and most of the space becomes room
 
 - `index.html`: the whole app, with no libraries and no build step
 - `sw.js`: keeps a copy on the phone for offline use. Change the name in the first line with every update, or phones keep the old version
+- `sounds/`: the recorded instruments of the piano, with their licence
 - `manifest.json`, `icon*.png`, `logo.png`: name and pictures
 
 Everything is saved only on the device itself, and nothing is sent anywhere. If the app is deleted, the gallery goes with it, so send the best pictures to Photos.
 
 ## Music
 
-The piano plays "Mary had a little lamb", "Alle meine Entchen", "Twinkle, twinkle, little star", "Old MacDonald", "Frère Jacques", Beethoven's "Ode to joy" and three of the Brazilian songs below. All of them are old enough to be free for everyone.
+The piano plays "Au clair de la lune", "Hot cross buns", "Mary had a little lamb", "Alle meine Entchen", "Old MacDonald", "Marcha soldado", Beethoven's "Ode to joy", "Frère Jacques", "Atirei o pau no gato" and "Twinkle, twinkle, little star". All of them are old enough to be free for everyone.
 
 "Head, Shoulders, Knees and Toes" and the Brazilian songs "Atirei o pau no gato", "Ciranda, cirandinha", "O sapo não lava o pé" and "Marcha soldado" are traditional. The chicken's polka was written for this app.
