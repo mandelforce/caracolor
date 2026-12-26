@@ -33,7 +33,7 @@ The arrow under the little house takes one step back. After that a second arrow 
 
 When the garden gets full, a sponge floats by in a bubble. Tap it and Cara washes the older lines and some of the stickers away. Whatever was kept with a long press stays. Drag the sponge over an animal to wash that animal.
 
-After about eight minutes it gets dark, and the garden goes to sleep with a lullaby.
+After about eight minutes it gets dark, and the garden goes to sleep with a lullaby. Tap the moon next to the little house and it is morning again. Once it has been fully dark for a few seconds, a touch anywhere does the same. If nobody touches the screen, it stays night. Opening the garden again always starts in daylight.
 
 The app always starts on the title screen. To get back there, hold the little house in the top right corner for a second and a half. The garden, the painting and the song are kept.
 
