@@ -2,7 +2,7 @@
 
 A finger painting and sound toy for toddlers, made for phones and tablets.
 
-A finger leaves a thick, colourful line. Flowers pop up along it, and a snail slides over the line and plays the flowers as a tune. A short tap plants an animal or a toy. There are no menus, no ads, and nothing to win or lose.
+A finger leaves a thick, colourful line. Flowers pop up along it, and a snail slides over the line and plays the flowers as a tune. A short tap plants an animal or a toy. There are no ads, and nothing to win or lose.
 
 ## Play
 
@@ -20,7 +20,16 @@ Open the page and touch anywhere.
 
 Animals only eat what they like: the dog bones, the cat fish, the mouse cheese, the bunny carrots, the chicken corn, the frog flies, and the turtle and the snail lettuce. The others shake their heads.
 
-When a line touches the start or end of another line, they become one road: Cara slides on and the song continues where it was. Close a line into a ring and it becomes a music box: Cara goes round and round, and flowers higher up sound higher. It stops when you tap her, drag her away or draw a new line. Drop her on a ring to start it again. A ring made of several lines goes round too, and plays a song. An animal that sits on a flower sings that flower's note. When the garden gets full, a sponge floats by in a bubble. Tap it and Cara washes the older lines and some of the stickers away. Whatever was kept with a long press stays. Drag the sponge over an animal to wash that animal.
+When a line touches the start or end of another line, they become one road: Cara slides on and the song continues where it was. Close a line into a ring and it becomes a music box: Cara goes round and round, and flowers higher up sound higher. It stops when you tap her, drag her away or draw a new line. Drop her on a ring to start it again. A ring made of several lines goes round too, and plays a song. An animal that sits on a flower sings that flower's note. The tray at the bottom (on the right when the phone lies on its side) always has these things ready:
+
+- **Sponge:** tap it and Cara washes the older lines and some of the stickers away. Pull it out to wash an animal or to rub a line away.
+- **Colours:** choose one and every line gets it. The three little lines mean a new colour for each line. A tap on a line gives it the chosen colour.
+- **Animals, food, and toys and hats:** tap one or pull it out. Drag it back into the tray to put it away.
+- **Moon and sun:** make it night or day.
+
+The arrow under the little house takes one step back. After that a second arrow goes forward again. Hold an arrow and slide to move through many steps.
+
+When the garden gets full, a sponge floats by in a bubble. Tap it and Cara washes the older lines and some of the stickers away. Whatever was kept with a long press stays. Drag the sponge over an animal to wash that animal.
 
 After about eight minutes it gets dark, and the garden goes to sleep with a lullaby.
 
@@ -38,7 +47,7 @@ Touch the rainbow with the fingerprints on the title screen. You get a sheet of 
 - A tap leaves a fingerprint. The paint smears, mixes (blue and yellow make green) and runs out on a long line.
 - Keep the finger on one spot and more and more paint runs out into a puddle.
 - Tap the bucket to make it small, medium or large. Carry it onto the paper and let go to pour out the chosen colour. Swipe it quickly and the paint splashes forward, the way you swiped. A faster swipe throws further.
-- Tap the arrow under the camera to take one step back. A second arrow then goes forward again. Hold the arrow and slide to move through many steps. A clean sheet can be taken back too.
+- Tap the arrow under the little house to take one step back. A second arrow then goes forward again. Hold the arrow and slide to move through many steps. A clean sheet can be taken back too.
 - Tap a sticker or drag it onto the paper. Drag it back to the tray to remove it.
 - Tap the sponge. It flies to Cara, and for a few seconds she cleans the paper. Drag her, or let her find the fullest spots herself. Rub the sponge over a sticker to wash it.
 - Hold the page corner for a second and a half for a clean sheet.
@@ -59,7 +68,7 @@ Touch the music note with the dog and the frog on the title screen. Every colour
 - Hold a microphone and speak, up to 2.5 seconds. Let go, and your voice is an instrument that sings high and low.
 - Tap Cara to go faster, then to let her sleep, then to start again. Hold her for a second and a half to go back to the title.
 - Tap the sponge and Cara washes the song away on her next round.
-- The two arrows go a step back and forward, here and in the sound garden.
+- The two arrows under the little house go a step back and forward, here and in the sound garden.
 
 Recordings stay on the phone.
 
@@ -98,6 +107,7 @@ Touch the drums on the title screen. Four smiling drums, two flowers that ring l
 - Make your own beat: play a drum, then tap a dot to put it there. Tap the dot again to take it away.
 - Tap Cara to go faster, then to let her sleep, then to start again. The sponge washes the line clean.
 - Four sets of sounds: drums, animals, the kitchen and water.
+- The two arrows under the little house go a step back and forward in the beat.
 
 The last beat is kept on the device.
 
@@ -108,6 +118,7 @@ Touch the little house on the title screen to play house. The tray has seven gro
 - **Dress up:** drop clothes, hats, scarves and glasses on dolls and animals. A good shake takes them off.
 - **Play:** dolls and animals sit on chairs, sleep in beds, take a bath, drink tea and eat. The teapot fills empty cups. Animals still eat only what they like, but everybody likes cake.
 - **Talk:** drop an emoji on someone and it appears in a speech bubble, up to three at a time.
+- **Step back:** the two arrows under the little house go a step back and forward in the room you are in.
 - **Go places:** living room, kitchen, bedroom, playroom, kindergarten, garden, street, beach and snow. Dolls and animals come along with what they wear and hold. Everything else waits in its own place.
 
 ## The aquarium
@@ -122,6 +133,7 @@ Touch the fish bowl on the title screen. The tray has swimmers, things for the s
 - Green algae slowly grow on the glass. Rub them away with a finger, or let Cara do it. She can be dragged too.
 - Now and then a bubble rises and plays a soft note when it reaches the top.
 - The moon turns the light off. Everyone slows down, Cara sleeps, and the glowing starts: neon fish, the lantern fish, jellyfish, coral, water plants, the castle windows, and small lights on most of the others. The sun turns it on again.
+- The two arrows under the little house go a step back and forward: things dropped in, moved, stored or removed.
 - Drag anything onto the house to store it, and tap the house to get it back. The first one in is the first one out. Drag it into the tray to remove it.
 
 ## Put it on an iPhone or iPad, also for offline use
