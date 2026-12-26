@@ -1,4 +1,4 @@
-The nine recordings in this folder are single notes. The piano comes from the Fluid (R3) GM SoundFont, the others from MuseScore_General, which is based on it.
+The eight recordings in this folder are single notes. The piano comes from the Fluid (R3) GM SoundFont, the others from MuseScore_General, which is based on it.
 They were cut, evened out in loudness and saved as MP3 for this app.
 
 MuseScore_General_HQ SoundFont (MIT, parts PD or CC0):

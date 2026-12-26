@@ -1448,7 +1448,7 @@ function boothStep(dt){time+=dt;const B=booth;if(B.W!==W||B.H!==H||B.U!==U)layBo
 // ---------- the animal piano: eight coloured keys, animals that sing, and song sheets with coloured notes ----------
 let pno=null;
 const KC=['#ff5a63','#ff9a3c','#ffd23f','#7fce55','#2fc1ae','#4a86ea','#ff78b4','#ff5a63'],KD=['#d93a4a','#de7818','#e0ab10','#5aaa35','#14998a','#2c62c2','#e0508f','#d93a4a'],WK=[0,2,4,5,7,9,11,12],BK=[[1,0],[3,1],[6,3],[8,4],[10,5]]; // black keys: half tones above C, and the white key to their left
-const ZOO=['cow','dog','sheep','frog','duck','owl','cat','chicky'],PV=['piano','star','xylo','bell','uke','flute','accord','zoo'],PV2=['piano','star','xylo','bell','uke','harp','steel','flute','accord','zoo'];
+const ZOO=['cow','dog','sheep','frog','duck','owl','cat','chicky'],PV=['piano','star','harp','uke','cloud','flute','accord','zoo'],PV2=['piano','star','harp','uke','cloud','flute','accord','d0','zoo'];
 const deg=m=>{const i=WK.indexOf(m);return i>=0?i:BK.find(b=>b[0]===m)[1]};
 // every sheet: [who is in the picture, tune, colour of the picture]. The shortest and easiest come first. All tunes stay on the coloured keys.
 // Lengths are in beats, and every line fills whole bars, counted with its upbeat
@@ -1475,8 +1475,9 @@ const SHEETS=[['snail',null,'#cfeebb'],
   ['star',sg(.48,'0:1 0:1 7:1 7:1 9:1 9:1 7:2','5:1 5:1 4:1 4:1 2:1 2:1 0:2','7:1 7:1 5:1 5:1 4:1 4:1 2:2','7:1 7:1 5:1 5:1 4:1 4:1 2:2','0:1 0:1 7:1 7:1 9:1 9:1 7:2','5:1 5:1 4:1 4:1 2:1 2:1 0:2'),'#c9c2f2']];
 const SEA=SHEETS.findIndex(s=>s[0]==='duck'),SKY=['owl','star'].map(k=>SHEETS.findIndex(s=>s[0]===k));
 // ---- the instruments are recordings: five notes in one file, one after the other, 60 63 66 69 72. The notes between are shifted by one half tone.
+// Only warm, middle sounds: no wood, no little bells, nothing above the octave of the piano.
 // [file, seconds for each note, how slowly it fades when the key is let go. 0: it rings on by itself]
-const SMP={piano:['piano',3.2,.22],star:['musicbox',2.6,0],xylo:['xylo',1.3,0],bell:['bell',2.6,0],uke:['guitar',2.6,.30],harp:['harp',2.6,0],steel:['steel',2,0],flute:['flute',3.2,.07],accord:['accordion',3.2,.07]},smp={};let pbus=null;
+const SMP={piano:['piano',3.2,.22],star:['epiano',2.8,.30],harp:['harp',2.6,0],uke:['guitar',2.6,.30],cloud:['organ',3.2,.09],flute:['flute',3.2,.07],accord:['accordion',3.2,.07],d0:['voices',3.2,.12]},smp={};let pbus=null;
 function smpGet(k){const q=SMP[k];if(!q||!ax)return Promise.resolve(null);return smp[k]||(smp[k]=(smp['_'+k]=null,fetch('sounds/'+q[0]+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>ax.decodeAudioData(b,ok,no))).then(b=>{ // an MP3 starts with a little silence, so look for the first sound
   const d=b.getChannelData(0),n=Math.min(d.length,b.sampleRate*q[1]|0);let m=0,i=0;for(let j=0;j<n;j++)m=Math.max(m,Math.abs(d[j]));while(i<n&&Math.abs(d[i])<m*.015)i++;return smp['_'+k]={b,on:Math.max(0,i/b.sampleRate-.003)}}).catch(()=>{delete smp[k];return null})))}
 // plays a note, now or at a time on the audio clock. len: how long the key stays down, 0 as long as the finger does
@@ -1505,9 +1506,9 @@ function strike(m,own=1){const P=pno;press1(m);if(P.vo[m])hush(P.vo[m],0,1);P.vo
   if(!pTune()){if(P.demo)return;const t=performance.now()/1000,gap=P.ft?clamp(t-P.ft,.12,3):.5;if(P.free.length)P.free[P.free.length-1][1]=gap;P.free.push([m,.8]);if(P.free.length>48)P.free.shift();P.ft=t;return}
   if(!P.demo&&!P.done&&pTune().n[P.i][0]===m)forward()}
 // the right key: Cara slides on to the next note. Any other key just sounds
-function forward(){const P=pno,S=pTune();P.i++;sn.sq=.5;if(P.i>=S.n.length){P.i=S.n.length;P.done=3;sn.hap=1.5;const p=P.sh;setTimeout(()=>{if(pno!==P||!P.done)return;twinkle();hearts(p.x+p.w*.5,p.y+p.h-P.ph*.6,9);puff(p.x+p.w*.3,p.y+p.h*.5,'#ffd23f',9,1.3);puff(p.x+p.w*.7,p.y+p.h*.5,'#ff86bd',9,1.3)},380);return}line()}
+function forward(){const P=pno,S=pTune();P.i++;sn.sq=.5;if(P.i>=S.n.length){P.i=S.n.length;P.done=3;sn.hap=1.5;const p=P.sh;setTimeout(()=>{if(pno!==P||!P.done)return;[0,4,7,12].forEach((m,i)=>ping(P.v0==='zoo'?'star':P.v0,m,.6,ax?ax.currentTime+.02+i*.11:0,1));hearts(p.x+p.w*.5,p.y+p.h-P.ph*.6,9);puff(p.x+p.w*.3,p.y+p.h*.5,'#ffd23f',9,1.3);puff(p.x+p.w*.7,p.y+p.h*.5,'#ff86bd',9,1.3)},380);return}line()}
 function line(){const P=pno,l=pnLine(Math.min(P.i,pTune().n.length-1));if(l!==P.ln){P.lo=P.ln;P.ln=l;P.ls=1}}
-function turnSheet(d){const P=pno;P.so=P.s;P.s=(P.s+d+SHEETS.length)%SHEETS.length;P.sl=1;P.sd=d;P.i=P.ln=P.ls=P.done=P.wait=0;P.ft=0;quiet();P.wob[d<0?'p':'n']=1;tone(320,{to:560,d:.16,v:.10,w:'triangle'});const k=SHEETS[P.s][0];setTimeout(()=>pno===P&&!P.demo&&(k==='snail'?giggle():inst(k,67,.6)),260);keepPno()}
+function turnSheet(d){const P=pno;P.so=P.s;P.s=(P.s+d+SHEETS.length)%SHEETS.length;P.sl=1;P.sd=d;P.i=P.ln=P.ls=P.done=P.wait=0;P.ft=0;quiet();P.wob[d<0?'p':'n']=1;tone(320,{to:560,d:.16,v:.10,w:'triangle'});const k=SHEETS[P.s][0];setTimeout(()=>pno===P&&!P.demo&&(k==='snail'?giggle():SMP[k]?ping(k,7,.7,0,.8):inst(k,67,.6)),260);keepPno()}
 // the big blue button plays the sheet. The keys go down by themselves, so the eyes can follow
 function quiet(){const Q=pno.demo;if(Q)for(const o of Q.v)hush(o,0,1);pno.demo=null;pno.dt={}}
 function listen(){const P=pno;P.wob.b=1;if(P.demo){quiet();P.i=P.done=0;if(pTune())line();return}if(!pTune()&&!P.free.length){nope();return}P.i=P.done=0;const Q=P.demo={i:0,s:0,v:[],at:null},S=pTune();let t=0;Q.n=(S?S.n:P.free).map(([m,d])=>{d*=S?S.b:1;const o={m,t,d};t+=d;return o});Q.end=t;if(S)line();smpGet(P.v0).then(()=>{if(P.demo===Q)Q.t0=P.clk()+.3})}
@@ -1585,7 +1586,7 @@ function pnUp(e){const P=pno,l=P.fl.get(e.pointerId);if(!l)return;P.fl.delete(e.
   if(!pTune()&&P.free.length){const q=spongeAt(p);if(Math.hypot(l.x-q[0],l.y-q[1])<U*.95){for(const n of lineNotes(P.s,0,p))suds(n.x,n.y,2);P.free=[];quiet();P.ft=0;blip();sn.hap=1;keepPno();return}}
   // a touched note sounds, a touched animal says something
   const n=lineNotes(P.s,P.ln,p).find(n=>Math.abs(l.x-n.x)<Math.max(n.r*1.1,U*.42)&&Math.abs(l.y-n.y)<U*.7);if(n&&!P.ls){strike(n.m,0);return}
-  if(l.y>p.y+p.h-P.ph&&l.x>p.x+p.w*.6&&pTune()){P.jmp=1;inst(SHEETS[P.s][0],67,.9)}}
+  if(l.y>p.y+p.h-P.ph&&l.x>p.x+p.w*.6&&pTune()){P.jmp=1;{const k=SHEETS[P.s][0];SMP[k]?ping(k,7,1,0,.8):inst(k,67,.9)}}}
 // the button on the title: a piano in finger paint
 function button7(){const z=Math.ceil(U*4.6*D),q=Sheet(z,z,1),k=z/420,L=(c,a,w)=>{const F=tip(c);for(let i=1;i<a.length;i++){F.m.fill(1);stroke(q,F,a[i-1][0]*k,a[i-1][1]*k,a[i][0]*k,a[i][1]*k,w*k)}},dk=inkOf('#3a3448');
   for(let i=0;i<3;i++)L(INK[1],[[84,122+i*26],[336,122+i*26]],19);for(const x of[100,320])L(INK[1],[[x,306],[x,342]],15);[0,1,2,3,4,5].forEach((i,j)=>L(INK[[0,1,2,3,4,5][i]],[[95+j*46,196],[95+j*46,300]],22));for(const x of[118,164,256,302])L(dk,[[x,192],[x,240]],12);print(q,tip(INK[5]),182*k,134*k,17*k);print(q,tip(INK[4]),246*k,134*k,17*k);L(INK[4],[[196,130],[196,72],[260,60],[260,130]],8);shade(q);return q.cv}
