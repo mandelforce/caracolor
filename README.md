@@ -99,6 +99,7 @@ Touch the piano with the chicken on the title screen. It has eight coloured keys
 - Slide a finger over the keys to play them all. Several fingers can play at once.
 - The sheet with Cara's shell is empty. It writes down whatever is played, up to 48 notes, and the blue button plays it back. The sponge washes it clean.
 - Tap the heart to keep a melody of three notes or more. It gets a pink sheet with a friend of its own, a frog or a kitten for example, and hangs just before the empty sheet. It can be played along like any other song. Twelve fit. To delete one, hold the sponge in its corner for a second and a half.
+- On the empty sheet and the pink ones, the two arrows under the little house go a step back and forward: one note at a time, and a washed, kept or deleted melody too.
 - Tap a note on the sheet to hear it. Tap the animal in the picture and it answers.
 
 ## The garden drums
