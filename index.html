@@ -259,7 +259,7 @@ function titleStep(dt){
   g.setTransform(D,0,0,D,0,0);g.globalAlpha=1;g.drawImage(sky.d,0,0,W,H);
   trail(ttl.s);for(const f of ttl.s.f){f.t+=dt;f.b=Math.max(0,f.b-dt*1.7);put(kindOf(f),f.x,f.y,Math.sin(time*1.3+f.x)*.08+f.r,pop(f.t*2.2)*f.z)}
   ttl.L.forEach((l,i)=>letter(l,i,clamp((ttl.t-.35-i*.24)/.55)));
-  drawBtn();{const I=insets();g.fillStyle='#00000038';g.font='600 10px ui-rounded,system-ui,sans-serif';g.textAlign='left';g.fillText('45',I.l+10,H-Math.max(7,I.b*.45))}const rd=sn.rd;sn.rd=null;drawSnail();sn.rd=rd;specks(dt)}
+  drawBtn();{const I=insets();g.fillStyle='#00000038';g.font='600 10px ui-rounded,system-ui,sans-serif';g.textAlign='left';g.fillText('46',I.l+10,H-Math.max(7,I.b*.45))}const rd=sn.rd;sn.rd=null;drawSnail();sn.rd=rd;specks(dt)}
 function begin(){if(!ttl||ttl.out)return;ttl.out=.001;sn.w=null;sn.t=0;sn.hap=1.4;idle=0;
   ttl.L&&ttl.L.forEach((l,i)=>{pluck(i,.15,.001+i*.055);fly.push({x:l.x+l.w/2,y:l.y-ttl.S*.5,d:.15+i*.05,t:0,k:i%4,p:i,vx:rnd(-.6,.6)*U,vy:-rnd(1.1,1.9)*U})});
   if(ttl.s&&ttl.s.len>U*2&&strokes.filter(s=>!s.dead).length<5){strokes.push(ttl.s);sn.q=ttl.s}}
@@ -477,8 +477,8 @@ function hop(d){const P=paint,H=P.hi,A=d<0?H.un:H.re,B=d<0?H.re:H.un;if(P.hit)co
   else{iv.t=e.t.map(([i])=>[i,grab(S,i)]);for(const[i,o]of e.t){const[x0,y0,x1,y1]=tileBox(S,i),n=S.w*S.h;let p=0;CH(S).forEach((a,c)=>{const k=1/HK[c];for(let y=y0;y<y1;y++)for(let x=x0,j=y*S.w+x0;x<x1;x++,j++,p++){S.ba[c*n+j]=o[p];a[j]=o[p]*k}});dirty(S,Math.max(0,x0-3),Math.max(0,y0-3),x1+2,y1+2);S.ch.fill(0)}}
   stBack(e.st);B.push(iv);later();P.hit=0;return true}
 // ---- the same two arrows in every adventure where something is made. Tap: one step. Hold and slide: wind time back and forth
-const uM=()=>story||tank||drums,hO=()=>paint||song||uM()||yd,histAt=()=>{const p=homeAt();return[[p.x,p.y+U*1.45],[p.x,p.y+U*2.83]]}, // always under the little house: back, and below it forward
-histS=d=>{const o=hO(),ok=paint?hop(d):song?sHop(d):uM()?uHop(d):yHop(d);o.hi.w=d;if(ok){o.hi.t=1;if(paint)hitS('peel',.10,d<0?.8:1.1);else pluck(d<0?2:5,.06)}return ok};
+const uM=()=>story||tank||drums||(pno&&ownP(pno.s)?pno:null),hO=()=>paint||song||uM()||yd,histAt=()=>{const p=homeAt();return[[p.x,p.y+U*1.45],[p.x,p.y+U*2.83]]}, // always under the little house: back, and below it forward
+histS=d=>{const o=hO(),ok=paint?hop(d):song?sHop(d):uM()?uHop(d):yHop(d);o.hi.w=d;if(ok){o.hi.t=1;if(paint)hitS('peel',.10,d<0?.8:1.1);else if(pno)tone(d<0?420:320,{to:d<0?300:460,d:.12,v:.08,w:'triangle'});else pluck(d<0?2:5,.06)}return ok};
 function histDown(l,x,y){const o=hO(),H=o.hi;if(!H.un.length&&!H.re.length&&!o.hit)return false;const[a,b]=histAt(),r=U*.70;if(Math.hypot(x-a[0],y-a[1])<r){l.k='hist';l.d=-1}else if(H.re.length&&Math.hypot(x-b[0],y-b[1])<r){l.k='hist';l.d=1}else return false;l.n=0;return true}
 function histMove(l,x){if(Math.abs(x-l.x0)>U*.45)l.mv=1;if(!l.mv)return;const n=Math.round((x-l.x0)/(U*.50));while(l.n>n&&histS(-1))l.n--;while(l.n<n&&histS(1))l.n++;if(l.n!==n){l.x0+=(n-l.n)*U*.50}}
 function histDraw(dt){const o=hO(),H=o.hi;H.t=Math.max(0,(H.t||0)-dt*2.5);const any=H.un.length||H.re.length||(paint&&o.hit);H.a=clamp((H.a||0)+(any?dt*5:-dt*5));H.c=clamp((H.c||0)+(H.re.length?dt*6:-dt*6));const[a,b]=histAt(),btn=([x,y],s,al,on)=>{if(al<=0)return;g.save();g.globalAlpha=al*(on?1:.45);g.translate(x,y);const z=pop(al)*(1+(H.w===s?Math.sin(H.t*12)*.14*H.t:0));g.scale(z*s*-1,z);g.fillStyle='#ffffffe6';g.strokeStyle='#00000018';g.lineWidth=1.5;g.beginPath();g.arc(0,0,U*.56,0,TAU);g.fill();g.stroke();g.strokeStyle=g.fillStyle='#5b6b8c';g.lineWidth=U*.11;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(-U*.16,-U*.16);g.lineTo(U*.08,-U*.16);g.arc(U*.08,U*.03,U*.19,-Math.PI/2,Math.PI/2);g.lineTo(-U*.12,U*.22);g.stroke();g.beginPath();g.moveTo(-U*.34,-U*.16);g.lineTo(-U*.10,-U*.34);g.lineTo(-U*.10,U*.02);g.closePath();g.fill();g.restore()};
@@ -1513,13 +1513,15 @@ const letGo=m=>{const P=pno;if(P.vo[m]&&![...P.fl.values()].some(l=>l.k==='key'&
 const BASE=SHEETS.length,PALS=[['frog','#bfe8c8'],['chicky','#fff0b0'],['kitten','#ffdccb'],['puppy','#d4e6fa'],['chick','#dff0b5'],['bug','#ffd3d6'],['d3','#ffe3b8'],['drop','#d8f1fb'],['g1','#e6daf8'],['turtle','#d5f0c0'],['cloud','#c9d8f5'],['d0','#ffe9a8']],LEAST=3;
 function ownTune(f){const n=f.map(a=>[a[0],a[1]]),L=Math.ceil(n.length/8),v=n.map(a=>a[1]).sort((a,b)=>a-b);return{b:1,n,e:Array.from({length:L},(_,i)=>Math.round(n.length*(i+1)/L)),own:1,md:v[v.length>>1]}}
 const okNotes=f=>Array.isArray(f)?f.filter(a=>Array.isArray(a)&&Number.isInteger(a[0])&&a[0]>=0&&a[0]<=12&&isFinite(a[1])).map(a=>[a[0],clamp(+a[1],.12,3)]).slice(-48):[];
+const ownP=i=>!i||i>=BASE; // the empty sheet and the kept melodies
 const pTune=()=>SHEETS[pno.s][1],pnLine=i=>{const e=pTune().e;let l=0;while(l<e.length-1&&i>=e[l])l++;return l};
 function layPno(){const P=pno,I=insets(),tall=H>=W;P.W=W;P.H=H;P.U=U;P.tall=tall;P.I=I;musicArt();for(const k in stk)delete stk[k];
   // a phone on its side has room for two rows of instruments next to each other, so all of them are there
   const two=!tall&&!PAD;P.v=PAD||two?PV2:PV;if(!P.v.includes(P.v0))P.v0='piano';P.t=U*(tall?1.7:two?3.3:1.75)+(tall?I.b:I.r);P.w=tall?W:W-P.t;P.h=tall?H-P.t:H;const n=P.v.length,rows=two?Math.ceil(n/2):n,rh=(H-I.t-I.b)/rows;P.cr=two?Math.min(U*.76,rh*.46):Math.min(U*.7,(tall?W/n:rh)*.47);P.at=P.v.map((_,i)=>tall?[W*(i+.5)/n,H-P.t+U*.86]:two?[W-P.t+U*(i===n-1&&n%2?1.69:i%2?2.49:.89),I.t+rh*((i>>1)+.5)]:[W-P.t+U*.86,I.t+rh*(i+.5)]);
   // from the bottom up: keys, the white bar, the sheet
   const kh=tall?clamp((P.h-I.t)*.36,U*4.2,U*7.2):PAD?P.h*.37:P.h*.35,ch=U*(tall||PAD?1.75:1.35),pad=U*.28,x0=(tall?0:I.l)+pad,x1=P.w-pad;P.kb={x:x0,y:P.h-kh-U*.22,w:x1-x0,h:kh,kw:(x1-x0)/8};P.bar={x:x0,y:P.kb.y-ch-U*.04,w:x1-x0,h:ch};
-  const side=tall?U*.35:U*1.75,top=I.t+(tall?U*1.8:U*.3),bot=P.bar.y+U*.12,mw=Math.min(x1-x0+pad*2-side*2,U*15),mh=Math.min(bot-top,U*10.5);P.sh={x:(x0+x1)/2-mw/2,y:bot-mh,w:mw,h:mh};P.ph=clamp(mh*(tall||PAD?.36:.29),U*1.3,U*3.2);
+  const side=tall?U*.35:U*1.75,top=I.t+(tall?U*1.8:U*.3),bot=P.bar.y+U*.12,mw=Math.min(x1-x0+pad*2-side*2,U*15),mh=Math.min(bot-top,U*10.5);P.sA=P.sh={x:(x0+x1)/2-mw/2,y:bot-mh,w:mw,h:mh};P.sB={...P.sA,w:Math.min(mw,homeAt().x-U*.76-P.sA.x)}; // sheets of one's own leave room for the two arrows
+  P.ph=clamp(mh*(tall||PAD?.36:.29),U*1.3,U*3.2);
   const cy=P.bar.y+ch*.5;P.play=[(x0+x1)/2,cy];P.prev=[x0+U*1.05,cy];P.next=[x1-U*1.05,cy];P.tempo=[P.play[0]-U*1.93,cy];P.heart=[P.play[0]+U*1.93,cy]}
 function openPno(){pno={v0:'piano',s:0,i:0,fl:new Map(),dn:{},pp:{},vo:{},dt:{},wob:[],free:[],demo:null,sl:0,sd:1,ln:0,ls:0,done:0,wait:0,jmp:0,b:0,slow:0,clk:()=>ax?ax.currentTime:time};layPno();const P=pno;P.s=1;SHEETS.length=BASE;
   try{const d=JSON.parse(localStorage.getItem('caracolor-piano')||'null');if(d){for(const o of Array.isArray(d.o)?d.o:[]){const q=Array.isArray(o)&&PALS.find(q=>q[0]===o[0]),f=q?okNotes(o[1]):[];if(f.length&&!SHEETS.some(s=>s[0]===q[0]))SHEETS.push([q[0],ownTune(f),q[1]])}if(P.v.includes(d.v))P.v0=d.v;{const i=SHEETS.findIndex(s=>s[0]===d.s);if(i>=0)P.s=i}P.free=okNotes(d.f);P.slow=d.t?1:0}}catch(e){}
@@ -1597,9 +1599,9 @@ function pnoStep(dt){time+=dt;const P=pno;if(P.W!==W||P.H!==H||P.U!==U)layPno();
   sn.blink-=dt;if(sn.blink<-.13)sn.blink=rnd(1.5,4);sn.hap=Math.max(0,sn.hap-dt);sn.sq=Math.max(0,sn.sq-dt*2);sn.cp=Math.min(1,sn.cp+dt*.7);
   g.setTransform(D,0,0,D,0,0);g.globalAlpha=1;g.drawImage(sky.p[0],0,0,W,H);
   // the wooden back of the piano, with the sheets in front of it
-  const p=P.sh,B=P.bar,K=P.kb;g.fillStyle='#d9b57c';g.beginPath();g.moveTo(B.x-U*.1,B.y+B.h);g.bezierCurveTo(B.x+U*.2,p.y+p.h*.45,B.x+U*.9,p.y+p.h*.28,B.x+B.w*.3,p.y+p.h*.24);g.lineTo(B.x+B.w*.7,p.y+p.h*.24);g.bezierCurveTo(B.x+B.w-U*.9,p.y+p.h*.28,B.x+B.w-U*.2,p.y+p.h*.45,B.x+B.w+U*.1,B.y+B.h);g.fill();g.strokeStyle='#f1d6a6';g.lineWidth=U*.12;g.stroke();
+  const p=P.sh=ownP(P.s)?P.sB:P.sA,B=P.bar,K=P.kb;g.fillStyle='#d9b57c';g.beginPath();g.moveTo(B.x-U*.1,B.y+B.h);g.bezierCurveTo(B.x+U*.2,p.y+p.h*.45,B.x+U*.9,p.y+p.h*.28,B.x+B.w*.3,p.y+p.h*.24);g.lineTo(B.x+B.w*.7,p.y+p.h*.24);g.bezierCurveTo(B.x+B.w-U*.9,p.y+p.h*.28,B.x+B.w-U*.2,p.y+p.h*.45,B.x+B.w+U*.1,B.y+B.h);g.fill();g.strokeStyle='#f1d6a6';g.lineWidth=U*.12;g.stroke();
   const nb=SHEETS[(P.s+1)%SHEETS.length];g.save();g.translate(p.x+p.w/2,p.y+p.h);g.rotate(.045);rr(g,'#4a4560',-p.w/2,-p.h,p.w,p.h,U*.38);rr(g,nb[2],-p.w/2+U*.13,-p.h+U*.13,p.w-U*.26,p.h-U*.26,U*.3);g.restore();
-  g.save();g.beginPath();g.rect(0,0,P.w,B.y+U*.4);g.clip();const k=ss(P.sl),dg=[...P.fl.values()].find(l=>l.k==='sheet'&&l.mv),dx=dg?dg.x-dg.x0:0;if(P.sl>0)sheetDraw(P.so,{...p,x:p.x-P.sd*(1-k)*(P.w+U)},0);sheetDraw(P.s,{...p,x:p.x+P.sd*k*(P.w+U)+dx},1);
+  g.save();g.beginPath();g.rect(0,0,P.w,B.y+U*.4);g.clip();const k=ss(P.sl),dg=[...P.fl.values()].find(l=>l.k==='sheet'&&l.mv),dx=dg?dg.x-dg.x0:0;if(P.sl>0)sheetDraw(P.so,{...(ownP(P.so)?P.sB:P.sA),x:p.x-P.sd*(1-k)*(P.w+U)},0);sheetDraw(P.s,{...p,x:p.x+P.sd*k*(P.w+U)+dx},1);
   // the singers jump up behind the white bar
   if(P.v0==='zoo')for(const m in P.pp){const a=P.pp[m];if(a<=0)continue;const i=WK.indexOf(+m),x=K.x+(i<0?deg(+m)+1:i+.5)*K.kw,h=Math.sin(Math.min(1,(1-a)*1.25)*Math.PI);stickAtPos(pWho(+m),clamp(x,U*.9,P.w-U*.9),B.y+U*.75-h*U*1.5,Math.sin(a*14)*.14,.62)}g.restore();
   keysDraw();
@@ -1877,22 +1879,26 @@ function yHop(d){if([...live.values()].some(l=>l.k!=='hist'))return false;if(sn.
 function yScale(kx,ky){const seen=new Set();for(const s of strokes)for(const q of[...s.p,...s.f])seen.add(q);const m=q=>{if(!seen.has(q)){seen.add(q);q.x*=kx;q.y*=ky}},v=(k,q)=>{if(!q)return;if(k==='s'){q.p.forEach(m);q.f.forEach(m)}else if(k==='z')m(q)};
   for(const e of[...yd.hi.un,...yd.hi.re])for(const{k,a,b}of e.t){v(k,a);v(k,b)}if(yd.base)for(const k of['s','z'])for(const q of yd.base[k].values())v(k,q)}
 
-// ---------- undo and redo for the story house, the aquarium and the drums: what the fingers changed, step by step ----------
+// ---------- undo and redo for the story house, the aquarium, the drums and the melodies of the piano: what the fingers changed, step by step ----------
 const uf=new Map();
-const uSnap=()=>story?{r:story.room,j:JSON.stringify(freeze(all()))}:tank?{o:new Map(tank.o.map(o=>[o,[o.x/tank.w,o.y/tank.h]])),hs:tank.hs.slice()}:{q:drums.seq.slice(),w:drums.who};
-function uBase(){const m=uM();if(!m)return;m.hi=m.hi||{un:[],re:[]};if(m.fl.size||uf.size)return;uCommit();if(tank)for(const o of tank.o)o.mv=0;m.ub=uSnap()}
+const uSnap=()=>story?{r:story.room,j:JSON.stringify(freeze(all()))}:tank?{o:new Map(tank.o.map(o=>[o,[o.x/tank.w,o.y/tank.h]])),hs:tank.hs.slice()}:pno?{f:pno.free.map(a=>[...a]),l:pno.free[pno.free.length-1],o:SHEETS.slice(BASE),s:pno.s}:{q:drums.seq.slice(),w:drums.who};
+const pSame=(A,B)=>A.f.length===B.f.length&&A.l===B.l&&A.o.length===B.o.length&&A.o.every((q,i)=>q===B.o[i]);
+function uBase(){const m=uM();if(!m||pno)return;m.hi=m.hi||{un:[],re:[]};if(m.fl.size||uf.size)return;uCommit();if(tank)for(const o of tank.o)o.mv=0;m.ub=uSnap()}
 function uCommit(){const m=uM(),A=m.ub;if(!A)return;m.ub=null;const B=uSnap(),H=m.hi;let e=null;
   if(story){if(A.r!==B.r){H.un=[];H.re=[];return}if(A.j!==B.j)e=[A,B]}
   else if(tank){const t=[];for(const o of new Set([...A.o.keys(),...B.o.keys()])){const a=A.o.get(o),b=B.o.get(o);if(!a||!b||o.mv)t.push([o,a,b])}if(t.length||A.hs.length!==B.hs.length)e=[{t,hs:A.hs},{t,hs:B.hs}]}
+  else if(pno){if(!pSame(A,B))e=[A,B]}
   else if(A.w!==B.w||A.q.some((v,i)=>v!==B.q[i]))e=[A,B];
   if(e){H.un.push(e);if(H.un.length>60)H.un.shift();H.re=[]}}
 function uSet(v,d){if(story){story.rooms[story.room]=thaw(JSON.parse(v.j));for(const o of all())if(o.k.startsWith('e:'))emo(o.k);repack();keepStory()}
   else if(tank){const T=tank;for(const[o,a,b]of v.t){const p=d<0?a:b,i=T.o.indexOf(o);if(!p){if(i>=0){T.o.splice(i,1);puff(o.x,o.y,'#ffffff',7)}continue}if(i<0){T.o.push(o);o.r=1}Object.assign(o,{x:p[0]*T.w,y:p[1]*T.h,g:0,vx:0,vy:0,nt:1,set:0});o.tx=o.x;o.ty=o.y;tkClamp(o)}T.hs=v.hs.slice();keepTank()}
+  else if(pno){const P=pno;quiet();P.free=v.f.map(a=>[...a]);v.l=P.free[P.free.length-1];SHEETS.splice(BASE,SHEETS.length,...v.o);P.s=ownP(v.s)&&v.s<SHEETS.length?v.s:0;P.i=P.ln=P.ls=P.done=P.wait=P.sl=P.ft=0;P.cx=null;sn.sq=.5;keepPno();P.ub=uSnap()}
   else{const M=drums;M.seq=v.q.slice();if(M.who!==v.w)M.in=0;M.who=v.w;M.lit=M.seq.map(()=>.6);keepDrums()}}
-function uHop(d){const m=uM();if(m.fl.size)return false;if(drums){toCara=null;drums.soap=0}uCommit();const A=d<0?m.hi.un:m.hi.re,B=d<0?m.hi.re:m.hi.un,e=A.pop();if(!e)return false;B.push(e);uSet(e[d<0?0:1],d);return true}
+function uHop(d){const m=uM();if(m.fl.size&&!pno)return false;if(drums){toCara=null;drums.soap=0}uCommit();const A=d<0?m.hi.un:m.hi.re,B=d<0?m.hi.re:m.hi.un,e=A.pop();if(!e)return false;B.push(e);uSet(e[d<0?0:1],d);return true}
 function uDown(e){const m=uM(),[x,y]=XY(e),l={x0:x,y0:y,x,y,k:''};m.hi=m.hi||{un:[],re:[]};if(histDown(l,x,y)){uf.set(e.pointerId,l);return true}if(!m.fl.size)uBase();return false}
 function uTick(dt){const m=uM();m.hi=m.hi||{un:[],re:[]};if(tank)for(const l of tank.fl.values())if(l.k==='ob'&&l.o&&l.o.g)l.o.mv=1;
   // a thing that was let go may still fall, and Cara may still be washing
+  if(pno){const B=uSnap();if(m.ub&&!pSame(m.ub,B))uCommit();m.ub=B;g.setTransform(D,0,0,D,0,0);g.globalAlpha=1;histDraw(dt);return}
   if(m.fl.size||drums&&(drums.soap||toCara))m.uw=0;else if(m.ub&&(m.uw=(m.uw||0)+dt)>.6)uCommit();g.setTransform(D,0,0,D,0,0);g.globalAlpha=1;histDraw(dt)}
 
 // ---------- keep the picture if the page is closed by accident ----------
