@@ -51,7 +51,7 @@ The last painting is kept on the phone.
 
 ## The song meadow
 
-Touch the painted music notes on the title screen. Every coloured line is a note, low at the bottom and high at the top. All notes fit together.
+Touch the music note with the dog and the frog on the title screen. Every coloured line is a note, low at the bottom and high at the top. All notes fit together.
 
 - Choose an animal and tap a dot, or draw a line across the dots. Cara slides by and plays it, over and over.
 - Tap the button with the four coloured notes for more: 37 animals, voices, instruments and other things. Tap one to hear it and put it in the tray, in the place that was chosen. Tap it again or tap the button to close. The dice plays a different sound every time, always in tune. The crossed arrows fill the tray with eight new symbols.
@@ -78,7 +78,7 @@ Tap the flower button in the song meadow. The button with the coloured lines goe
 
 ## The animal piano
 
-Touch the painted piano on the title screen. It has eight coloured keys and five black ones, and song sheets with coloured notes. A note has the same colour as its key.
+Touch the piano with the chicken on the title screen. It has eight coloured keys and five black ones, and song sheets with coloured notes. A note has the same colour as its key.
 
 - The next note on the sheet glows, and so does its key. Play it and Cara slides on to the next one. There is no hurry, and any other key just sounds. A note with a tail is a long one.
 - Tap the big blue button to hear the song. The keys go down by themselves. Tap it again to stop.
@@ -90,7 +90,7 @@ Touch the painted piano on the title screen. It has eight coloured keys and five
 
 ## The garden drums
 
-Touch the painted drum on the title screen. Four smiling drums, two flowers that ring like cymbals, and a big drum with the pattern of Cara's shell. A friend sits behind them with two sticks and drums along with every touch.
+Touch the drums on the title screen. Four smiling drums, two flowers that ring like cymbals, and a big drum with the pattern of Cara's shell. A friend sits behind them with two sticks and drums along with every touch.
 
 - Tap to play, with as many fingers as you like. Slide from one to the next for a roll.
 - Tap a friend in the tray and it plays its own beat, from the slow turtle to the quick chicken. Tap it again to stop.
@@ -103,7 +103,7 @@ The last beat is kept on the device.
 
 ## The story house
 
-Touch the painted teacup on the title screen to play house. The tray has seven groups: dolls, animals, clothes, furniture, food and tea, emojis, and places. Swipe the lower row to see more. Tap something or pull it out to use it, and drag it back to put it away.
+Touch the little house on the title screen to play house. The tray has seven groups: dolls, animals, clothes, furniture, food and tea, emojis, and places. Swipe the lower row to see more. Tap something or pull it out to use it, and drag it back to put it away.
 
 - **Dress up:** drop clothes, hats, scarves and glasses on dolls and animals. A good shake takes them off.
 - **Play:** dolls and animals sit on chairs, sleep in beds, take a bath, drink tea and eat. The teapot fills empty cups. Animals still eat only what they like, but everybody likes cake.
@@ -112,7 +112,7 @@ Touch the painted teacup on the title screen to play house. The tray has seven g
 
 ## The aquarium
 
-Touch the painted fish on the title screen. The tray has swimmers, things for the sand, and fish food.
+Touch the fish bowl on the title screen. The tray has swimmers, things for the sand, and fish food.
 
 - Tap something to drop it in, or pull it out and place it. Things for the sand sink to the bottom.
 - Tap anyone to see what they do. The pufferfish blows up, the octopus changes colour, the clam shows its pearl, the chest opens, the castle lights up.
@@ -136,7 +136,7 @@ On Android, open the page in Chrome and choose Add to Home screen in the menu. T
 
 ## The photo booth
 
-Tap the camera with the smile at the painting table or at the exhibition. The phone asks once whether the app may use the camera.
+Tap the camera with the smile and the bunny ears on the title screen, or the one at the painting table or at the exhibition. The phone asks once whether the app may use the camera.
 
 - The upper row has twelve live filters, each shown with the picture of this moment. With the big-nose filter, touch the picture to choose what grows.
 - The lower row has things to wear. Tap one or pull it onto the picture. Use two fingers to make it bigger or turn it. Drag it into the tray to take it off.
@@ -147,7 +147,7 @@ Tap the camera with the smile at the painting table or at the exhibition. The ph
 
 ## Cara's exhibition
 
-Touch the painted picture frame on the title screen. A red ribbon hangs across the hall. Swipe or tap to cut it, and all the pets come to the party. They wear what they last wore in the story house or the garden. People from the story house come too.
+Touch the picture frame with the red ribbon on the title screen. A red ribbon hangs across the hall. Swipe or tap to cut it, and all the pets come to the party. They wear what they last wore in the story house or the garden. People from the story house come too.
 
 **The gallery fills itself**
 
