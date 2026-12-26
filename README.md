@@ -88,6 +88,19 @@ Touch the painted piano on the title screen. It has eight coloured keys and five
 - The sheet with Cara's shell is empty. It writes down whatever is played, up to 48 notes, and the blue button plays it back. The sponge washes it clean.
 - Tap a note on the sheet to hear it. Tap the animal in the picture and it answers.
 
+## The garden drums
+
+Touch the painted drum on the title screen. Four smiling drums, two flowers that ring like cymbals, and a big drum with the pattern of Cara's shell. A friend sits behind them with two sticks and drums along with every touch.
+
+- Tap to play, with as many fingers as you like. Slide from one to the next for a roll.
+- Tap a friend in the tray and it plays its own beat, from the slow turtle to the quick chicken. Tap it again to stop.
+- The line at the top shows the beat: eight dots, each with a picture of the drum to play. Cara slides over them, and a white ring closes around the next drum. Whoever plays along with her gets stars and a high jump. There are no wrong notes.
+- Make your own beat: play a drum, then tap a dot to put it there. Tap the dot again to take it away.
+- Tap Cara to go faster, then to let her sleep, then to start again. The sponge washes the line clean.
+- Four sets of sounds: drums, animals, the kitchen and water.
+
+The last beat is kept on the device.
+
 ## The story house
 
 Touch the painted teacup on the title screen to play house. The tray has seven groups: dolls, animals, clothes, furniture, food and tea, emojis, and places. Swipe the lower row to see more. Tap something or pull it out to use it, and drag it back to put it away.
