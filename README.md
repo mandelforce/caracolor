@@ -141,6 +141,22 @@ Touch the fish bowl on the title screen. The tray has swimmers, things for the s
 - The two arrows under the little house go a step back and forward: things dropped in, moved, stored or removed.
 - Drag anything onto the house to store it, and tap the house to get it back. The first one in is the first one out. Drag it into the tray to remove it.
 
+## The sandcastle beach
+
+Touch the sandcastle on the title screen. A castle of wet sand is waiting, and it is there to be knocked down. The sand, the water and the pieces that fall behave like the real thing.
+
+- **Ball:** tap or swipe to throw it into the castle. Hold it and it grows.
+- **Wave:** tap for a wave. Hold the button and the wave gets higher, and it rolls in when you let go. A big one takes the whole castle.
+- **Bucket:** tap the sand and a new castle stands there. Hold longer for a higher and wider one. Tap the bucket again for another shape.
+- **Hand:** drip wet sand and build a tower. The longer the hand stays still, the finer it drips.
+- **Shovel:** dig holes and moats, or scoop sand out of the castle.
+- **Flags and shells:** choose something from the shelf and tap the castle, or pull it there. Shells, starfish and crabs that lie on the beach can be pressed onto the castle too.
+- **Cara** sits next to the castle. Pull her onto it and she guards it: she heads the ball back, and a tap sends it off again. The ball grows a little every time, until it is too big for her. Tap her and she hides in her shell. Sometimes she hides inside a castle and looks over the wall.
+- Some castles hide shells, starfish or a crab. Tap the sun and it sets, and the moon and the stars come out. Tap the moon for morning.
+- Hold the three small dots for a second and a half for more buttons: look at the beach from above, look from the sea, move along the beach, and hold the flag for a fresh beach.
+
+Hold the little house for a second and a half to go back to the title. The castles stay as they are until the app is closed.
+
 ## Put it on an iPhone or iPad, also for offline use
 
 1. Open the page in Safari.
@@ -190,7 +206,8 @@ On a bigger screen the animals grow a little, and most of the space becomes room
 
 ## Files
 
-- `index.html`: the whole app, with no libraries and no build step
+- `index.html`: the whole app except the beach, with no libraries and no build step
+- `beach.html`: the sandcastle beach. The app opens it as a room of its own
 - `sw.js`: keeps a copy on the phone for offline use. Change the name in the first line with every update, or phones keep the old version
 - `sounds/`: the recorded instruments of the piano, with their licence
 - `manifest.json`, `icon*.png`, `logo.png`: name and pictures
