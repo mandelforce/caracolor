@@ -72,10 +72,12 @@ Touch the rainbow with the fingerprints on the title screen. You get a sheet of 
 
 ### Face paint
 
-Tap the painted cat's face under the striped fish. The first time the camera opens, with a dotted oval for the face. The red smile takes the photo, and the painting starts right away.
+Tap the painted cat's face under the striped fish. The first time the camera opens, with a dotted oval for the face. The red smile takes the photo, and the painting starts right away. No camera, or no wish for a photo? The button with the little face gives a doll from the story house to paint, a different one each time.
 
 - The paint lies on the skin. It covers what is under it, light and shadow of the face stay visible, and nothing smears, neither the photo nor the colours.
 - Touch a colour to choose it. Touch it again for a thin, medium or thick line: thin for whiskers, thick for big patches. The dot of paint shows the size.
+- Lines are soft and thin at both ends, like lines from a brush.
+- The button with the brush shows dotted lines for a cat, a dog, a butterfly or a tiger, and then none again. They fit the eyes, nose and mouth in the photo. Follow them one step after the other: colour and size are chosen each time, and the finished animal says hello. Painting something else is always fine. The small program that finds the face runs on the device (folder `faces`), and the photo is sent nowhere.
 - A tap makes a dot. Ears, noses, whiskers, hearts and stars are in the sticker row.
 - Pull the sponge over the face to wipe paint away, tap it so that Cara washes, or hold it to wash the whole face. The photo stays.
 - The camera button takes a new photo. The painted face before it hangs in the exhibition, and the brush there puts it back on the table with its paint and stickers.
