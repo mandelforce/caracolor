@@ -204,10 +204,19 @@ Hold the little house for a second and a half to go back to the title. The castl
 
 Hold the three small dots on the title for a second and a half.
 
+A short tap on the dots opens nothing, it only says that they want to be held.
+
+- **About Caracolor:** what the games are for, what children can practise in them, tips for playing together, and how to get full screen on the device at hand. At the end stand a coffee button for Ko-fi and, apart from it, the credit to Delta Innovative Learning. Both open outside the app, and nothing is loaded from there before somebody taps. They are set in `CREDIT` in `index.html`.
 - **Cosy bedtime:** pick 10, 20 or 30 minutes. A small moon takes the place of the dots while the time runs. When it is up, dusk falls slowly over whatever is open, the room gets quieter, Cara yawns, and Brahms' lullaby plays on an electric piano and a harp. The child can go on playing for a little more than a minute. Then the room is put away safely and Cara sleeps in her bed. After about three minutes the lullaby has faded out and the screen may switch itself off.
 - While Cara sleeps, a touch only lights a little star. Hold the small moon to give 5 more minutes or to wake her. After three hours the next touch starts a new playtime. Closing the app does not wake her, and does not stop the time.
 - **Volume:** quiet, medium or full, for every sound in the app. The volume of the device comes on top.
 - **A copy of everything:** "Save a copy" puts all pictures, tunes and adventures into one file: the garden, the painting table, the story house, the beach castles, the aquarium with the painted fish, the piano melodies, the drum beats, the sound garden with the recorded voices, and the photo stickers. It opens in any browser and shows the pictures. "Bring a copy back" first hangs up the pictures and tunes that are missing and never pushes anything off the wall. Then it asks before it puts the adventures back, because they replace what is there now. Use it when the app moves to a new phone or a new address: browsers keep everything per address, so nothing moves by itself. The file can hold photos and voices of the child, so keep it somewhere private.
+
+## Full screen
+
+- **Android and computers:** the app fills the screen with the first touch or click. Installed on Android, it opens that way.
+- **iPhone:** a web page cannot fill the screen there. The home screen icon opens it without Safari's bars. The clock and the battery stay visible.
+- **iPad:** the browser could do it, but a finger that moves down ends it again, so painting would always throw the child out. The home screen icon is the way there too.
 
 ## Put it on an iPhone or iPad, also for offline use
 
