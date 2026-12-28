@@ -159,6 +159,15 @@ Touch the sandcastle on the title screen. A castle of wet sand is waiting, and i
 
 Hold the little house for a second and a half to go back to the title. The castles stay as they are until the app is closed.
 
+## For grown-ups
+
+Hold the three small dots on the title for a second and a half.
+
+- **Cosy bedtime:** pick 10, 20 or 30 minutes. A small moon takes the place of the dots while the time runs. When it is up, dusk falls slowly over whatever is open, the room gets quieter, Cara yawns, and Brahms' lullaby plays on an electric piano and a harp. The child can go on playing for a little more than a minute. Then the room is put away safely and Cara sleeps in her bed. After about three minutes the lullaby has faded out and the screen may switch itself off.
+- While Cara sleeps, a touch only lights a little star. Hold the small moon to give 5 more minutes or to wake her. After three hours the next touch starts a new playtime. Closing the app does not wake her, and does not stop the time.
+- **Volume:** quiet, medium or full, for every sound in the app. The volume of the device comes on top.
+- **Gallery backup:** "Save a copy" puts all pictures and tunes into one file. It opens in any browser and shows the pictures. "Bring a copy back" hangs up what is missing and never pushes anything off the wall. A painting that comes back can still be painted over, but its stickers are then part of the picture.
+
 ## Put it on an iPhone or iPad, also for offline use
 
 1. Open the page in Safari.

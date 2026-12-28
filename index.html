@@ -25,13 +25,19 @@ html.app body{position:static;inset:auto;overflow:visible;height:auto;min-height
 html.app #c{position:fixed;left:0;top:0}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #beach{position:fixed;left:0;top:0;border:0;opacity:0;transition:opacity .35s;background:#4bb9d8}#beach.on{opacity:1}#beach[hidden]{display:none}
+#bed{position:fixed;inset:auto;left:0;top:0;z-index:5;opacity:0;pointer-events:none;transition:opacity 1s}#bed.on{opacity:1}
+#dots{position:fixed;z-index:6;width:44px;height:44px;padding:4px;border:0;border-radius:50%;background:none;touch-action:none}#dots[hidden]{display:none}#dots svg{display:block;width:36px;height:36px;border-radius:50%;background:#ffffff80;overflow:visible}#dots .d{fill:#5b6b8c}#dots .m{display:none;fill:#6d5bb5}#dots.moon .m{display:block}#dots.moon .d{display:none}#dots.late svg{background:#ffffff1c}#dots.late .m{fill:#fff1b0}
+#grownups{position:fixed;inset:0;z-index:7;overflow:auto;touch-action:pan-y;background:#2a2f6699;display:flex;padding:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));font:16px/1.4 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;color:#3d3658}
+#grownups .card:focus{outline:0}#grownups .card{margin:auto;width:100%;max-width:440px;background:#fffaf0;border-radius:26px;padding:18px 20px 22px}#grownups header{display:flex;align-items:center;justify-content:space-between}#grownups h2{margin:0;font-size:22px}#grownups h3{margin:0 0 2px;font-size:17px}#grownups section{margin-top:16px;padding-top:14px;border-top:2px dotted #dccfb4}#grownups p{margin:0 0 10px;font-size:15px;color:#655d7e}
+#grownups .row{display:flex;gap:8px;margin-top:8px}#grownups .row[hidden]{display:none}#grownups button{flex:1;min-height:46px;padding:6px 8px;border:0;border-radius:23px;background:#ece5f8;color:#4b3b91;font:600 16px/1.2 inherit;font-family:inherit;touch-action:manipulation}#grownups button:active,#grownups button[aria-pressed=true]{background:#6d5bb5;color:#fff}#grownups button:disabled{opacity:.45}#grownups button:focus-visible{outline:3px solid #ffc21f;outline-offset:2px}#grownups .x{flex:none;width:46px;padding:0;background:none;font-size:20px}
+@media(orientation:landscape) and (max-height:520px){#grownups .card{max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:0 26px}#grownups header{grid-column:1/-1}#grownups section{margin-top:8px;padding-top:10px}#grownups section:nth-of-type(1){grid-row:2/4}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="A garden to paint in with your finger. A snail follows the lines and plays them as music."></canvas>
 <script>
 "use strict";{
-const c=document.getElementById('c'),g=c.getContext('2d'),TAU=Math.PI*2;
+const c=document.getElementById('c'),TAU=Math.PI*2;let g=c.getContext('2d'); // Cara is drawn on the bedtime picture too, so g can point there for a moment
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],ss=t=>{t=clamp(t);return t*t*(3-2*t)};
 const pop=t=>t<=0?0:t>=1?1:1+Math.pow(2,-8*t)*Math.sin((t*8-.75)*2.1)*-1;
 let W=1,H=1,D=1,U=1; // U: size unit, about one finger
@@ -49,7 +55,7 @@ function audio(){
   if(ax){if(ax.state!=='running')ax.resume().catch(()=>{});return}
   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
   try{ax=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
-  out=ax.createGain();out.gain.value=.55;const k=ax.createDynamicsCompressor();k.threshold.value=-20;k.ratio.value=8;const lp=ax.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;out.connect(lp);lp.connect(k);k.connect(ax.destination);
+  soundWays();out=ax.createGain();out.gain.value=.55;const k=ax.createDynamicsCompressor();k.threshold.value=-20;k.ratio.value=8;const lp=ax.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;out.connect(lp);lp.connect(k);k.connect(ax.destination);
   const L=ax.sampleRate*1.6|0,b=ax.createBuffer(2,L,ax.sampleRate);for(let q=0;q<2;q++){const d=b.getChannelData(q);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*(1-i/L)**3}
   const cn=ax.createConvolver();cn.buffer=b;rev=ax.createGain();rev.gain.value=.35;rev.connect(cn);cn.connect(out);ax.resume().catch(()=>{});getVoices();
 }
@@ -285,7 +291,7 @@ function titleStep(dt){
   trail(ttl.s);for(const f of ttl.s.f){f.t+=dt;f.b=Math.max(0,f.b-dt*1.7);put(kindOf(f),f.x,f.y,Math.sin(time*1.3+f.x)*.08+f.r,pop(f.t*2.2)*f.z)}
   // a letter in the middle of its trick lies on top of the others
   for(const up of[0,1])ttl.L.forEach((l,i)=>{if((l.a!=null&&time-l.a<TRICK)==up)letter(l,i,clamp((ttl.t-.35-i*.24)/.55))});
-  drawBtn();{const I=insets();g.fillStyle='#00000038';g.font='600 10px ui-rounded,system-ui,sans-serif';g.textAlign='left';g.fillText('49',I.l+10,H-Math.max(7,I.b*.45))}const rd=sn.rd;sn.rd=null;drawSnail();sn.rd=rd;specks(dt)}
+  drawBtn();{const I=insets();g.fillStyle='#00000038';g.font='600 10px ui-rounded,system-ui,sans-serif';g.textAlign='left';g.fillText('54',I.l+10,H-Math.max(7,I.b*.45))}const rd=sn.rd;sn.rd=null;drawSnail();sn.rd=rd;specks(dt)}
 function begin(){if(!ttl||ttl.out)return;ttl.out=.001;sn.w=null;sn.t=0;sn.hap=1.4;idle=0;
   ttl.L&&ttl.L.forEach((l,i)=>{pluck(i,.15,.001+i*.055);fly.push({x:l.x+l.w/2,y:l.y-ttl.S*.5,d:.15+i*.05,t:0,k:i%4,p:i,vx:rnd(-.6,.6)*U,vy:-rnd(1.1,1.9)*U})});
   if(ttl.s&&ttl.s.len>U*2&&strokes.filter(s=>!s.dead).length<5){strokes.push(ttl.s);sn.q=ttl.s}}
@@ -1227,7 +1233,7 @@ function tankStep(dt){time+=dt;const T=tank;if(T.W!==W||T.H!==H)layTank();T.n+=(
 let expo=null,gal=null,galP=null,snap=0,flash=null;
 // ---- what is kept. Pictures and tunes live in the browser's own store, on this device only
 const galLoad=()=>galP||(galP=store('get',null,'gallery').then(v=>{gal=v&&Array.isArray(v.p)&&Array.isArray(v.s)?v:{p:[],s:[]};return gal}).catch(()=>gal={p:[],s:[]})),
-galKeep=()=>{if(!gal)return;try{store('put',{p:gal.p.map(({id,k,src,w,h,cur,fav,ink})=>({id,k,src,w,h,cur,fav,ink})),s:gal.s.map(({id,k,d,n,cur})=>({id,k,d,n,cur}))},'gallery').catch(()=>{})}catch(e){}},
+galKeep=()=>{if(!gal)return;try{return store('put',{p:gal.p.map(({id,k,src,w,h,cur,fav,ink})=>({id,k,src,w,h,cur,fav,ink})),s:gal.s.map(({id,k,d,n,cur})=>({id,k,d,n,cur}))},'gallery').then(()=>1,()=>0)}catch(e){}},
 trim=(L,n)=>{while(L.length>n){let i=L.length-1;while(i>0&&(L[i].fav||L[i].cur))i--;L.splice(i,1)}};
 const zip=async(u,C)=>{try{return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new C('gzip'))).arrayBuffer())}catch(e){return null}},
 packInk=()=>{const P=paint,S=P.S,n=S.w*S.h,u=new Uint8Array(n*4);[[S.z,170],[S.r,60],[S.g,60],[S.b,60]].forEach(([a,k],j)=>{for(let i=0,o=j*n;i<n;i++){const v=a[i]*k;u[o+i]=v>255?255:v}});return{u,w:S.w,h:S.h,cw:P.cw,ch:P.ch,q:P.q,st:P.st.filter(s=>!s.bub).map(s=>({k:s.k,x:s.x,y:s.y,r:s.r,z:s.z}))}},
@@ -1865,7 +1871,7 @@ document.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});do
 function drop(){for(const l of live.values())if(l.drag)(l.z||sn).grab=0;live.clear()}
 let fs=0,lock=null;
 function full(){if(!fs){fs=1;const d=document.documentElement;try{const r=d.requestFullscreen&&d.requestFullscreen({navigationUI:'hide'});r&&r.catch(()=>{})}catch(e){}}wake()}
-function wake(){try{if(!lock&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{lock=l;l.addEventListener('release',()=>lock=null)}).catch(()=>{})}catch(e){}}
+function wake(){if(asleep()&&bd.q>LULS)return;try{if(!lock&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{lock=l;l.addEventListener('release',()=>lock=null)}).catch(()=>{})}catch(e){}}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)fs=0});
 document.addEventListener('visibilitychange',()=>{last=0;drop();if(paint)paint.fl.clear();if(drums){drums.fl.clear();drums.sp=2;keepDrums()}if(pno){pno.fl.clear();quiet();for(const m in pno.vo)letGo(+m);keepPno()}if(tank){tank.fl.clear();keepTank()}if(booth){booth.fl.clear();if(document.hidden)camOff();else if(!booth.src||booth.src===booth.vid)camOn()}if(expo){expo.fl.clear();for(const k of expo.dk)if(k.hold){k.hold=0;k.a.tell({h:0})}}if(document.hidden){shotPaint(1);shotSong(1);shotPlot(1)}if(story){for(const l of story.fl.values())if(l.o){l.o.g0=0;l.o.tilt=0}story.fl.clear();keepStory()}if(song){song.fl.clear();if(rec){rec.stop=1;rec.end()}}if(document.hidden){save();keepSheet();ax&&ax.suspend()}else{ax&&ax.resume()}});
 addEventListener('pagehide',()=>{save();keepPno();keepTank();keepSheet()});
@@ -2006,7 +2012,10 @@ function snail(dt){
     const w=sn.w;w.n+=dt;const ny=clamp(w.y0+Math.sin(w.n*1.1)*U*1.3,U*2,GH-U*1.2);sn.x+=w.d*U*1.5*dt;turn(Math.atan2(ny-sn.y,w.d*U*1.5*dt),dt,3);sn.y=ny;w.s&&addPoint(w.s,sn.x,sn.y);if(w.n>4.2||sn.x<U*1.5||sn.x>GW-U*1.5){sn.w=null;sn.t=-6}}
   else if(sn.w&&idle<1){sn.w=null}
 }
-function drawSnail(){
+// a soft cap for the night. Its tip hangs down in front of her, with a pompom
+function nightcap(x,y){g.save();g.translate(x,y);g.rotate(.10);g.fillStyle='#5b4a9f';g.beginPath();g.moveTo(-.02,-.52);g.bezierCurveTo(.40,-.66,.74,-.40,.66,.02);g.lineTo(.52,.02);g.bezierCurveTo(.52,-.22,.36,-.34,.16,-.26);g.fill();g.fillStyle='#7a68c4';g.beginPath();g.moveTo(-.34,.02);g.bezierCurveTo(-.36,-.42,-.14,-.58,.06,-.53);g.bezierCurveTo(.30,-.46,.36,-.24,.34,.02);g.fill();rr(g,'#f4f0ff',-.40,-.05,.80,.18,.09);el(g,'#ffe08a',.59,.08,.12);g.restore()}
+function drawSnail(own){
+  if(bd&&!own)bd.sn=time;
   const z=U*1.08,tuck=sn.hide>.15&&sn.mode==='idle',roll=sn.mode==='roll'||tuck,breathe=Math.sin(time*2)*.02,q=sn.sq?Math.sin(sn.sq*14)*.13*sn.sq:0,mv=sn.mode==='ride'||sn.mode==='wash'||sn.w?Math.sin(time*9)*.05:0,hop=sn.hap>0&&!roll?Math.abs(Math.sin(sn.hap*8))*.35*Math.min(1,sn.hap):0;
   g.save();g.translate(sn.x+Math.sin((sn.no||0)*24)*U*.16*Math.min(1,(sn.no||0)*2),sn.y);const fx=Math.sin(sn.fx*Math.PI/2),duck=1-Math.abs(fx);g.rotate(roll?0:sn.a);g.scale(z*(1+q+mv),z*(1-q+breathe));g.lineCap=g.lineJoin='round';
   if(!roll&&!tank){g.fillStyle='#00000022';g.beginPath();g.ellipse(.05,.14,1.02,.13,0,0,TAU);g.fill()}
@@ -2014,15 +2023,15 @@ function drawSnail(){
   const sl=Math.max(sn.sleep,duck*.85),B='#ffd9a8',B2='#f0b67c';
   if(!roll){g.save();g.scale(fx||.001,1);
     // body
-    const hd=lerp(0,-.18,sl);g.fillStyle=B2;g.beginPath();g.moveTo(-1.12,.1);g.quadraticCurveTo(-.7,-.16,-.2,-.2);g.lineTo(.5,-.2);g.quadraticCurveTo(.56,-.6-hd,.78,-.74-hd);g.bezierCurveTo(1.12,-.86-hd,1.32,-.52-hd,1.16,-.26-hd*.5);g.quadraticCurveTo(1.1,.08,.86,.12);g.closePath();g.fill();
+    const hd=lerp(0,-.18,sl)+(sn.yawn||0)*.12;g.fillStyle=B2;g.beginPath();g.moveTo(-1.12,.1);g.quadraticCurveTo(-.7,-.16,-.2,-.2);g.lineTo(.5,-.2);g.quadraticCurveTo(.56,-.6-hd,.78,-.74-hd);g.bezierCurveTo(1.12,-.86-hd,1.32,-.52-hd,1.16,-.26-hd*.5);g.quadraticCurveTo(1.1,.08,.86,.12);g.closePath();g.fill();
     g.fillStyle=B;g.beginPath();g.moveTo(-1.08,.07);g.quadraticCurveTo(-.7,-.12,-.2,-.24);g.lineTo(.52,-.26);g.quadraticCurveTo(.6,-.64-hd,.8,-.76-hd);g.bezierCurveTo(1.12,-.86-hd,1.28,-.54-hd,1.13,-.3-hd*.5);g.quadraticCurveTo(1.06,.02,.84,.05);g.closePath();g.fill();
     // eyes on stalks
     const lx=sn.look?clamp((sn.look.x-sn.x)*sn.face/U/4,-1,1):0,ly=sn.look?clamp((sn.look.y-sn.y)/U/4,-1,1):0;
     for(const s of[0,1]){const x0=.82+s*.2,y0=-.7-hd,w=Math.sin(time*2.3+s*1.4)*.04,x=x0+(s?.10:-.10)+w,y=lerp(y0-.46-(sn.hap>0?.08:0),y0-.06,sl);ex+=x/2;ey+=y/2;g.strokeStyle=B;g.lineWidth=.12;g.beginPath();g.moveTo(x0,y0);g.lineTo(x,y);g.stroke();
-      if(sn.sleep>.5||sn.blink<0||sn.hap>.3){g.fillStyle=B;g.beginPath();g.arc(x,y,.17,0,TAU);g.fill();g.strokeStyle='#5a3528';g.lineWidth=.055;g.beginPath();sn.sleep>.5||sn.blink<0&&sn.hap<=.3?g.arc(x,y-.03,.1,.3,Math.PI-.3):g.arc(x,y+.06,.1,Math.PI+.2,-.2);g.stroke()}
+      if(sn.sleep>.5||sn.yawn>.3||sn.blink<0||sn.hap>.3){g.fillStyle=B;g.beginPath();g.arc(x,y,.17,0,TAU);g.fill();g.strokeStyle='#5a3528';g.lineWidth=.055;g.beginPath();sn.sleep>.5||sn.yawn>.3||sn.blink<0&&sn.hap<=.3?g.arc(x,y-.03,.1,.3,Math.PI-.3):g.arc(x,y+.06,.1,Math.PI+.2,-.2);g.stroke()}
       else{g.fillStyle='#fff';g.beginPath();g.arc(x,y,.185,0,TAU);g.fill();g.fillStyle='#3a2530';g.beginPath();g.arc(x+.045+lx*.05,y+.01+ly*.05,.115,0,TAU);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x+.085+lx*.05,y-.04+ly*.05,.045,0,TAU);g.fill()}}
-    g.fillStyle='#ff8f8f90';g.beginPath();g.arc(.88,-.38-hd*.6,.1,0,TAU);g.fill();g.strokeStyle='#8a4a38';g.lineWidth=.05;g.beginPath();g.arc(1.03,-.44-hd*.6,.12,.25,Math.PI-.7);g.stroke();
-    px(()=>dress(sn,{h:[ex,ey-.13,.95],g:[ex,ey,.21]},z));g.restore();
+    g.fillStyle='#ff8f8f90';g.beginPath();g.arc(.88,-.38-hd*.6,.1,0,TAU);g.fill();g.strokeStyle='#8a4a38';g.lineWidth=.05;if(sn.yawn>.05){const y=sn.yawn;el(g,'#8a4a38',1.02,-.36-hd*.6,.07+y*.045,.03+y*.15);el(g,'#ff8f9c',1.02,-.30-hd*.6+y*.04,.05+y*.02,y*.07)}else{g.beginPath();g.arc(1.03,-.44-hd*.6,.12,.25,Math.PI-.7);g.stroke()}
+    px(()=>dress(sn,{h:[ex,ey-.13,.95],g:[ex,ey,.21]},z));if(sn.cap)nightcap(ex,ey-.21);g.restore();
   }
   // shell
   if(tuck){const pk=Math.max(0,Math.sin(time*2.2))*.42;g.fillStyle='#ffd9a8';for(const e of[.42,.72]){g.strokeStyle='#ffd9a8';g.lineWidth=.12;g.beginPath();g.moveTo(e*.7,-.6);g.lineTo(e,-.72-pk);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(e,-.76-pk,.17,0,TAU);g.fill();g.fillStyle='#3a2530';g.beginPath();g.arc(e+.03,-.76-pk,.1,0,TAU);g.fill()}}
@@ -2088,11 +2097,112 @@ function animals(dt){
 // ---------- the moon hangs beside the little house. A tap on it brings the morning, and so does any touch once it has been dark for a while ----------
 const moonAt=()=>{const p=homeAt();return[p.x-U*2.3,p.y+U*.1]};
 function wakeUp(){if(dawn)return;dawn=1;const[x,y]=moonAt();puff(x,y,'#fff1b0',14,1.3);[0,2,4,7].forEach((n,i)=>pluck(n,.11,.001+i*.09))}
-function drawMoon(N){const[x,y]=moonAt(),a=2.55,d=U*.42,r=U*.75,q=Math.acos(d/2/r),z=1+Math.sin(time*2.2)*.05;g.save();g.translate(x,y);g.scale(z,z);g.fillStyle='#fff1b0';for(const[k,v]of[[1.45,.10],[1.2,.14]]){g.globalAlpha=N*v;g.beginPath();g.arc(0,0,r*k,0,TAU);g.fill()}
+function drawMoon(N,p=moonAt()){const[x,y]=p,a=2.55,d=U*.42,r=U*.75,q=Math.acos(d/2/r),z=1+Math.sin(time*2.2)*.05;g.save();g.translate(x,y);g.scale(z,z);g.fillStyle='#fff1b0';for(const[k,v]of[[1.45,.10],[1.2,.14]]){g.globalAlpha=N*v;g.beginPath();g.arc(0,0,r*k,0,TAU);g.fill()}
   g.globalAlpha=N;g.rotate(a+Math.PI+Math.sin(time*1.1)*.07);g.beginPath();g.arc(0,0,r,-(Math.PI-q),Math.PI-q);g.arc(-d,0,r,q,-q,true);g.closePath();g.fill();g.restore();g.globalAlpha=1}
 // ---------- lullaby, only at night ----------
 const LUL=[4,-1,5,-1,4,-1,2,-1,3,-1,4,-1,2,-1,-1,-1,2,-1,3,-1,2,-1,0,-1,1,-1,2,-1,0,-1,-1,-1];
 function lullaby(dt){if(night<.7)return;lull-=dt;if(lull<0){lull=.62;const i=lullaby.i=((lullaby.i??-1)+1)%32,n=LUL[i];const v=.07*clamp(1.500-nightT/200);if(v>.002){if(n>=0)tone(hz(60+SC[n]),{v,d:2,a:.03});if(i%8==0)tone(hz(48+[0,-3,5,7][i>>3]),{v:v*.8,d:4.500,a:.4})}}}
+
+// ---------- cosy bedtime: a grown-up picks 10, 20 or 30 minutes. Then dusk falls over whatever is open, Cara yawns, and a lullaby plays until she sleeps ----------
+const REST=3*36e5,DUSKS=75,SLEEPS=5,YAWNS=[5,24,42,60],LULS=170,VOLS=[.18,.45,1];
+// bd: end is when dusk starts, z: Cara sleeps and the rooms are closed, t: seconds since dusk started, k: how far the bedroom has faded in
+let bd=null,vlG=null,roomG=null,lulG=null,volN=2,bedCv=null,bedG=null,dots=null,panel=null;
+try{const v=+(localStorage.getItem('caracolor-volume')??2);if(VOLS[v])volN=v;const d=JSON.parse(localStorage.getItem('caracolor-bed')||'null');if(d&&isFinite(d.end)&&Date.now()<d.end+REST&&d.end<Date.now()+36e5)bd={end:d.end,z:d.z?1:0,t:d.z?DUSKS:0,k:d.z?1:0,q:d.z?LULS:0,y:-1}}catch(e){}
+const bedKeep=()=>{try{bd?localStorage.setItem('caracolor-bed',JSON.stringify({end:bd.end,z:bd.z})):localStorage.removeItem('caracolor-bed')}catch(e){}};
+// every room plays into roomG, because this is what the context gives out as its destination. The lullaby has its own way past it, and the grown-up's volume is behind both
+function soundWays(){vlG=ax.createGain();roomG=ax.createGain();lulG=ax.createGain();vlG.gain.value=VOLS[volN];lulG.gain.value=0;roomG.connect(vlG);lulG.connect(vlG);vlG.connect(ax.destination);Object.defineProperty(ax,'destination',{value:roomG,configurable:true})}
+function setVol(i){volN=i;try{localStorage.setItem('caracolor-volume',i)}catch(e){}if(vlG)vlG.gain.setTargetAtTime(VOLS[i],ax.currentTime,.05)}
+function bedIn(min){const was=bd;bd={end:Date.now()+min*6e4,z:0,t:0,k:0,q:0,y:-1};bedKeep();if(was)bedShow(0);dotsLook()}
+function bedOff(){const was=bd&&bd.on;bd=null;bedKeep();sn.yawn=0;bedShow(0);dotsLook();if(was)wake()}
+const asleep=()=>!!(bd&&bd.z&&bd.k>=1);
+function bedShow(on){if(ax){roomG.gain.setTargetAtTime(1,ax.currentTime,.4);lulG.gain.setTargetAtTime(0,ax.currentTime,.4)}if(!bedCv)return;bedCv.className=on?'on':'';if(!on)bedCv.style.pointerEvents='none';if(!on)try{bf&&bf.contentWindow.caraNap(0)}catch(e){}}
+function bedStart(){bd.on=1;bd.st=Array.from({length:46},()=>({x:Math.random(),y:Math.random()*.62,r:rnd(.035,.085),p:rnd(0,9)}));bd.nx=0;bd.bar=0;bd.rg=1;
+  if(!bedCv){bedCv=document.createElement('canvas');bedCv.id='bed';bedCv.setAttribute('aria-hidden','true');bedG=bedCv.getContext('2d');document.body.appendChild(bedCv);
+    const no=e=>{e.preventDefault();e.stopPropagation()};for(const n of['pointermove','pointerup','pointercancel','touchstart','touchmove'])bedCv.addEventListener(n,no,{passive:false});
+    // once she sleeps a touch only lights a little star. Hours later it is a new playtime
+    bedCv.addEventListener('pointerdown',e=>{no(e);if(!bd||!bd.z)return;if(Date.now()>bd.end+REST){bedOff();return}bd.st.push({x:e.clientX/W,y:e.clientY/H,r:rnd(.07,.12),p:rnd(0,9),t:0,own:1});if(bd.st.length>80)bd.st.splice(46,1)})}
+  void bedCv.offsetWidth;bedCv.className='on'}
+// true: Cara sleeps, and nothing else needs to be drawn
+function bedStep(dt){dotsStep();if(!bd)return false;if(Date.now()<bd.end)return false;const B=bd;if(!B.on)bedStart();
+  bedCv.style.pointerEvents=B.z?'auto':'none';
+  if(!B.z){B.t+=dt;const i=YAWNS.findIndex(a=>B.t>=a&&B.t<a+2.8);sn.yawn=i<0?0:Math.sin(Math.PI*(B.t-YAWNS[i])/2.8)**.7;if(i>=0&&i!==B.y){B.y=i;tone(400,{to:215,g:1.5,d:1.9,v:.07,a:.5});tone(804,{to:432,g:1.5,d:1.6,v:.012,a:.5})}
+    if(B.t>DUSKS&&!snap&&!slide){B.z=1;sn.yawn=0;bedKeep();dotsLook()}}
+  else if(B.k<1){B.k=Math.min(1,B.k+dt/SLEEPS);if(B.k>=1){if(!ttl)goHome();else if(ttl.out)toTitle();save()}}
+  else if((B.q+=dt)>LULS&&lock){lock.release().catch(()=>{});lock=null}
+  lullaby2();
+  // the bedroom hardly moves, so half the pictures are enough
+  if(B.k>=1&&(B.fr=!B.fr))return true;drawBed(B.k>=1?dt*2:dt);if(B.k>=1)time+=dt*2;return B.k>=1}
+// ---- Wiegenlied, Johannes Brahms, 1868. Two notes lead in, then sixteen bars of three beats
+const WIEG=['4:.5 4:.5','7:1.5 4:.5 4:1','7:2 4:.5 7:.5','12:1 11:1.5 9:.5','9:1 7:1 2:.5 4:.5','5:1 2:1 2:.5 4:.5','5:2 2:.5 5:.5','11:.5 9:.5 7:1 11:1','12:2 0:.5 0:.5','12:2 9:.5 5:.5','7:2 4:.5 0:.5','5:1 7:1 9:1','7:2 0:.5 0:.5','12:2 9:.5 5:.5','7:2 4:.5 0:.5','5:1 4:1 2:1','0:3'].map(b=>b.split(' ').map(n=>n.split(':').map(Number))),
+  // the left hand: a low note, then two soft ones above it
+  WC={C:[-12,-5,-8],G:[-13,-5,-7],F:[-7,-3,0]},WB='CCCCGGGCFCGCFCGC';
+function lulNote(k,m,v,t,len){const q=smp['_'+k],e=ax.createGain();e.connect(lulG);if(q){const i=clamp(Math.round(m/3),0,4),s=ax.createBufferSource(),r=2**((m-i*3)/12);s.buffer=q.b;s.playbackRate.value=r;e.gain.setValueAtTime(v,t);e.gain.setTargetAtTime(0,t+len,.45);s.connect(e);s.start(t,q.on+i*SMP[k][1],(SMP[k][1]-.02)/r);s.stop(t+len+3)}
+  else{const o=ax.createOscillator();o.frequency.value=hz(60+m);e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(v*.3,t+.03);e.gain.exponentialRampToValueAtTime(.0001,t+len+1);o.connect(e);o.start(t);o.stop(t+len+1.1)}}
+function lullaby2(){const B=bd;if(!ax||ax.state!=='running')return;const T=ax.currentTime,rg=B.z?0:1-ss(B.t/DUSKS)*.8,lg=(B.t<8?0:.35+.65*ss((B.t-8)/50))*(1-ss((B.q-100)/60));
+  if(Math.abs(rg-B.rg)>.02||rg!==B.rg&&B.z){B.rg=rg;roomG.gain.setTargetAtTime(rg,T,.5)}if(lg!==B.lg&&(!(T-B.lt<.25))){B.lg=lg;B.lt=T;lulG.gain.setTargetAtTime(lg,T,.3)}
+  smpGet('star');smpGet('harp');if(B.t<8||B.q>165)return;if(B.nx<T-.5){B.nx=T+.15}
+  while(B.nx<T+.35){const b=B.bar%17,q=.80+.12*ss(B.q/60),W1=WIEG[b];let t=B.nx;for(const[m,d]of W1){lulNote('star',m,.55,t,d*q);t+=d*q}
+    if(b){const c=WC[WB[b-1]];c.forEach((m,i)=>lulNote('harp',m,i?.26:.42,B.nx+i*q,(3-i)*q))}
+    // the last bar is held for two beats when the song starts again, the lead-in is its third beat
+    B.nx+=(b===16?2:b?3:1)*q;B.bar++}}
+// ---- the picture: night over the room, and at the end Cara's own bed
+function drawBed(dt){const B=bd,q=bedG,d=Math.min(D,B.k>0?2:1.5);if(bedCv.width!==(W*d|0)||bedCv.height!==(H*d|0)){bedCv.width=W*d|0;bedCv.height=H*d|0;bedCv.style.width=W+'px';bedCv.style.height=H+'px'}
+  q.setTransform(d,0,0,d,0,0);q.globalAlpha=1;q.clearRect(0,0,W,H);const k=ss(B.k),N=ss(B.t/58)*.60,sky2=q.createLinearGradient(0,0,0,H);sky2.addColorStop(0,'#2a2f66');sky2.addColorStop(1,'#4a5a94');q.fillStyle=sky2;q.globalAlpha=N+(1-N)*k;q.fillRect(0,0,W,H);
+  const own=g,A=Math.max(k,clamp((B.t-14)/30));q.fillStyle='#fff3b8';for(const s of B.st){if(s.own){s.t+=dt;if(s.t>14)continue}const a=(s.own?ss(s.t*2)*ss((14-s.t)/3):A)*(.45+.4*Math.sin(time*1.3+s.p)),x=s.x*W,y=s.y*H,r=s.r*U;q.globalAlpha=a*.25;q.beginPath();q.arc(x,y,r*2.4,0,TAU);q.fill();q.globalAlpha=a;q.beginPath();q.arc(x,y,r,0,TAU);q.fill()}
+  if(B.st.length>46)B.st=B.st.filter(s=>!s.own||s.t<14);
+  g=q;try{const rise=ss(B.t/50),ma=Math.max(k,ss((B.t-3)/18)*(ttl||paint||song||story||tank||expo||booth||pno||drums||beach?1:1-night));if(ma>0)drawMoon(ma,[W*(H>W?.24:.16),H*(H>W?.17:.24)+(1-rise)*U*2.5]);
+    if(k>0)bedRoom(k);else bedGuest(dt)}catch(e){console.error(e)}g=own}
+const posed=(o,f)=>{const was={};for(const k in o){was[k]=sn[k];sn[k]=o[k]}f();Object.assign(sn,was)};
+function bedRoom(k){const wide=W>H,z=Math.min(W/(U*8.4),H/(U*(wide?6.2:11)),PAD?1.5:1.25),x=W/2,y=H*(wide?.70:.66),s=U*z;g.save();g.globalAlpha=k;
+  for(const[c,h,p,a]of[['#3f5288',.60,.4,.05],['#354878',.70,2.2,.045],['#2c3d69',.80,4.1,.03]]){g.fillStyle=c;g.beginPath();g.moveTo(0,H);for(let i=0;i<=24;i++)g.lineTo(W*i/24,H*(h+Math.sin(i/24*4.4+p)*a));g.lineTo(W,H);g.fill()}
+  g.translate(x,y);g.scale(s,s);el(g,'#1c274a66',0,1.12,3.5,.22);
+  rr(g,'#8a5a36',-3.25,-1.35,.42,2.5,.2);rr(g,'#a8703f',-3.25,-1.35,.34,2.4,.17);el(g,'#c98a4e',-3.06,-1.42,.27);rr(g,'#8a5a36',2.84,-.35,.38,1.5,.18);rr(g,'#a8703f',2.84,-.35,.30,1.4,.15);el(g,'#c98a4e',2.99,-.40,.23);
+  rr(g,'#a8703f',-3.0,.42,6.0,.50,.16);rr(g,'#c98a4e',-3.0,.42,6.0,.34,.14);rr(g,'#eef0fb',-2.9,-.08,5.8,.62,.24);rr(g,'#c9d3f0',-2.72,-.50,1.95,.62,.29);rr(g,'#f6f8ff',-2.72,-.56,1.90,.58,.28);
+  const br=Math.sin(time*1.25)*.018;g.save();g.translate(-.45,.22);g.scale(1.55/U,1.55/U*(1+br));
+  posed({x:0,y:0,a:0,fx:-1,face:-1,sleep:1,hap:0,sq:0,mode:'idle',hide:0,w:null,rd:null,u:0,h:0,g:0,no:0,look:null,yawn:0,cap:1},()=>{const n=g.globalAlpha;drawSnail(k);g.globalAlpha=n});g.restore();g.globalAlpha=k;
+  // the blanket goes up and down with her breath
+  const t=-.62-br*4;g.fillStyle='#6d5bb5';g.beginPath();g.moveTo(-.95,.62);g.lineTo(-.95,t+.28);g.quadraticCurveTo(-.3,t-.18,.6,t-.10);g.quadraticCurveTo(2.0,t+.02,2.92,.02);g.lineTo(2.92,.62);g.closePath();g.fill();g.save();g.clip();for(const[a,b,c]of[[-.2,-.28,0],[.55,.10,1],[1.2,-.36,2],[1.85,.16,0],[2.45,.0,1],[-.35,.36,2],[1.15,.42,1]]){g.fillStyle=['#ffe08a','#ff9ac6','#9fd8f5'][c];g.beginPath();for(let i=0;i<10;i++){const u=i*Math.PI/5-Math.PI/2,r=i%2?.075:.165;g.lineTo(a+Math.cos(u)*r,b+t*.3+Math.sin(u)*r)}g.fill()}g.restore();
+  ln(g,'#f4f0ff',.24,[-.92,.56],[-.92,t+.34]);
+  g.restore()}
+// a room without Cara gets her as a guest, and at the beach her own picture steps aside while she yawns
+function bedGuest(dt){const B=bd;if(beach){let c=null;try{c=bf.contentWindow.caraNap(sn.yawn>.02?1:0)}catch(e){}if(c&&sn.yawn>.02){g.save();g.translate(c.x,c.y);g.rotate(c.r);g.scale(c.s/U*.62,c.s/U*.62);posed({x:0,y:U*.62,a:0,fx:c.f,face:c.f,sleep:0,hap:0,sq:0,mode:'idle',hide:0,w:null,rd:null,u:0,h:0,g:0,no:0,look:null},()=>drawSnail(1));g.restore()}return}
+  if(!(story||booth)&&!(paint&&time-(B.sn||0)>.5)){B.gx=0;return}B.gx=Math.min(1,(B.gx||0)+dt/4);const m=story||booth||paint,h=m.tall===false?H:H-(m.t||0),x=lerp(-U*2,U*1.9+insets().l,ss(B.gx));
+  posed({x,y:h-U*.45,a:0,fx:1,face:1,sleep:0,hap:0,sq:0,mode:'idle',hide:0,w:B.gx<1?{}:null,rd:null,u:0,no:0,look:null},()=>drawSnail(1))}
+
+window.BED={get bd(){return bd},bedIn,bedOff,openPanel,readCopy,saveCopy,setVol,get ways(){return{vlG,roomG,lulG}}};
+
+// ---------- the grown-ups' corner: three small dots on the title, held for a second and a half ----------
+const dotsOn=()=>!!(bd?bd.z||ttl&&!ttl.out&&!beach:ttl&&!ttl.out);
+function dotsLook(){if(dots)dots.className=(bd?'moon':'')+(bd&&bd.z?' late':'')}
+function dotsStep(){if(!dots){dots=document.createElement('button');dots.id='dots';dots.setAttribute('aria-label','For grown-ups: hold to open');dots.innerHTML='<svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18" fill="none" stroke="#ffc21f" stroke-width="4" stroke-linecap="round" pathLength="100" opacity="0" transform="rotate(-90)"/><g class="d"><circle cx="-8" r="2.6"/><circle r="2.600"/><circle cx="8" r="2.6"/></g><path class="m" d="M4-10A10.500 10.500 0 1 0 10 5 8.500 8.500 0 0 1 4-10z"/></svg>';
+    let t=0,iv=0,id=-1;const ring=dots.querySelector('circle'),off=()=>{clearInterval(iv);t=0;id=-1;ring.setAttribute('opacity',0)},no=e=>{e.preventDefault();e.stopPropagation()};
+    dots.addEventListener('pointerdown',e=>{no(e);audio();if(t)return;t=performance.now();id=e.pointerId;iv=setInterval(()=>{const k=(performance.now()-t)/1500;ring.setAttribute('stroke-dasharray',Math.min(1,k)*100+' 200');ring.setAttribute('opacity',1);if(k>=1){off();openPanel()}},16)});
+    for(const n of['pointerup','pointercancel','pointerleave'])dots.addEventListener(n,e=>{e.stopPropagation();if(e.pointerId===id)off()});for(const n of['touchstart','pointermove'])dots.addEventListener(n,no,{passive:false});dots.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();openPanel()}});document.body.appendChild(dots);dotsLook()}
+  const on=dotsOn();if(dots.hidden===on)dots.hidden=!on;const k=[W,H].join();if(dots.k!==k){dots.k=k;const I=insets();dots.style.left=(tallT()?I.l+4:W/2-22)+'px';dots.style.top=I.t+(tallT()?2:4)+'px'}}
+const PANEL=`<div class="card" tabindex="-1"><header><h2>For grown-ups</h2><button class="x" aria-label="Close">✕</button></header>
+<section><h3>Cosy bedtime</h3><p class="bt"></p><div class="row t"><button data-m="10">10 min</button><button data-m="20">20 min</button><button data-m="30">30 min</button></div><div class="row r"><button data-m="5">5 more minutes</button><button class="off"></button></div></section>
+<section><h3>Volume</h3><p>The app never gets louder than this. The buttons on the device still work as usual.</p><div class="row v"><button data-v="0">Quiet</button><button data-v="1">Medium</button><button data-v="2">Full</button></div></section>
+<section><h3>Gallery backup</h3><p class="gt" role="status"></p><div class="row"><button class="save">Save a copy</button><button class="load">Bring a copy back</button></div></section></div>`;
+const plural=(n,w)=>n+' '+w+(n===1?'':'s'),count=(p,s)=>[p&&plural(p,'picture'),s&&plural(s,'tune')].filter(Boolean).join(' and ');
+function openPanel(){if(panel)return;const P=panel=document.createElement('div');P.id='grownups';P.setAttribute('role','dialog');P.setAttribute('aria-modal','true');P.setAttribute('aria-label','For grown-ups');P.innerHTML=PANEL;const $=s=>P.querySelector(s),say=t=>$('.gt').textContent=t;
+  for(const n of['pointerdown','pointermove','pointerup','pointercancel','touchstart','touchmove','touchend'])P.addEventListener(n,e=>e.stopPropagation());
+  const close=()=>{clearInterval(P.iv);P.remove();panel=null},look=()=>{const left=bd?bd.end-Date.now():0,z=bd&&bd.z;$('.bt').textContent=!bd?'Pick how long playtime lasts. Then it gets dark in every adventure, Cara yawns and a lullaby plays.':z?'Cara is asleep. She sleeps for three hours, or until you wake her up here.':left>0?`Dusk falls in ${left>9e4?plural(Math.round(left/6e4),'minute'):'about a minute'}.`:'It is getting dark. Cara falls asleep in about a minute.';
+    $('.t').hidden=!!z;$('.r').hidden=!bd;$('.off').textContent=z?'Wake Cara up':'Turn bedtime off';P.querySelectorAll('.v button').forEach((b,i)=>b.setAttribute('aria-pressed',i===volN))};
+  P.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===P||b&&b.className==='x'){close();return}if(!b)return;if(b.dataset.m){const z=bd&&bd.on;bedIn(+b.dataset.m);wake();if(z){close();return}}else if(b.className==='off'){const z=bd&&bd.z;bedOff();if(z){close();return}}else if(b.dataset.v){setVol(+b.dataset.v);audio();if(ax&&!asleep())for(const[i,m]of[0,4,7].entries())tone(hz(60+m),{at:.08+i*.14,v:.2,d:.9})}
+    else if(b.className==='save'){const n=saveCopy();if(n)say(n)}else if(b.className==='load')loadCopy(say);look()});
+  P.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.body.appendChild(P);look();P.iv=setInterval(look,1000);$('.card').focus({preventScroll:true});say('…');galLoad().then(()=>{const n=count(gal.p.length,gal.s.length);$('.save').disabled=!n;say(n?`${n} on this device. If the app is deleted they are gone, so keep a copy in Files or in the cloud.`:'The gallery is still empty.')})}
+// ---- the copy is one web page: it shows the pictures in any browser, and the app can read it back
+function saveCopy(){if(!gal)return'';const day=new Date(),name=`caracolor-gallery-${day.getFullYear()}-${String(day.getMonth()+1).padStart(2,'0')}-${String(day.getDate()).padStart(2,'0')}.html`,pics=gal.p.map(p=>`<img alt="" src="${p.src}" data-id="${+p.id}" data-k="${String(p.k).replace(/[^\w]/g,'')}" data-w="${+p.w}" data-h="${+p.h}" data-fav="${p.fav?1:0}">`).join('\n');
+  const f=new File([`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caracolor gallery</title><style>body{margin:0;padding:24px;background:#fbf6ea;font:18px ui-rounded,system-ui,sans-serif;color:#4a4360}main{display:flex;flex-wrap:wrap;gap:20px}img{height:260px;max-width:100%;object-fit:contain;background:#fff;padding:10px;border-radius:12px;box-shadow:0 2px 10px #0002}</style></head><body><h1>Caracolor gallery</h1><p>To bring everything back, open the app, hold the three dots on the title and choose “Bring a copy back”.</p><main>\n${pics}\n</main><script type="application/json" id="tunes">${JSON.stringify(gal.s.map(({id,k,d,n})=>({id,k,d,n,fav:0}))).replace(/</g,'\\u003c')}<\/script></body></html>`],name,{type:'text/html'});
+  const down=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
+  let can=0;try{can=matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})}catch(e){}if(can)navigator.share({files:[f]}).catch(e=>{if(e.name!=='AbortError')down()});else down();return`The copy holds ${count(gal.p.length,gal.s.length)}.`}
+function loadCopy(say){const i=document.createElement('input');i.type='file';i.accept='.html,text/html';i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;say('…');try{const r=await readCopy(await f.text());say(r)}catch(e){say('This file is not a copy of the gallery. Nothing was changed.')}};i.click()}
+// nothing that already hangs there is ever pushed out by a copy
+async function readCopy(text){const d=new DOMParser().parseFromString(text,'text/html'),J=d.getElementById('tunes');if(!J)throw 0;const num=v=>typeof v==='number'&&isFinite(v),P=[...d.querySelectorAll('img[data-id]')].map(m=>({id:+m.dataset.id,k:m.dataset.k,src:m.getAttribute('src'),w:+m.dataset.w,h:+m.dataset.h,cur:0,fav:m.dataset.fav==='1'?1:0})).filter(p=>p.id>0&&p.w>0&&p.h>0&&/^\w{1,12}$/.test(p.k)&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.src));
+  const snd=k=>typeof k==='string'&&(isK(k)||k==='mic0'||k==='mic1'),S=JSON.parse(J.textContent).filter(q=>q&&num(q.id)&&Array.isArray(q.d)&&q.d.length<400&&(q.k==='mel'?num(q.n)&&q.n>0&&q.n<=64&&q.d.every(a=>Array.isArray(a)&&num(a[0])&&num(a[1])&&snd(a[2])):q.k==='plot'&&q.d.every(a=>Array.isArray(a)&&snd(a[0])&&num(a[1])&&num(a[2])&&num(a[3])))).map(q=>({id:q.id,k:q.k,d:q.d,n:q.n||0,cur:0}));
+  await galLoad();const add=(L,N,max)=>{const have=new Set(L.map(q=>q.id)),n=N.filter(q=>!have.has(q.id)&&have.add(q.id)).sort((a,b)=>(b.fav||0)-(a.fav||0)||b.id-a.id),put=n.slice(0,Math.max(0,max-L.length));L.push(...put);L.sort((a,b)=>b.id-a.id);return[put.length,n.length-put.length]},was=[gal.p.slice(),gal.s.slice()];
+  const[a,b]=add(gal.p,P,40),[x,y]=add(gal.s,S,30);if((a||x)&&!await galKeep()){[gal.p,gal.s]=was;return'There is no room on this device for the copy. Nothing was changed.'}
+  return a||x?`${count(a,x)} came back.`+(b||y?` The gallery is full, so ${count(b,y)} had to stay in the copy.`:''):b||y?'The gallery is full. Delete a few pictures first, then try again.':'Everything in this copy is already in the gallery.'}
 
 // ---------- picture ----------
 let sky=null;
@@ -2137,6 +2247,7 @@ function step(dt){const ec=beach?edge:(paint||song||story||tank||expo||booth||pn
   if(flash)drawFlash(dt);
   if(hm){g.lineCap='round';g.lineWidth=U*.16;g.strokeStyle='#ffc21f';g.beginPath();g.arc(p.x,p.y,U*.80,-Math.PI/2,-Math.PI/2+TAU*Math.max(k,.001));g.stroke();if(k>=1)goHome()}}
 function scene(dt){
+  if(bedStep(dt))return;
   if(beach){beachStep(dt);return}
   if(paint){paintStep(dt);return}
   if(song){songStep(dt);return}
