@@ -43,6 +43,16 @@ In the garden, animals can also live in the house. Drag one onto it and it moves
 
 The garden has three places: the meadow, the beach and the snow. The round button in the top left corner shows the next one; tap it to go there. Each place keeps its own lines while the app is open. The places also change by themselves after a few minutes, or when Cara wanders off the edge.
 
+## Cara shows how
+
+When nobody has touched the screen for about 20 seconds, Cara hops over and shows one trick, without words. A white hand shows where the finger goes: a ring in the grass that turns into a music box, blue and yellow that make green, an emoji that becomes a speech bubble, a finger the fish come to look at.
+
+- Any touch ends it at once, and the touch works as usual.
+- What she makes is only pretend. It disappears again, and nothing the child made is changed or washed away.
+- Every adventure has two to four tricks, and they take turns. After three in a row without a touch she lets the screen rest.
+- On the beach she starts a few seconds after it opens, with the ball.
+- She does not show anything at night, while something is being recorded, or while the drums are playing by themselves. While a song or a record plays she waits twice as long.
+
 ## The painting table
 
 Touch the rainbow with the fingerprints on the title screen. You get a sheet of paper, seven pots of wet finger paint and a row of stickers.
