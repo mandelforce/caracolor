@@ -159,6 +159,7 @@ Touch the little house on the title screen to play house. The tray has seven gro
   - *Friends:* big dolls carry babies, small ones ride in the car, a tap on a held ball throws it to a friend. Friends who meet cuddle, but the mouse runs from the cat, and cats and dogs knock over the blocks.
   - *Clothes:* with a cape one can fly, everybody bows to the crown, the tutu twirls, and cake with a party hat brings a birthday song.
   - *Weather:* under a rain cloud an umbrella keeps dry, and frog and turtle enjoy it. In the snow, dolls dream of a coat until they get something warm.
+  - *Places:* the fridge, the jars, the garden tree, the toy boxes and the coat hooks give something when tapped, but never more than a few things. In the sea dolls, animals, the ball and the teddy swim. The snowman wears hats, glasses and scarves. Every place starts with things that go together, and a house from before gets a stove once.
   - *Feelings:* an emoji is also felt. The sleepy one makes a doll yawn, music makes everybody dance, and a sad one brings a friend to comfort.
 - **Sponge:** pull it out to wash. Friends and furniture get clean and shiny, little things and speech bubbles are washed away. Tap it and Cara comes and tidies up. Hold it for a second and a half to empty the whole room.
 - **Messy faces:** cake, soup, pizza, cookies and bananas leave smudges. The sponge, Cara or a bath gets the face clean again.
