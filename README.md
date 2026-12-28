@@ -6,7 +6,9 @@ A finger leaves a thick, colourful line. Flowers pop up along it, and a snail sl
 
 ## Play
 
-Open the page and touch anywhere.
+Open the page and touch Cara, her rainbow line or the ground around her. That opens the garden. The pictures open the other adventures.
+
+The name on the title screen is a toy too. Touch a letter and it plays a note and does its own trick: the C snaps like a mouth, the l is a spring, the two shells spin and sing. Slide a finger over the letters to play them like a tune. The name never opens anything.
 
 | Do this | What happens |
 |---|---|
