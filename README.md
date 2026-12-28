@@ -157,7 +157,7 @@ Touch the sandcastle on the title screen. A castle of wet sand is waiting, and i
 - Some castles hide shells, starfish or a crab. Tap the sun and it sets, and the moon and the stars come out. Tap the moon for morning.
 - Hold the three small dots for a second and a half for more buttons: look at the beach from above, look from the sea, move along the beach, and hold the flag for a fresh beach.
 
-Hold the little house for a second and a half to go back to the title. The castles stay as they are until the app is closed.
+Hold the little house for a second and a half to go back to the title. The castles stay as they are, also when the app is closed and opened again: broken walls, drip towers, holes, flags and shells. Only the flag for a fresh beach clears everything.
 
 ## For grown-ups
 
