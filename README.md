@@ -58,6 +58,8 @@ Touch the rainbow with the fingerprints on the title screen. You get a sheet of 
 - Drag Cara the snail through the wet paint. She has no paint of her own, but she smears the colours into each other, and her shell takes the colour she crosses.
 - Hold Cara for a second and a half to go back to the title. This also works in the garden, when she is resting.
 
+- Tap the striped fish under the camera and the sheet turns into water with a fish-shaped window. Paint the fish, or put stickers on it, and tap the round button with the jumping fish. It leaps off the paper and swims in the aquarium from then on. Tap the striped fish again to go on without it.
+
 There is no music here, only the quiet sound of paint, and only while the finger moves.
 
 The last painting is kept on the phone.
@@ -124,6 +126,7 @@ Touch the little house on the title screen to play house. The tray has seven gro
 
 - **Dress up:** drop clothes, hats, scarves and glasses on dolls and animals. A good shake takes them off.
 - **Play:** dolls and animals sit on chairs, sleep in beds, take a bath, drink tea and eat. The teapot fills empty cups. Animals still eat only what they like, but everybody likes cake.
+- **Music for the tea party:** the gramophone stands with the food and tea. Tap it, or pour tea while it is in the room, and it plays the child's own melodies: the ones kept at the piano, and songs from the song meadow. Everybody sways along. The little picture on the front shows whose melody it is. Tap it to stop, tap again for the next one. The first time tea is poured after a melody was made, the gramophone comes by itself. Without a melody of one's own it plays the songs of the piano.
 - **Talk:** drop an emoji on someone and it appears in a speech bubble. Anything else from the tray can go into a bubble too: tea, food, toys, clothes, furniture, dolls and animals. Drop it right on the bubble, which swells to show that it will catch it. Up to four things fit, and the bubble grows with them. A fifth one pushes out the oldest: emojis pop, everything else drops back into the room. Pull a thing out to use it again. For a bubble without an emoji, take an empty one from the emoji group.
 - **Step back:** the two arrows under the little house go a step back and forward in the room you are in.
 - **Go places:** living room, kitchen, bedroom, playroom, kindergarten, garden, street, beach and snow. Dolls and animals come along with what they wear and hold. Everything else waits in its own place.
@@ -134,6 +137,7 @@ Touch the fish bowl on the title screen. The tray has swimmers, things for the s
 
 - Tap anyone to see what they do. The pufferfish blows up, the octopus changes colour, the clam shows its pearl, the chest opens, the castle lights up.
 - Neon fish come in threes, in four colours, and swim together as a shoal. Tap one and the whole shoal lights up.
+- Tap the striped fish with the brush to paint a fish of your own. A clean sheet comes, and what lay on the painting table before hangs in the exhibition. The painted fish eats, sleeps, moves into the house and has little ones like the others, and it is kept on the device.
 - Keep a finger in the water and the fish come to look.
 - Pull the food over the water to sprinkle it, or tap it. Fish, seahorses, octopuses and crabs eat flakes. The turtle nibbles the water plants. Two well-fed fish of one kind can have a little one.
 - Green algae slowly grow on the glass. Rub them away with a finger, or let Cara do it. She can be dragged too.
