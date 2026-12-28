@@ -70,6 +70,19 @@ Touch the rainbow with the fingerprints on the title screen. You get a sheet of 
 
 - Tap the striped fish under the camera and the sheet turns into water with a fish-shaped window. Paint the fish, or put stickers on it, and tap the round button with the jumping fish. It leaps off the paper and swims in the aquarium from then on. Tap the striped fish again to go on without it.
 
+### Face paint
+
+Tap the painted cat's face under the striped fish. The first time the camera opens, with a dotted oval for the face. The red smile takes the photo, and the painting starts right away. No camera, or no wish for a photo? The button with the little face gives a doll from the story house to paint, a different one each time.
+
+- The paint lies on the skin. It covers what is under it, light and shadow of the face stay visible, and nothing smears, neither the photo nor the colours.
+- Touch a colour to choose it. Touch it again for a thin, medium or thick line: thin for whiskers, thick for big patches. The dot of paint shows the size.
+- Lines are soft and thin at both ends, like lines from a brush.
+- The button with the brush shows dotted lines for a cat, a dog, a butterfly or a tiger, and then none again. They fit the eyes, nose and mouth in the photo. Follow them one step after the other: colour and size are chosen each time, and the finished animal says hello. Painting something else is always fine. The small program that finds the face runs on the device (folder `faces`), and the photo is sent nowhere.
+- A tap makes a dot. Ears, noses, whiskers, hearts and stars are in the sticker row.
+- Pull the sponge over the face to wipe paint away, tap it so that Cara washes, or hold it to wash the whole face. The photo stays.
+- The camera button takes a new photo. The painted face before it hangs in the exhibition, and the brush there puts it back on the table with its paint and stickers.
+- Tap the cat's face again to go back to the paper. The face and the paper painting are both kept.
+
 There is no music here, only the quiet sound of paint, and only while the finger moves.
 
 The last painting is kept on the phone.
@@ -235,8 +248,8 @@ Tap the camera with the smile and the bunny ears on the title screen, or the one
 - The upper row has twelve live filters, each shown with the picture of this moment. With the big-nose filter, touch the picture to choose what grows.
 - The lower row has things to wear. Tap one or pull it onto the picture. Use two fingers to make it bigger or turn it. Drag it into the tray to take it off.
 - The red smile takes the photo. It hangs in the gallery straight away. The arrows switch between the front and back camera.
-- After the photo: the camera takes another one, the brush turns the photo into finger paint, and the scissors cut out a round sticker. The last eight stickers stay in the sticker row of the painting table and in the booth.
-- The camera is only on while the booth is open. Photos stay on the device.
+- After the photo: the camera takes another one, the brush puts it on the painting table for face paint, and the scissors cut out a round sticker. The last eight stickers stay in the sticker row of the painting table and in the booth.
+- The camera is only on while the booth is open. Photos stay on the device, painted ones too.
 - Without permission, the red button opens the phone's own camera or photo library instead.
 
 ## Cara's exhibition
@@ -248,7 +261,7 @@ Touch the picture frame with the red ribbon on the title screen. A red ribbon ha
 - A painting goes on the wall when the page is turned. The one still on the table hangs there too.
 - The camera button in the aquarium and in the story house takes a picture for the wall.
 - Swipe along the wall. Tap a picture to see it big. There you can give it a heart, hold the arrow to send it to Photos or to someone, or hold the bin for a second and a half to delete it.
-- The brush in the big picture puts a copy on the painting table. The paint is still wet and the stickers are loose. The original stays on the wall, and so does the painting that was on the table. Photos can be painted over too.
+- The brush in the big picture puts a copy on the painting table. The paint is still wet and the stickers are loose. The original stays on the wall, and so does the painting that was on the table. Photos get face paint.
 - 40 pictures and 30 tunes fit in. After that the oldest one without a heart makes room.
 
 **The DJ desk**
