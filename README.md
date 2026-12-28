@@ -146,13 +146,18 @@ The piano and the drums have a round button at the top left with Cara's shell an
 
 ## The story house
 
-Touch the little house on the title screen to play house. The tray has seven groups: dolls, animals, clothes, furniture, food and tea, emojis, and places. Swipe the lower row to see more. Tap something or pull it out to use it, and drag it back to put it away.
+Touch the little house on the title screen to play house. The tray has seven groups: dolls, animals, clothes, furniture, food and tea, emojis, and places. Swipe the lower row to see more. Tap something or pull it out to use it, and drag it back to put it away. The sponge always lies at the start of the lower row.
 
 - **Dress up:** drop clothes, hats, scarves and glasses on dolls and animals. A good shake takes them off.
 - **Play:** dolls and animals sit on chairs, sleep in beds, take a bath, drink tea and eat. The teapot fills empty cups. Animals still eat only what they like, but everybody likes cake.
 - **Music for the tea party:** the gramophone stands with the food and tea. Tap it, or pour tea while it is in the room, and it plays the child's own melodies: the ones kept at the piano, and songs from the song meadow. Everybody sways along. The little picture on the front shows whose melody it is. Tap it to stop, tap again for the next one. The first time tea is poured after a melody was made, the gramophone comes by itself. Without a melody of one's own it plays the songs of the piano.
 - **Talk:** drop an emoji on someone and it appears in a speech bubble. Anything else from the tray can go into a bubble too: tea, food, toys, clothes, furniture, dolls and animals. Drop it right on the bubble, which swells to show that it will catch it. Up to four things fit, and the bubble grows with them. A fifth one pushes out the oldest: emojis pop, everything else drops back into the room. Pull a thing out to use it again. For a bubble without an emoji, take an empty one from the emoji group.
-- **Step back:** the two arrows under the little house go a step back and forward in the room you are in.
+- **Tap anything:** everything has its own little move. Dolls hop, twirl and dance, the frog leaps, the turtle ducks, the car drives a round, the lamp lights up, the apple rolls. The rooms answer too: a friend looks in at the window or out of a front door, the sun smiles, clouds rain, the boat sails, the palm drops a coconut, the snowman lifts his hat, and flags, books, jars and toy boxes play notes.
+- **Sponge:** pull it out to wash. Friends and furniture get clean and shiny, little things and speech bubbles are washed away. Tap it and Cara comes and tidies up. Hold it for a second and a half to empty the whole room.
+- **Messy faces:** cake, soup, pizza, cookies and bananas leave smudges. The sponge, Cara or a bath gets the face clean again.
+- **Day and night:** tap the sun, a lamp or the button under the camera and it gets dark. The moon and the stars come out, lamps and windows glow, and everybody yawns and dreams of pyjamas and a bed. In bed they close their eyes, and when the whole room sleeps, stars fall. The same tap brings the morning. The house always opens by day.
+- **A house that lives:** when nobody touches the screen for a few seconds, dolls wave, walk to a free chair or pick up a toy. They only give back what they took themselves, so nothing the child arranged comes apart.
+- **Step back:** the arrow under the little house is always there and goes a step back, also to the place where everybody was before. It is pale when there is nothing to take back. A second arrow goes forward again.
 - **Go places:** living room, kitchen, bedroom, playroom, kindergarten, garden, street, beach and snow. Dolls and animals come along with what they wear and hold. Everything else waits in its own place.
 
 ## The aquarium
