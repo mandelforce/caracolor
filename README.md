@@ -105,6 +105,7 @@ Touch the piano with the chicken on the title screen. It has eight coloured keys
 - Tap the heart to keep a melody of three notes or more. It gets a pink sheet with a friend of its own, a frog or a kitten for example, and hangs just before the empty sheet. It can be played along like any other song. Twelve fit. To delete one, hold the sponge in its corner for a second and a half.
 - On the empty sheet and the pink ones, the two arrows under the little house go a step back and forward: one note at a time, and a washed, kept or deleted melody too.
 - Tap a note on the sheet to hear it. Tap the animal in the picture and it answers.
+- The button at the top left, with the shell and the hand, is for playing together with Cara. See below.
 
 ## The garden drums
 
@@ -118,7 +119,20 @@ Touch the drums on the title screen. Four smiling drums, two flowers that ring l
 - Four sets of sounds: drums, animals, the kitchen and water.
 - The two arrows under the little house go a step back and forward in the beat.
 
+- The button at the top left, with the shell and the hand, is for playing together with Cara.
+
 The last beat is kept on the device.
+
+## Playing together
+
+The piano and the drums have a round button at the top left with Cara's shell and a hand. Tap it and Cara plays something short. Then the hand waves: now it is your turn, or a grown-up's.
+
+- Every answer is right. Play the same, something else, one note or twenty. After a short pause Cara is happy and goes on.
+- She listens: one time she plays your answer back and leads it home, the next time she has a new idea. Short answers get short tunes, longer ones get longer tunes, never more than six or seven notes.
+- On the piano the sheet shows two speech bubbles, Cara's and yours, with dots in the colours of the keys. On the drums her beat waits, pale, on the line of dots, and your drums fill it.
+- Tap Cara to hear her tune again. On the piano the blue button does the same, and the turtle makes her play slowly.
+- If nobody answers, she plays it twice more and then falls asleep. Any key or drum wakes her.
+- Tap the button again to stop. Another song sheet, one of the drum friends or the drum sponge stops it too. Own melodies and the own beat stay as they were.
 
 ## The story house
 
