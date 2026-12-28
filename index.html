@@ -302,7 +302,7 @@ function titleStep(dt){
   trail(ttl.s);for(const f of ttl.s.f){f.t+=dt;f.b=Math.max(0,f.b-dt*1.7);put(kindOf(f),f.x,f.y,Math.sin(time*1.3+f.x)*.08+f.r,pop(f.t*2.2)*f.z)}
   // a letter in the middle of its trick lies on top of the others
   for(const up of[0,1])ttl.L.forEach((l,i)=>{if((l.a!=null&&time-l.a<TRICK)==up)letter(l,i,clamp((ttl.t-.35-i*.24)/.55))});
-  drawBtn();{const I=insets();g.fillStyle='#00000038';g.font='600 10px ui-rounded,system-ui,sans-serif';g.textAlign='left';g.fillText('55',I.l+10,H-Math.max(7,I.b*.45))}const rd=sn.rd;sn.rd=null;drawSnail();sn.rd=rd;specks(dt)}
+  drawBtn();{const I=insets();g.fillStyle='#00000038';g.font='600 10px ui-rounded,system-ui,sans-serif';g.textAlign='left';g.fillText('56',I.l+10,H-Math.max(7,I.b*.45))}const rd=sn.rd;sn.rd=null;drawSnail();sn.rd=rd;specks(dt)}
 function begin(){if(!ttl||ttl.out)return;ttl.out=.001;sn.w=null;sn.t=0;sn.hap=1.4;idle=0;
   ttl.L&&ttl.L.forEach((l,i)=>{pluck(i,.15,.001+i*.055);fly.push({x:l.x+l.w/2,y:l.y-ttl.S*.5,d:.15+i*.05,t:0,k:i%4,p:i,vx:rnd(-.6,.6)*U,vy:-rnd(1.1,1.9)*U})});
   if(ttl.s&&ttl.s.len>U*2&&strokes.filter(s=>!s.dead).length<5){strokes.push(ttl.s);sn.q=ttl.s}}
@@ -2462,7 +2462,7 @@ function showStep(dt){const k=roomNow();if(k!==still.k){showEnd();still={k,t:0,n
 function showBegin(k,i=showNo[k]|0){const R=SHOWS[k],L=R.l;let d=null;for(let j=0;j<L.length&&!d;j++){const q=L[(i+j)%L.length];if(!q.ok||q.ok()){d=q;showNo[k]=(i+j+1)%L.length}}if(!d)return;try{localStorage.setItem('caracolor-show',JSON.stringify(showNo))}catch(e){}
   still.t=0;still.n++;if(k==='beach')beachHint=0;const s={k,d,W,H,t:-SHOW.hop,did:{},h:{x:0,y:0,dn:0,a:0,p:0},rip:[],hole:[],b:1,f:1,fx:1,hap:0};
   const p=s.from=R.cara?R.cara():[-U*2,H*.5,1];Object.assign(s,{x:p[0],y:p[1],z:p[2]});s.stand=[W/2,H/2];d.go&&d.go(s);show=s;
-  if(k==='yard'&&sn.rd){s.rd=sn.rd;s.rd.out=1}if(k==='beach'){c.style.zIndex=2;c.style.pointerEvents='none';bf.contentWindow.ROOM.away(1)}tone(320,{to:620,g:.2,d:.26,v:.07,w:'triangle'})}
+  if(k==='yard'&&sn.rd){s.rd=sn.rd;s.rd.out=1}if(k==='beach'){c.style.zIndex=2;c.style.pointerEvents='none';bf.contentWindow.ROOM.away(1);showDraw(0)}tone(320,{to:620,g:.2,d:.26,v:.07,w:'triangle'})}
 // ---- the stage: a soft veil with holes in it, the trick, Cara, and the hand
 const when=(s,k,t,f)=>{if(s.t>=t&&!s.did[k]){s.did[k]=1;f()}};
 // the way of the hand: [time, x, y, 1 when the finger is down until the next stop]
