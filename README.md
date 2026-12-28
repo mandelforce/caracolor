@@ -26,7 +26,7 @@ When a line touches the start or end of another line, they become one road: Cara
 
 The tray at the bottom (on the right when the phone lies on its side) always has these things ready:
 
-- **Sponge:** tap it and Cara washes the older lines and some of the stickers away. Pull it out to wash an animal or to rub a line away.
+- **Sponge:** tap it and Cara washes the older lines and some of the stickers away. Pull it out to wash an animal or to rub a line away. Hold it for a second and a half to clean the whole garden, kept things too. What lives in the house stays there, and the arrow brings everything back.
 - **Colours:** choose one and every line gets it. The three little lines mean a new colour for each line. A tap on a line gives it the chosen colour.
 - **Animals, food, and toys and hats:** tap one or pull it out. Drag it back into the tray to put it away.
 - **Moon and sun:** make it night or day.
@@ -53,10 +53,12 @@ Touch the rainbow with the fingerprints on the title screen. You get a sheet of 
 - Tap the bucket to make it small, medium or large. Carry it onto the paper and let go to pour out the chosen colour. Swipe it quickly and the paint splashes forward, the way you swiped. A faster swipe throws further.
 - Tap the arrow under the little house to take one step back. A second arrow then goes forward again. Hold the arrow and slide to move through many steps. A clean sheet can be taken back too.
 - Tap a sticker or drag it onto the paper. Drag it back to the tray to remove it.
-- Tap the sponge. It flies to Cara, and for a few seconds she cleans the paper. Drag her, or let her find the fullest spots herself. Rub the sponge over a sticker to wash it.
-- Hold the page corner for a second and a half for a clean sheet.
+- Tap the sponge. It flies to Cara, and for a few seconds she cleans the paper. Drag her, or let her find the fullest spots herself. Rub the sponge over a sticker to wash it. Hold it for a second and a half and the whole sheet is clean.
+- Hold the page corner for a second and a half for a clean sheet. With the corner and with the sponge, the finished painting goes to the exhibition.
 - Drag Cara the snail through the wet paint. She has no paint of her own, but she smears the colours into each other, and her shell takes the colour she crosses.
 - Hold Cara for a second and a half to go back to the title. This also works in the garden, when she is resting.
+
+- Tap the striped fish under the camera and the sheet turns into water with a fish-shaped window. Paint the fish, or put stickers on it, and tap the round button with the jumping fish. It leaps off the paper and swims in the aquarium from then on. Tap the striped fish again to go on without it.
 
 There is no music here, only the quiet sound of paint, and only while the finger moves.
 
@@ -71,7 +73,7 @@ Touch the music note with the dog and the frog on the title screen. Every colour
 - Tap an animal again to remove it. Drag it to move it.
 - Hold a microphone and speak, up to 2.5 seconds. Let go, and your voice is an instrument that sings high and low.
 - Tap Cara to go faster, then to let her sleep, then to start again. Hold her for a second and a half to go back to the title.
-- Tap the sponge and Cara washes the song away on her next round.
+- Tap the sponge and Cara washes the song away on her next round. Hold it for a second and a half to clear everything at once.
 - The two arrows under the little house go a step back and forward, here and in the sound garden.
 
 Recordings stay on the phone.
@@ -87,7 +89,7 @@ Tap the flower button in the song meadow. The button with the coloured lines goe
 - Drag a flower onto the house and it moves in. Tap the house and it goes back to its own place. The first one in is the first one out.
 - Drag a flower into the tray to delete it.
 - A flower that is bumped too often curls up for a moment, so she never gets stuck.
-- Tap the sponge and Cara washes away the next flowers she touches.
+- Tap the sponge and Cara washes away the next flowers she touches. Hold it for a second and a half to clear the whole sound garden.
 
 ## The animal piano
 
@@ -103,6 +105,7 @@ Touch the piano with the chicken on the title screen. It has eight coloured keys
 - Tap the heart to keep a melody of three notes or more. It gets a pink sheet with a friend of its own, a frog or a kitten for example, and hangs just before the empty sheet. It can be played along like any other song. Twelve fit. To delete one, hold the sponge in its corner for a second and a half.
 - On the empty sheet and the pink ones, the two arrows under the little house go a step back and forward: one note at a time, and a washed, kept or deleted melody too.
 - Tap a note on the sheet to hear it. Tap the animal in the picture and it answers.
+- The button at the top left, with the shell and the hand, is for playing together with Cara. See below.
 
 ## The garden drums
 
@@ -112,11 +115,24 @@ Touch the drums on the title screen. Four smiling drums, two flowers that ring l
 - Tap a friend in the tray and it plays its own beat, from the slow turtle to the quick chicken. Tap it again to stop.
 - The line at the top shows the beat: eight dots, each with a picture of the drum to play. Cara slides over them, and a white ring closes around the next drum. Whoever plays along with her gets stars and a high jump. There are no wrong notes.
 - Make your own beat: play a drum, then tap a dot to put it there. Tap the dot again to take it away.
-- Tap Cara to go faster, then to let her sleep, then to start again. The sponge washes the line clean.
+- Tap Cara to go faster, then to let her sleep, then to start again. The sponge washes the line clean. Hold it for a second and a half to clear all eight dots at once.
 - Four sets of sounds: drums, animals, the kitchen and water.
 - The two arrows under the little house go a step back and forward in the beat.
 
+- The button at the top left, with the shell and the hand, is for playing together with Cara.
+
 The last beat is kept on the device.
+
+## Playing together
+
+The piano and the drums have a round button at the top left with Cara's shell and a hand. Tap it and Cara plays something short. Then the hand waves: now it is your turn, or a grown-up's.
+
+- Every answer is right. Play the same, something else, one note or twenty. After a short pause Cara is happy and goes on.
+- She listens: one time she plays your answer back and leads it home, the next time she has a new idea. Short answers get short tunes, longer ones get longer tunes, never more than six or seven notes.
+- On the piano the sheet shows two speech bubbles, Cara's and yours, with dots in the colours of the keys. On the drums her beat waits, pale, on the line of dots, and your drums fill it.
+- Tap Cara to hear her tune again. On the piano the blue button does the same, and the turtle makes her play slowly.
+- If nobody answers, she plays it twice more and then falls asleep. Any key or drum wakes her.
+- Tap the button again to stop. Another song sheet, one of the drum friends or the drum sponge stops it too. Own melodies and the own beat stay as they were.
 
 ## The story house
 
@@ -124,20 +140,22 @@ Touch the little house on the title screen to play house. The tray has seven gro
 
 - **Dress up:** drop clothes, hats, scarves and glasses on dolls and animals. A good shake takes them off.
 - **Play:** dolls and animals sit on chairs, sleep in beds, take a bath, drink tea and eat. The teapot fills empty cups. Animals still eat only what they like, but everybody likes cake.
+- **Music for the tea party:** the gramophone stands with the food and tea. Tap it, or pour tea while it is in the room, and it plays the child's own melodies: the ones kept at the piano, and songs from the song meadow. Everybody sways along. The little picture on the front shows whose melody it is. Tap it to stop, tap again for the next one. The first time tea is poured after a melody was made, the gramophone comes by itself. Without a melody of one's own it plays the songs of the piano.
 - **Talk:** drop an emoji on someone and it appears in a speech bubble. Anything else from the tray can go into a bubble too: tea, food, toys, clothes, furniture, dolls and animals. Drop it right on the bubble, which swells to show that it will catch it. Up to four things fit, and the bubble grows with them. A fifth one pushes out the oldest: emojis pop, everything else drops back into the room. Pull a thing out to use it again. For a bubble without an emoji, take an empty one from the emoji group.
 - **Step back:** the two arrows under the little house go a step back and forward in the room you are in.
 - **Go places:** living room, kitchen, bedroom, playroom, kindergarten, garden, street, beach and snow. Dolls and animals come along with what they wear and hold. Everything else waits in its own place.
 
 ## The aquarium
 
-Touch the fish bowl on the title screen. The tray has swimmers, things for the sand, and fish food.
+Touch the fish bowl on the title screen. The tray has swimmers, things for the sand, fish food and a sponge.
 
-- Tap something to drop it in, or pull it out and place it. Things for the sand sink to the bottom.
 - Tap anyone to see what they do. The pufferfish blows up, the octopus changes colour, the clam shows its pearl, the chest opens, the castle lights up.
 - Neon fish come in threes, in four colours, and swim together as a shoal. Tap one and the whole shoal lights up.
+- Tap the striped fish with the brush to paint a fish of your own. A clean sheet comes, and what lay on the painting table before hangs in the exhibition. The painted fish eats, sleeps, moves into the house and has little ones like the others, and it is kept on the device.
 - Keep a finger in the water and the fish come to look.
 - Pull the food over the water to sprinkle it, or tap it. Fish, seahorses, octopuses and crabs eat flakes. The turtle nibbles the water plants. Two well-fed fish of one kind can have a little one.
 - Green algae slowly grow on the glass. Rub them away with a finger, or let Cara do it. She can be dragged too.
+- **Sponge:** pull it out to rub away algae and leftover food, or to wash a fish until it shines. Tap it, or drop it on Cara, and she swims around and cleans the glass and a few of the others. Hold it for a second and a half to empty the whole aquarium and start fresh. What is stored in the house stays there, and the arrow brings everyone back.
 - Now and then a bubble rises and plays a soft note when it reaches the top.
 - The moon turns the light off. Everyone slows down, Cara sleeps, and the glowing starts: neon fish, the lantern fish, jellyfish, coral, water plants, the castle windows, and small lights on most of the others. The sun turns it on again.
 - The two arrows under the little house go a step back and forward: things dropped in, moved, stored or removed.
@@ -157,7 +175,16 @@ Touch the sandcastle on the title screen. A castle of wet sand is waiting, and i
 - Some castles hide shells, starfish or a crab. Tap the sun and it sets, and the moon and the stars come out. Tap the moon for morning.
 - Hold the three small dots for a second and a half for more buttons: look at the beach from above, look from the sea, move along the beach, and hold the flag for a fresh beach.
 
-Hold the little house for a second and a half to go back to the title. The castles stay as they are until the app is closed.
+Hold the little house for a second and a half to go back to the title. The castles stay as they are, also when the app is closed and opened again: broken walls, drip towers, holes, flags and shells. Only the flag for a fresh beach clears everything.
+
+## For grown-ups
+
+Hold the three small dots on the title for a second and a half.
+
+- **Cosy bedtime:** pick 10, 20 or 30 minutes. A small moon takes the place of the dots while the time runs. When it is up, dusk falls slowly over whatever is open, the room gets quieter, Cara yawns, and Brahms' lullaby plays on an electric piano and a harp. The child can go on playing for a little more than a minute. Then the room is put away safely and Cara sleeps in her bed. After about three minutes the lullaby has faded out and the screen may switch itself off.
+- While Cara sleeps, a touch only lights a little star. Hold the small moon to give 5 more minutes or to wake her. After three hours the next touch starts a new playtime. Closing the app does not wake her, and does not stop the time.
+- **Volume:** quiet, medium or full, for every sound in the app. The volume of the device comes on top.
+- **Gallery backup:** "Save a copy" puts all pictures and tunes into one file. It opens in any browser and shows the pictures. "Bring a copy back" hangs up what is missing and never pushes anything off the wall. A painting that comes back can still be painted over, but its stickers are then part of the picture.
 
 ## Put it on an iPhone or iPad, also for offline use
 
