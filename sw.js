@@ -1,5 +1,5 @@
 // N changes with every update. S changes only when one of the files in REST changes: they are big, and a phone keeps them from one update to the next
-const N='caracolor-79',S='caracolor-rest-1';
+const N='caracolor-80',S='caracolor-rest-1';
 const PAGES=['./','beach.html','manifest.json'],REST=['icon.png','delta-logo.png','kofi.png','icon-192.png','icon-180.png','icon-167.png','icon-152.png',...['piano','epiano','harp','guitar','organ','flute','accordion','voices'].map(s=>'sounds/'+s+'.mp3')];
 // only face paint needs the face finder. It comes in the background, and nothing waits for it
 const FACE=['face-api.js','tiny_face_detector_model-weights_manifest.json','tiny_face_detector_model.bin','face_landmark_68_model-weights_manifest.json','face_landmark_68_model.bin'].map(s=>'faces/'+s);
