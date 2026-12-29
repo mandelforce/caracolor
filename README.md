@@ -68,14 +68,22 @@ Touch the rainbow with the fingerprints on the title screen. You get a sheet of 
 - Drag Cara the snail through the wet paint. She has no paint of her own, but she smears the colours into each other, and her shell takes the colour she crosses.
 - Hold Cara for a second and a half to go back to the title. This also works in the garden, when she is resting.
 
-- Tap the striped fish under the camera and the sheet turns into water with a fish-shaped window. Paint the fish, or put stickers on it, and tap the round button with the jumping fish. It leaps off the paper and swims in the aquarium from then on. Tap the striped fish again to go on without it.
+### Paint a fish
+
+Tap the round button with the white fish and the brush in the aquarium, or the striped fish under the camera at the painting table. The sheet turns into water with a fish-shaped window.
+
+- Choose a shape in the row of little fish: a classic fish, a round one, one with tall fins, a long slim one, a shark or a whale. The paint stays when the shape changes.
+- Paint with the fingers, or tap the brush for the brushes of the face paint. Touch a brush again for a thin, medium or thick line. The bucket and the stickers work with both.
+- Tap the glowing fish and the light goes out: six neon colours shine in the dark, for the fingers and for the brushes. Tap it again for daylight.
+- Tap the round button with the jumping fish. The fish leaps off the paper and swims in the aquarium from then on. At night its neon paint glows in its own colours, and by day it lights up when it is tapped.
+- The fish bowl goes back to the aquarium. A fish that is not finished waits on the table. The striped fish turns the window off.
 
 ### Face paint
 
 Tap the painted cat's face under the striped fish. The first time the camera opens, with a dotted oval for the face. The red smile takes the photo, and the painting starts right away. No camera, or no wish for a photo? The button with the little face gives a doll from the story house to paint, a different one each time.
 
 - The paint lies on the skin. It covers what is under it, light and shadow of the face stay visible, and nothing smears, neither the photo nor the colours.
-- Touch a colour to choose it. Touch it again for a thin, medium or thick line: thin for whiskers, thick for big patches. The dot of paint shows the size.
+- The colours are brushes here, not blobs of finger paint. Touch one to choose it. Touch it again for a thin, medium or thick line: thin for whiskers, thick for big patches. The tip of the brush shows the size.
 - Lines are soft and thin at both ends, like lines from a brush.
 - The button with the brush shows dotted lines for a cat, a dog, a butterfly, a tiger, a bunny, a panda, a lion, a frog or a small Cara on the cheek, and then none again. They fit the eyes, nose and mouth in the photo. Follow them one step after the other: colour and size are chosen each time, and the finished animal says hello. A step is only done when every dotted line of it has really been drawn, and what the sponge takes off comes back as dots. Painting something else is always fine. The small program that finds the face runs on the device (folder `faces`), and the photo is sent nowhere.
 - A tap makes a dot. Ears, noses, whiskers, hearts and stars are in the sticker row.
@@ -187,7 +195,7 @@ Touch the fish bowl on the title screen. The tray has swimmers, things for the s
 
 - Tap anyone to see what they do. The pufferfish blows up, the octopus changes colour, the clam shows its pearl, the chest opens, the castle lights up.
 - Neon fish come in threes, in four colours, and swim together as a shoal. Tap one and the whole shoal lights up.
-- Tap the striped fish with the brush to paint a fish of your own. A clean sheet comes, and what lay on the painting table before hangs in the exhibition. The painted fish eats, sleeps, moves into the house and has little ones like the others, and it is kept on the device.
+- Tap the round button with the white fish and the brush, under the camera, to paint a fish of your own (see "Paint a fish"). If the aquarium is dark, the neon colours are ready at once. A clean sheet comes, and what lay on the painting table before hangs in the exhibition. The painted fish eats, sleeps, moves into the house and has little ones like the others, and it is kept on the device.
 - Keep a finger in the water and the fish come to look.
 - Pull the food over the water to sprinkle it, or tap it. Fish, seahorses, octopuses and crabs eat flakes. The turtle nibbles the water plants. Two well-fed fish of one kind can have a little one.
 - Green algae slowly grow on the glass. Rub them away with a finger, or let Cara do it. She can be dragged too.
