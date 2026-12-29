@@ -324,7 +324,7 @@ function titleStep(dt){
   trail(ttl.s);for(const f of ttl.s.f){f.t+=dt;f.b=Math.max(0,f.b-dt*1.7);put(kindOf(f),f.x,f.y,Math.sin(time*1.3+f.x)*.08+f.r,pop(f.t*2.2)*f.z)}
   // a letter in the middle of its trick lies on top of the others
   for(const up of[0,1])ttl.L.forEach((l,i)=>{if((l.a!=null&&time-l.a<TRICK)==up)letter(l,i,clamp((ttl.t-.35-i*.24)/.55))});
-  drawBtn();{const I=insets();g.fillStyle='#00000038';g.font='600 10px ui-rounded,system-ui,sans-serif';g.textAlign='left';g.fillText('75',I.l+10,H-Math.max(7,I.b*.45))}const rd=sn.rd;sn.rd=null;drawSnail();sn.rd=rd;specks(dt)}
+  drawBtn();{const I=insets();g.fillStyle='#00000038';g.font='600 10px ui-rounded,system-ui,sans-serif';g.textAlign='left';g.fillText('76',I.l+10,H-Math.max(7,I.b*.45))}const rd=sn.rd;sn.rd=null;drawSnail();sn.rd=rd;specks(dt)}
 function begin(){if(!ttl||ttl.out)return;ttl.out=.001;sn.w=null;sn.t=0;sn.hap=1.4;idle=0;
   ttl.L&&ttl.L.forEach((l,i)=>{pluck(i,.15,.001+i*.055);fly.push({x:l.x+l.w/2,y:l.y-ttl.S*.5,d:.15+i*.05,t:0,k:i%4,p:i,vx:rnd(-.6,.6)*U,vy:-rnd(1.1,1.9)*U})});
   if(ttl.s&&ttl.s.len>U*2&&strokes.filter(s=>!s.dead).length<5){strokes.push(ttl.s);sn.q=ttl.s}}
@@ -2231,7 +2231,7 @@ function layPno(){const P=pno,I=insets(),tall=H>=W;P.W=W;P.H=H;P.U=U;P.tall=tall
   const side=tall?U*.35:U*1.75,top=I.t+(tall?U*1.8:U*.3),bot=P.bar.y+U*.12,mw=Math.min(x1-x0+pad*2-side*2,U*15),mh=Math.min(bot-top,U*10.5);P.sA=P.sh={x:(x0+x1)/2-mw/2,y:bot-mh,w:mw,h:mh};P.sB={...P.sA,w:Math.min(mw,homeAt().x-U*.76-P.sA.x)}; // sheets of one's own leave room for the two arrows
   P.ph=clamp(mh*(tall||PAD?.36:.29),U*1.3,U*3.2);
   const cy=P.bar.y+ch*.5;P.play=[(x0+x1)/2,cy];P.prev=[x0+U*1.05,cy];P.next=[x1-U*1.05,cy];P.tempo=[P.play[0]-U*1.93,cy];P.heart=[P.play[0]+U*1.93,cy]}
-function openPno(){pno={v0:'piano',s:0,i:0,fl:new Map(),dn:{},pp:{},vo:{},dt:{},wob:[],free:[],demo:null,sl:0,sd:1,ln:0,ls:0,done:0,wait:0,jmp:0,b:0,slow:0,clk:()=>ax?ax.currentTime:time};layPno();const P=pno;P.s=1;SHEETS.length=BASE;
+function openPno(){pno={v0:'piano',s:0,i:0,fl:new Map(),dn:{},pp:{},vo:{},dt:{},wob:[],free:[],demo:null,sl:0,sd:1,ln:0,ls:0,done:0,wait:0,jmp:0,b:0,slow:0,jam:[],jt:0,jx:0,clk:()=>ax?ax.currentTime:time};layPno();const P=pno;P.s=1;SHEETS.length=BASE;
   try{const d=JSON.parse(localStorage.getItem('caracolor-piano')||'null');if(d){for(const o of Array.isArray(d.o)?d.o:[]){const q=Array.isArray(o)&&PALS.find(q=>q[0]===o[0]),f=q?okNotes(o[1]):[];if(f.length&&!SHEETS.some(s=>s[0]===q[0]))SHEETS.push([q[0],ownTune(f),q[1]])}if(P.v.includes(d.v))P.v0=d.v;{const i=SHEETS.findIndex(s=>s[0]===d.s);if(i>=0)P.s=i}P.free=okNotes(d.f);P.slow=d.t?1:0}}catch(e){}
   ttl=null;live.clear();save();Object.assign(sn,{mode:'idle',w:null,sleep:0,hide:0,face:1,fx:1,a:0,look:null});P.cx=null;smpGet(P.v0).then(()=>{for(const k of P.v)smpGet(k)})}
 function keepPno(){const P=pno;if(!P)return;try{localStorage.setItem('caracolor-piano',JSON.stringify({v:P.v0,s:SHEETS[P.s][0],f:P.free.map(a=>[a[0],+a[1].toFixed(2)]),t:P.slow,o:SHEETS.slice(BASE).map(q=>[q[0],q[1].n.map(a=>[a[0],+a[1].toFixed(2)])])}))}catch(e){}}
@@ -2242,23 +2242,26 @@ function keyAt(x,y){const K=pno.kb;if(y<K.y||y>pno.h||x<K.x-U*.3||x>K.x+K.w+U*.3
 function press1(m){const P=pno;P.dn[m]=1;P.pp[m]=1;P.jmp=1;P.wait=0;const K=P.kb,i=WK.indexOf(m),x=K.x+(i<0?deg(m)+1:i+.5)*K.kw;if(P.v0!=='zoo')puff(x,P.bar.y,i<0?'#5a5470':KC[i],4,.8)}
 function strike(m,own=1){const P=pno;press1(m);if(P.vo[m])hush(P.vo[m],0,1);P.vo[m]=ping(pWho(m),m,1,0,own?0:.6);if(!own)return;if(P.duo){duoHear(P.duo,m);return}
   if(!pTune()){if(P.demo)return;const t=performance.now()/1000,gap=P.ft?clamp(t-P.ft,.12,3):.5;if(P.free.length)P.free[P.free.length-1][1]=gap;P.free.push([m,.8]);if(P.free.length>48)P.free.shift();P.ft=t;return}
-  if(!P.demo&&!P.done&&pTune().n[P.i][0]===m)forward()}
+  if(P.demo)return;const hit=!P.done&&pTune().n[P.i][0]===m;jamHear(m,!hit);if(hit)forward()}
+// on a sheet with a song Cara listens too. Another key than the song's makes it a tune of one's own, and the heart can keep it. After a long pause a new one begins
+function jamHear(m,x){const P=pno,J=P.jam,t=performance.now()/1000,gap=t-P.jt,was=jamOk();if(!P.jt||gap>6){J.length=0;P.jx=0}if(J.length)J[J.length-1][1]=clamp(gap,.12,3);J.push([m,.8]);if(J.length>48)J.shift();P.jt=t;if(x)P.jx=1;if(!was&&jamOk())P.wob.h=1}
+const jamOk=()=>!!pno.jx&&pno.jam.length>=LEAST,jamOff=P=>{P.jam=[];P.jt=P.jx=0};
 // the right key: Cara slides on to the next note. Any other key just sounds
 function forward(){const P=pno,S=pTune();P.i++;sn.sq=.5;if(P.i>=S.n.length){P.i=S.n.length;P.done=3;sn.hap=1.5;const p=P.sh;setTimeout(()=>{if(pno!==P||!P.done)return;[0,4,7,12].forEach((m,i)=>ping(P.v0==='zoo'?'star':P.v0,m,.6,ax?ax.currentTime+.02+i*.11:0,1));hearts(p.x+p.w*.5,p.y+p.h-P.ph*.6,9);puff(p.x+p.w*.3,p.y+p.h*.5,'#ffd23f',9,1.3);puff(p.x+p.w*.7,p.y+p.h*.5,'#ff86bd',9,1.3)},380);return}line()}
 function line(){const P=pno,l=pnLine(Math.min(P.i,pTune().n.length-1));if(l!==P.ln){P.lo=P.ln;P.ln=l;P.ls=1}}
 const turnSheet=d=>goSheet((pno.s+d+SHEETS.length)%SHEETS.length,d);
-function goSheet(i,d){const P=pno;duoOff(P);P.so=P.s;P.s=i;P.sl=1;P.sd=d;P.i=P.ln=P.ls=P.done=P.wait=0;P.ft=0;quiet();P.wob[d<0?'p':'n']=1;tone(320,{to:560,d:.16,v:.10,w:'triangle'});const k=SHEETS[P.s][0];setTimeout(()=>pno===P&&!P.demo&&(k==='snail'?giggle():SMP[k]?ping(k,7,.7,0,.8):inst(k,67,.6)),260);keepPno()}
+function goSheet(i,d){const P=pno;duoOff(P);jamOff(P);P.so=P.s;P.s=i;P.sl=1;P.sd=d;P.i=P.ln=P.ls=P.done=P.wait=0;P.ft=0;quiet();P.wob[d<0?'p':'n']=1;tone(320,{to:560,d:.16,v:.10,w:'triangle'});const k=SHEETS[P.s][0];setTimeout(()=>pno===P&&!P.demo&&(k==='snail'?giggle():SMP[k]?ping(k,7,.7,0,.8):inst(k,67,.6)),260);keepPno()}
 // the heart keeps a melody: the sheet gets a friend and a place of its own, and a clean sheet waits behind it
-function keepTune(){const P=pno;P.wob.h=1;if(P.s||P.free.length<LEAST){P.s?giggle():nope();return}const q=PALS.find(q=>!SHEETS.some(s=>s[0]===q[0]));if(!q){P.no=1;nope();return}
-  SHEETS.push([q[0],ownTune(P.free),q[1]]);quiet();P.free=[];const p=P.sh;goSheet(SHEETS.length-1,-1);sn.hap=1.4;hearts(p.x+p.w*.5,p.y+p.h*.55,9);[0,4,7].forEach((m,i)=>ping(P.v0==='zoo'?'star':P.v0,m,.6,ax?ax.currentTime+.02+i*.11:0,1))}
-function dropTune(){const P=pno,p=P.sh;if(P.s<BASE)return;for(const n of lineNotes(P.s,P.ln,p))suds(n.x,n.y,3);quiet();SHEETS.splice(P.s,1);P.s=P.i=P.ln=P.ls=P.done=P.sl=P.ft=0;blip();keepPno()}
+function keepTune(){const P=pno;P.wob.h=1;const f=P.s?jamOk()?P.jam:[]:P.free;if(f.length<LEAST){P.s>=BASE?giggle():nope();return}const q=PALS.find(q=>!SHEETS.some(s=>s[0]===q[0]));if(!q){P.no=1;nope();return}
+  if(P.s)P.ub=uSnap();SHEETS.push([q[0],ownTune(f),q[1]]);quiet();if(!P.s)P.free=[];const p=P.sh;goSheet(SHEETS.length-1,-1);sn.hap=1.4;hearts(p.x+p.w*.5,p.y+p.h*.55,9);[0,4,7].forEach((m,i)=>ping(P.v0==='zoo'?'star':P.v0,m,.6,ax?ax.currentTime+.02+i*.11:0,1))}
+function dropTune(){const P=pno,p=P.sh;if(P.s<BASE)return;for(const n of lineNotes(P.s,P.ln,p))suds(n.x,n.y,3);quiet();jamOff(P);SHEETS.splice(P.s,1);P.s=P.i=P.ln=P.ls=P.done=P.sl=P.ft=0;blip();keepPno()}
 // the turtle plays slowly, the bunny at normal speed. It can be changed in the middle of a song
 const pSpeed=()=>pno.slow?.6:1;
 function tempo(){const P=pno,Q=P.demo;P.wob.t=1;P.slow=P.slow?0:1;P.slow?[0,.3].forEach(a=>tone(hz(55),{at:a,d:.3,v:.16})):[0,.12,.24].forEach(a=>tone(hz(64),{at:a,d:.12,v:.13}));
   if(Q&&Q.t0!=null){const now=(P.clk()-Q.t0)*Q.sp;for(const o of Q.v)if(ax&&o.t>ax.currentTime)hush(o,0,1);Q.s=Q.i;Q.sp=pSpeed();Q.t0=P.clk()-now/Q.sp}keepPno()}
 // the big blue button plays the sheet. The keys go down by themselves, so the eyes can follow
 function quiet(){const Q=pno.demo;if(Q)for(const o of Q.v)hush(o,0,1);pno.demo=null;pno.dt={}}
-function listen(){const P=pno;P.wob.b=1;if(P.duo){const Q=P.duo;if(P.demo)quiet();else if(Q.call)duoCall(Q);return}if(P.demo){quiet();P.i=P.done=0;if(pTune())line();return}if(!pTune()&&!P.free.length){nope();return}P.i=P.done=0;const Q=P.demo={i:0,s:0,v:[],at:null,sp:pSpeed()},S=pTune();let t=0;Q.n=(S?S.n:P.free).map(([m,d])=>{d*=S?S.b:1;const o={m,t,d};t+=d;return o});Q.end=t;if(S)line();smpGet(P.v0).then(()=>{if(P.demo===Q){Q.sp=pSpeed();Q.t0=P.clk()+.3}})}
+function listen(){const P=pno;P.wob.b=1;if(P.duo){const Q=P.duo;if(P.demo)quiet();else if(Q.call)duoCall(Q);return}if(P.demo){quiet();P.i=P.done=0;if(pTune())line();return}if(!pTune()&&!P.free.length){nope();return}P.i=P.done=0;P.jt=0;const Q=P.demo={i:0,s:0,v:[],at:null,sp:pSpeed()},S=pTune();let t=0;Q.n=(S?S.n:P.free).map(([m,d])=>{d*=S?S.b:1;const o={m,t,d};t+=d;return o});Q.end=t;if(S)line();smpGet(P.v0).then(()=>{if(P.demo===Q){Q.sp=pSpeed();Q.t0=P.clk()+.3}})}
 // the notes are placed on the clock of the sound itself, a little ahead, so the beat stays even when the picture is slow
 function demo(){const P=pno,Q=P.demo;if(!Q||Q.t0==null)return;const now=(P.clk()-Q.t0)*Q.sp,S=pTune();
   for(;Q.s<Q.n.length&&Q.n[Q.s].t<now+.30*Q.sp;Q.s++){const n=Q.n[Q.s];if(ax){const o=ping(pWho(n.m),n.m,1,ax.currentTime+Math.max(0,n.t-now)/Q.sp,n.d*.94/Q.sp);if(o){Q.v.push(o);if(Q.v.length>12)Q.v.shift()}}}
@@ -2316,7 +2319,7 @@ function pnoStep(dt){time+=dt;const P=pno;if(P.W!==W||P.H!==H||P.U!==U)layPno();
   rr(g,'#00000020',B.x-U*.1,B.y+U*.10,B.w+U*.2,B.h,U*.5);rr(g,'#dfe3ee',B.x-U*.1,B.y,B.w+U*.2,B.h,U*.5);rr(g,'#ffffff',B.x-U*.1,B.y,B.w+U*.2,B.h-U*.12,U*.5);
   {const[x,y]=P.play,r=B.h*.42*(1+Math.sin((P.wob.b||0)*12)*.1*(P.wob.b||0)+(P.demo?0:Math.sin(time*2.2)*.02));g.strokeStyle='#d3d8e6';g.lineWidth=U*.06;g.lineCap='round';for(let i=0;i<2;i++)for(const s of[0,Math.PI]){g.globalAlpha=P.demo?.4+.6*Math.abs(Math.sin(time*5-i)):1;g.beginPath();g.arc(x,y,r+U*(.22+i*.18),s-.5,s+.5);g.stroke()}g.globalAlpha=1;el(g,'#1f56b8',x,y+U*.06,r);el(g,'#3f86ee',x,y,r*.95);if(P.demo)rr(g,'#fff',x-r*.36,y-r*.36,r*.72,r*.72,r*.16);else{g.fillStyle=g.strokeStyle='#fff';g.lineJoin='round';g.lineWidth=r*.18;g.beginPath();g.moveTo(x-r*.24,y-r*.38);g.lineTo(x+r*.42,y);g.lineTo(x-r*.24,y+r*.38);g.closePath();g.fill();g.stroke()}}
   {const[x,y]=P.tempo,w=P.wob.t||0,on=P.slow;el(g,'#00000014',x,y+U*.05,U*.56);el(g,on?'#ffc21f':'#7cc4ee',x,y,U*.56);el(g,on?'#fff0b8':'#bfe4fa',x,y,U*.49);const t=P.demo?time*(on?4:9):0;put(on?'turtle':'bunny',x,y-Math.abs(Math.sin(t))*U*.07,Math.sin(w*14)*.18*w,.42*(1+Math.sin(w*12)*.12*w))}
-  if(!P.duo&&(!P.s||P.s>=BASE)){const[x,y]=P.heart,w=P.wob.h||0,own=P.s>0,ok=own||P.free.length>=LEAST,sh=P.no>0?Math.sin(P.no*40)*U*.12*P.no:0;P.no=Math.max(0,(P.no||0)-dt);g.save();g.globalAlpha=ok?1:.35;el(g,'#00000014',x,y+U*.05,U*.56);el(g,own?'#ff86bd':'#dfe3ee',x,y,U*.56);el(g,own?'#ffe3ef':'#f6f8fc',x,y,U*.49);put('heart',x+sh,y+U*.02,Math.sin(w*14)*.18*w,(1.05+(ok&&!own?Math.sin(time*3.2)*.10:0))*(1+Math.sin(w*12)*.15*w));g.restore()}
+  if(!P.duo){const[x,y]=P.heart,w=P.wob.h||0,rdy=P.s?jamOk():P.free.length>=LEAST,own=P.s>=BASE&&!rdy,ok=own||rdy,sh=P.no>0?Math.sin(P.no*40)*U*.12*P.no:0;P.no=Math.max(0,(P.no||0)-dt);g.save();g.globalAlpha=ok?1:.35;el(g,'#00000014',x,y+U*.05,U*.56);el(g,own?'#ff86bd':'#dfe3ee',x,y,U*.56);el(g,own?'#ffe3ef':'#f6f8fc',x,y,U*.49);put('heart',x+sh,y+U*.02,Math.sin(w*14)*.18*w,(1.05+(ok&&!own?Math.sin(time*3.2)*.10:0))*(1+Math.sin(w*12)*.15*w));g.restore()}
   pageBtn(P.prev,-1,P.wob.p||0);pageBtn(P.next,1,P.wob.n||0);
   // tray: who sings
   const lg=P.tall?g.createLinearGradient(0,H-P.t,0,H):g.createLinearGradient(W-P.t,0,W,0);lg.addColorStop(0,'#fffdf8');lg.addColorStop(.08,'#f3ead9');lg.addColorStop(1,'#e6d8bf');g.fillStyle=lg;P.tall?g.fillRect(0,H-P.t,W,P.t):g.fillRect(W-P.t,0,P.t,H);const cr=P.cr;
@@ -2329,7 +2332,7 @@ function pnoStep(dt){time+=dt;const P=pno;if(P.W!==W||P.H!==H||P.U!==U)layPno();
 // ---- fingers
 function pnDown(e){const P=pno,[x,y]=XY(e);if(P.fl.has(e.pointerId))pnUp(e);if(P.fl.size>9)return;const l={x0:x,y0:y,x,y,k:''},near=(p,r)=>Math.hypot(x-p[0],y-p[1])<r;P.fl.set(e.pointerId,l);if(duoTap(P,x,y))return;
   if(P.tall?y>P.h:x>P.w){let b=0,m=1e9;P.at.forEach((p,i)=>{const d=Math.hypot(x-p[0],y-p[1]);if(d<m){m=d;b=i}});P.v0=P.v[b];P.wob[b]=1;P.pp={};{const k=P.v0;smpGet(k).then(()=>{if(pno!==P||P.v0!==k||P.demo)return;const t=ax?ax.currentTime+.01:0;(k==='zoo'?[0,5,9]:[0,4,7]).forEach((m,i)=>ping(pWho(m),m,.75,t+i*(k==='zoo'?.2:.14),.5))})}keepPno();return}
-  const B=P.bar;if(y>=B.y&&y<P.kb.y){const T=[[P.play,B.h*.8,listen],[P.tempo,U*.95,tempo],[P.prev,B.h*1.05,()=>turnSheet(-1)],[P.next,B.h*1.05,()=>turnSheet(1)]];if(!P.duo&&(!P.s||P.s>=BASE))T.push([P.heart,U*.95,keepTune]);const d=q=>Math.hypot(x-q[0][0],y-q[0][1]),b=T.filter(q=>d(q)<q[1]).sort((a,b)=>d(a)-d(b))[0];if(b)b[2]();return}
+  const B=P.bar;if(y>=B.y&&y<P.kb.y){const T=[[P.play,B.h*.8,listen],[P.tempo,U*.95,tempo],[P.prev,B.h*1.05,()=>turnSheet(-1)],[P.next,B.h*1.05,()=>turnSheet(1)]];if(!P.duo)T.push([P.heart,U*.95,keepTune]);const d=q=>Math.hypot(x-q[0][0],y-q[0][1]),b=T.filter(q=>d(q)<q[1]).sort((a,b)=>d(a)-d(b))[0];if(b)b[2]();return}
   const m=keyAt(x,y);if(m!=null){l.k='key';l.m=m;strike(m);return}
   const p=P.sh;if(x>p.x&&x<p.x+p.w&&y>p.y&&y<p.y+p.h){l.k='sheet';if(P.s>=BASE&&!P.duo){const q=wipeAt(p);if(Math.hypot(x-q[0],y-q[1])<U*.85){l.k='wipe';l.t=time}}else if(!pTune()){const q=spongeAt(p);if(Math.hypot(x-q[0],y-q[1])<U*.95){l.sp=1;l.t=time}}}}
 function washTune(){const P=pno;for(const n of lineNotes(P.s,0,P.sh))suds(n.x,n.y,2);P.free=[];quiet();P.ft=0;blip();sn.hap=1;keepPno()}
