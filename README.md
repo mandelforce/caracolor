@@ -66,7 +66,7 @@ Touch the rainbow with the fingerprints on the title screen. You get a sheet of 
 - Tap the sponge. It flies to Cara, and for a few seconds she cleans the paper. Drag her, or let her find the fullest spots herself. Rub the sponge over a sticker to wash it. Hold it for a second and a half and the whole sheet is clean.
 - Hold the page corner for a second and a half for a clean sheet. With the corner and with the sponge, the finished painting goes to the exhibition.
 - Drag Cara the snail through the wet paint. She has no paint of her own, but she smears the colours into each other, and her shell takes the colour she crosses.
-- Hold Cara for a second and a half to go back to the title. This also works in the garden, when she is resting.
+- Hold Cara for a cuddle. She hides in her shell and hums, and hearts line up in a bow around the finger. Let go, and she pops out: peekaboo! The longer the cuddle, the more hearts and stars. This also works in the song meadow, and in the garden when she is resting. The little house is the way back to the title.
 
 ### Paint a fish
 
@@ -103,7 +103,7 @@ Touch the music note with the dog and the frog on the title screen. Every colour
 - Tap the button with the four coloured notes for more: 37 animals, voices, instruments and other things. Tap one to hear it and put it in the tray, in the place that was chosen. Tap it again or tap the button to close. The dice plays a different sound every time, always in tune. The crossed arrows fill the tray with eight new symbols.
 - Tap an animal again to remove it. Drag it to move it.
 - Hold a microphone and speak, up to 2.5 seconds. Let go, and your voice is an instrument that sings high and low.
-- Tap Cara to go faster, then to let her sleep, then to start again. Hold her for a second and a half to go back to the title.
+- Tap Cara to go faster, then to let her sleep, then to start again. Hold her for a cuddle.
 - Tap the sponge and Cara washes the song away on her next round. Hold it for a second and a half to clear everything at once.
 - The two arrows under the little house go a step back and forward, here and in the sound garden.
 
