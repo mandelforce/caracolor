@@ -24,6 +24,8 @@ Animals only eat what they like: the dog bones, the cat fish, the mouse cheese, 
 
 When a line touches the start or end of another line, they become one road: Cara slides on and the song continues where it was. Close a line into a ring and it becomes a music box: Cara goes round and round, and flowers higher up sound higher. It stops when you tap her, drag her away or draw a new line. Drop her on a ring to start it again. A ring made of several lines goes round too, and plays a song. An animal that sits on a flower sings that flower's note.
 
+Cara jumps from line to line. At the end of a line she rests for a second and jumps to the next one, and after three rounds on a ring (a few more on a small one) she jumps on as well. The line that waited longest is next. With only one line, or one road, she stays there. When nobody has touched the screen for a minute, she stops travelling once every line had its turn, and goes on at the next touch.
+
 The tray at the bottom (on the right when the phone lies on its side) always has these things ready:
 
 - **Sponge:** tap it and Cara washes the older lines and some of the stickers away. Pull it out to wash an animal or to rub a line away. Hold it for a second to clean the whole garden, kept things too. What lives in the house stays there, and the arrow brings everything back.
