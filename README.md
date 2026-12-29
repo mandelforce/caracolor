@@ -45,6 +45,10 @@ At the beach a few children play along the lines, never more than four at once (
 
 The garden has three places: the meadow, the beach and the snow. The round button in the top left corner shows the next one; tap it to go there. Each place keeps its own lines while the app is open. The places also change by themselves after a few minutes, or when Cara wanders off the edge.
 
+### A seed that needs days
+
+In the bottom right corner of the meadow lies a seed. A drop above it asks for water. One tap brings a small rain cloud, and something new grows: a sprout, leaves, a bud, and on the fifth day a flower. After that two more flowers open, and later every watering brings butterflies. It drinks once a day. A second tap makes it sway, and a moon and a sun say: tomorrow again. It never withers, however long nobody comes. The code is under `sdTap` and `sdDraw` in `index.html`.
+
 ## Cara shows how
 
 When nobody has touched the screen for about 20 seconds, Cara hops over and shows one trick, without words. A white hand shows where the finger goes: a ring in the grass that turns into a music box, blue and yellow that make green, an emoji that becomes a speech bubble, a finger the fish come to look at.
@@ -69,6 +73,10 @@ Touch the rainbow with the fingerprints on the title screen. You get a sheet of 
 - Hold the page corner for a second for a clean sheet. With the corner and with the sponge, the finished painting goes to the exhibition.
 - Drag Cara the snail through the wet paint. She has no paint of her own, but she smears the colours into each other, and her shell takes the colour she crosses.
 - Hold Cara for a cuddle. She hides in her shell and hums, and hearts line up in a bow around the finger. Let go, and she pops out: peekaboo! The longer the cuddle, the more hearts and stars. This also works in the song meadow, and in the garden when she is resting. The little house is the way back to the title.
+
+### A painting grows again
+
+After every stroke the table takes a small photo, at most 30 for one picture. In the exhibition, tap a painting and then the green button: it paints itself again, stroke by stroke. Pictures from before version 73 have no such photos and no green button.
 
 ### Paint a fish
 
@@ -192,6 +200,30 @@ Touch the little house on the title screen to play house. The tray has seven gro
 - **Step back:** the arrow under the little house is always there and goes a step back, also to the place where everybody was before. It is pale when there is nothing to take back. A second arrow goes forward again.
 - **Go places:** living room, kitchen, bedroom, playroom, kindergarten, garden, street, beach and snow. Dolls and animals come along with what they wear and hold. Everything else waits in its own place.
 
+### The story book
+
+The book button under the moon opens a book. It holds scenes from the rooms, one after another, so that small scenes become a bigger story.
+
+- **Add a scene:** the room as it is now shines through the empty page. Tap the plus and it is in the book. Go back with the round picture top left, change the room, and add the next one.
+- **Tell it:** tap the microphone, tell what happens, tap again to stop (15 seconds at most). After that a tap plays the voice, and holding the microphone records it anew.
+- **Listen:** the green button plays all pages one after another, with the child's voice. Pages without a voice stay for a few seconds and get two soft notes. A tap turns the page.
+- **Change it:** the pencil opens the scene as a room to play in. The book button, now with a yellow ring, puts it back into the book. The rooms of the house stay as they were.
+- **Order:** drag the small pictures. Hold the bin (red ring, 1.5 seconds) to throw a page away.
+
+There are three books with ten pages each. Pictures and voices stay on the device and are part of the copy in the grown-ups' corner. When the microphone is switched off there, its button is gone. The code is under `openBook` in `index.html`.
+
+### Hide and seek
+
+The button with Cara's eyes, under the book: Cara hides behind furniture, trees or the edge of the room, giggles and peeks out. Tap her: hearts, and she hides again. The longer it takes, the further she looks out, and after a while she comes out by herself. Tap the button again to stop. There are no points.
+
+### Tea for everybody
+
+Whoever is at the table and has no cup dreams of one now and then. Every cup that is given counts by itself: one note and one number for each guest. When all have one, they cheer. Nobody has to finish it.
+
+### Own paintings on the wall
+
+The living room shows the child's own paintings, the ones with a heart first. A tap brings the next one.
+
 ## The aquarium
 
 Touch the fish bowl on the title screen. The tray has swimmers, things for the sand, fish food and a sponge.
@@ -223,6 +255,10 @@ Touch the sandcastle on the title screen. A castle of wet sand is waiting, and i
 - Hold the three small dots for a second for more buttons: look at the beach from above, look from the sea, move along the beach, and hold the flag for a second and a half for a fresh beach.
 
 Hold the little house for a second to go back to the title. The castles stay as they are, also when the app is closed and opened again: broken walls, drip towers, holes, flags and shells. Only the flag for a fresh beach clears everything.
+
+### What belongs together
+
+Put a shell next to shells, or a starfish next to starfish: they hop one after another, with one note for each. The code is under `alike` in `beach.html`.
 
 ## For grown-ups
 
