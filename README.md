@@ -286,6 +286,10 @@ When the browser loses its way to the saved pictures, as iPhones sometimes do af
 - **iPhone:** a web page cannot fill the screen there. The home screen icon opens it without Safari's bars. The clock and the battery stay visible.
 - **iPad:** the browser could do it, but a finger that moves down ends it again, so painting would always throw the child out. The home screen icon is the way there too.
 
+## The back button on Android
+
+The back button, or the swipe from the edge, goes from any adventure to the title screen and saves it like the little house does. It also closes the grown-ups' corner. On the title it leaves the app as usual. In a browser tab that fills the screen, Android uses the first press to end full screen, so there it takes two. On an iPhone or iPad this is off on purpose: it would switch on a swipe from the edge that throws a painting child out.
+
 ## Put it on an iPhone or iPad, also for offline use
 
 1. Open the page in Safari.
