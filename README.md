@@ -85,7 +85,7 @@ After every stroke the table takes a small photo, at most 30 for one picture. In
 Tap the round button with the white fish and the brush in the aquarium, or the striped fish under the camera at the painting table. The sheet turns into water with a fish-shaped window.
 
 - Choose a shape in the row of little fish: a classic fish, a round one, one with tall fins, a long slim one, a shark or a whale. The paint stays when the shape changes.
-- Paint with the fingers, or tap the brush for the brushes of the face paint. Touch a brush again for a thin, medium or thick line. The bucket and the stickers work with both.
+- Paint with the fingers, or tap the brush for the brushes of the face paint. Touch the chosen colour again, pot or brush, for a thin, medium or thick line. The pot shows the size, and fingers and brushes each keep their own. The bucket and the stickers work with both.
 - Tap the glowing fish and the light goes out: six neon colours shine in the dark, for the fingers and for the brushes. Tap it again for daylight.
 - Tap the round button with the jumping fish. The fish leaps off the paper and swims in the aquarium from then on. At night its neon paint glows in its own colours, and by day it lights up when it is tapped.
 - The fish bowl goes back to the aquarium. A fish that is not finished waits on the table. The striped fish turns the window off.
@@ -158,7 +158,7 @@ Touch the drums on the title screen. Four smiling drums, two flowers that ring l
 - Tap a friend in the tray and it plays its own beat, from the slow turtle to the quick chicken. Tap it again to stop.
 - The line at the top shows the beat: eight dots, each with a picture of the drum to play. Cara slides over them, and a white ring closes around the next drum. Whoever plays along with her gets stars and a high jump. There are no wrong notes.
 - Make your own beat: play a drum, then tap a dot to put it there. Tap the dot again to take it away.
-- Tap Cara to go faster, then to let her sleep, then to start again. The sponge washes the line clean. Hold it for a second and a half to clear all eight dots at once.
+- Tap Cara to go faster, then to let her sleep, then to start again. The sponge washes the line clean. Hold it for a second to clear all eight dots at once.
 - Four sets of sounds: drums, animals, the kitchen and water.
 - The two arrows under the little house go a step back and forward in the beat.
 
