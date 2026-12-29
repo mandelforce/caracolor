@@ -2960,8 +2960,8 @@ function hintAt(t,x,y,how){let h=document.getElementById('hint');if(h)h.remove()
 function dotsHint(){const r=dots.getBoundingClientRect();tallT()?hintAt(tx().dots,r.right+4,r.top+5,'right'):hintAt(tx().dots,W/2,r.bottom+4)}
 // the same for the little house: a short tap says in words that it wants to be held
 function homeHint(){const p=homeAt();hintAt(tx().house,p.x-U*.9,p.y-17,'left')}
-// ---- the page for parents. Who made it, the logo (a file in this folder), the website and the coffee link: whatever is empty is not shown
-const CREDIT={by:'Delta Innovative Learning',logo:'delta-logo.png',site:'https://delta-learning.eu',coffee:'https://ko-fi.com/christianroth',mail:'',reg:'80013244',vat:'NL003380206B38',ask:'info@delta-learning.eu'}; // mail: anybody can read it here, so not a private one. ask: where privacy questions go as long as mail is empty. No postal address stands in the app, that is on purpose
+// ---- the page for parents. Who made it (who), the company (by), its logo (a file in this folder), the website and the coffee link: whatever is empty is not shown
+const CREDIT={who:'Christian Roth',by:'Delta Innovative Learning',logo:'delta-logo.png',site:'https://delta-learning.eu',coffee:'https://ko-fi.com/christianroth',mail:'',reg:'80013244',vat:'NL003380206B38',ask:'info@delta-learning.eu'}; // mail: anybody can read it here, so not a private one. ask: where privacy questions go as long as mail is empty. No postal address stands in the app, that is on purpose
 // ---- everything a grown-up reads, in four languages. The device's language comes first, and the corner has buttons to change it
 const LANGS={en:'English',de:'Deutsch',es:'Español',pt:'Português'};let langN='';try{langN=localStorage.getItem('caracolor-lang')||''}catch(e){}
 const lang=()=>LANGS[langN]?langN:(navigator.languages||[navigator.language||'en']).map(l=>String(l).slice(0,2).toLowerCase()).find(l=>LANGS[l])||'en',tx=()=>TEXT[lang()];const pageLang=()=>{document.documentElement.lang=lang()};pageLang();
@@ -3069,7 +3069,7 @@ const mail=C=>{const t=tx().mail;return C.mail?`<section><h3>${t[0]}</h3><p>${t[
 // the address is copied, so everybody can paste it into the mail app they use. Where copying is not allowed it gets selected instead
 async function copyMail(A){const t=A.querySelector('span'),say=A.querySelector('i');let ok=0;try{await navigator.clipboard.writeText(t.textContent);ok=1}catch(e){getSelection().selectAllChildren(t);try{ok=document.execCommand('copy')}catch(e){}}if(ok)getSelection().removeAllRanges();say.textContent=tx().mail[ok?3:4];clearTimeout(A.t);A.t=setTimeout(()=>say.textContent='',ok?2500:9000)}
 const coffee=C=>{const t=tx().coffee;return C.coffee?`<section><h3>${t[0]}</h3><p>${t[1]}</p><p><a class="go" href="${C.coffee}" target="_blank" rel="noopener"><img src="kofi.png" alt="" width="161" height="129">${t[2]}</a></p></section>`:''};
-const credit=C=>C.by||C.logo||C.site?`<section><h3>${tx().who[0]}</h3>${C.logo?C.site?webOf(C.site,`<img src="${C.logo}" alt="${C.by}" width="600" height="357">`):`<img src="${C.logo}" alt="${C.by}" width="600" height="357">`:''}${C.by?`<p>${tx().who[1](C.by)}</p>`:''}${C.site?`<p>${webOf(C.site)}</p>`:''}</section>`:'';
+const credit=C=>C.who||C.by||C.logo||C.site?`<section><h3>${tx().who[0]}</h3>${C.logo?C.site?webOf(C.site,`<img src="${C.logo}" alt="${C.by}" width="600" height="357">`):`<img src="${C.logo}" alt="${C.by}" width="600" height="357">`:''}${C.who?`<p>${tx().who[1](C.who)}</p>`:''}${C.site?`<p>${webOf(C.site)}</p>`:''}</section>`:'';
 const onApple=()=>APPLE||/^iP/.test(navigator.platform),fullHow=()=>tx()[alone()?'alone':onApple()?'apple':/Android/.test(navigator.userAgent)?'android':'desk'];
 const ABOUT=()=>{const t=tx();return`<header><h2>${t.title}</h2><button class="x" aria-label="${t.close}">✕</button></header>
 <p class="lead">${t.lead}</p>
