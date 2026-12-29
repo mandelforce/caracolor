@@ -169,10 +169,11 @@ const PLAY=480,DUSK=26;let day=0,night=0,nightT=0,dawn=0,lull=0,idle=0;
 const sn={k:'snail',x:0,y:0,a:0,face:1,mode:'idle',st:null,s:0,t:0,from:null,to:null,q:null,hap:0,blink:2,sq:0,hide:0,R:null,lp:null,circ:0,spin:0,sleep:0,wx:0,wy:0,c:null,cols:[],cp:1,c0:null,rd:null,fx:1,seen:[],cont:null,last:null,off:null};let shellR=null;
 function soak(c){if(sn.c===c)return;if(sn.c!=null){sn.cols.push(sn.c);if(sn.cols.length>9)sn.cols.shift()}sn.c0=sn.c;sn.c=c;sn.cp=0}
 
+// at the beach a few flowers of a line are babies, but never on the title screen's line
 let byN=0;const kindOf=f=>place===1&&f.by>=0&&spr['bb'+f.by]?'bb'+f.by:'fbs'[place]+f.k;
 function addPoint(s,x,y){
   const p=s.p,l=p[p.length-1];if(l){const d=Math.hypot(x-l.x,y-l.y);if(d<U*.12)return;s.len+=d;p.push({x,y,s:s.len})}else p.push({x,y,s:0});
-  while(s.len>s.nf){const q=at(s,s.nf),i=s.f.length,sd=i%2?1:-1,o=U*.34;s.f.push({x:q.x+Math.cos(q.a+Math.PI/2)*o*sd,y:q.y+Math.sin(q.a+Math.PI/2)*o*sd,s:s.nf,k:(s.c+i*2+(i>>1))%6,t:0,b:0,by:Math.random()<.115?byN=(byN+1+(Math.random()*4|0))%6:-1,r:rnd(-.5,.5),z:rnd(.8,1.15)});s.nf+=U*1.15;const f=s.f[i];if(night<.5)pluck(noteAt(f.y),.15);else pluck(noteAt(f.y)*.6,.06);puff(f.x,f.y,PAL[s.c][2],3)}
+  while(s.len>s.nf){const q=at(s,s.nf),i=s.f.length,sd=i%2?1:-1,o=U*.34;s.f.push({x:q.x+Math.cos(q.a+Math.PI/2)*o*sd,y:q.y+Math.sin(q.a+Math.PI/2)*o*sd,s:s.nf,k:(s.c+i*2+(i>>1))%6,t:0,b:0,by:!(ttl&&s===ttl.s)&&Math.random()<.115?byN=(byN+1+(Math.random()*4|0))%6:-1,r:rnd(-.5,.5),z:rnd(.8,1.15)});s.nf+=U*1.15;const f=s.f[i];if(night<.5)pluck(noteAt(f.y),.15);else pluck(noteAt(f.y)*.6,.06);puff(f.x,f.y,PAL[s.c][2],3)}
 }
 function at(s,d){const p=s.p;d=clamp(d,0,s.len);let a=0,b=p.length-1;while(b-a>1){const m=(a+b)>>1;p[m].s<=d?a=m:b=m}const A=p[a],B=p[b]||A,k=B.s>A.s?(d-A.s)/(B.s-A.s):0;return{x:lerp(A.x,B.x,k),y:lerp(A.y,B.y,k),a:Math.atan2(B.y-A.y,B.x-A.x)}}
 function puff(x,y,k,n=8,v=1){for(let i=0;i<n&&bits.length<90;i++){const a=rnd(0,TAU),q=rnd(.6,2)*U*v;bits.push({x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q-U*.6,t:0,l:rnd(.5,1),k,r:rnd(.05,.12)*U})}}
@@ -313,7 +314,7 @@ function titleStep(dt){
   trail(ttl.s);for(const f of ttl.s.f){f.t+=dt;f.b=Math.max(0,f.b-dt*1.7);put(kindOf(f),f.x,f.y,Math.sin(time*1.3+f.x)*.08+f.r,pop(f.t*2.2)*f.z)}
   // a letter in the middle of its trick lies on top of the others
   for(const up of[0,1])ttl.L.forEach((l,i)=>{if((l.a!=null&&time-l.a<TRICK)==up)letter(l,i,clamp((ttl.t-.35-i*.24)/.55))});
-  drawBtn();{const I=insets();g.fillStyle='#00000038';g.font='600 10px ui-rounded,system-ui,sans-serif';g.textAlign='left';g.fillText('66',I.l+10,H-Math.max(7,I.b*.45))}const rd=sn.rd;sn.rd=null;drawSnail();sn.rd=rd;specks(dt)}
+  drawBtn();{const I=insets();g.fillStyle='#00000038';g.font='600 10px ui-rounded,system-ui,sans-serif';g.textAlign='left';g.fillText('68',I.l+10,H-Math.max(7,I.b*.45))}const rd=sn.rd;sn.rd=null;drawSnail();sn.rd=rd;specks(dt)}
 function begin(){if(!ttl||ttl.out)return;ttl.out=.001;sn.w=null;sn.t=0;sn.hap=1.4;idle=0;
   ttl.L&&ttl.L.forEach((l,i)=>{pluck(i,.15,.001+i*.055);fly.push({x:l.x+l.w/2,y:l.y-ttl.S*.5,d:.15+i*.05,t:0,k:i%4,p:i,vx:rnd(-.6,.6)*U,vy:-rnd(1.1,1.9)*U})});
   if(ttl.s&&ttl.s.len>U*2&&strokes.filter(s=>!s.dead).length<5){strokes.push(ttl.s);sn.q=ttl.s}}
