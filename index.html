@@ -165,7 +165,7 @@ const KIND=['sponge','fish','leaf','corn','fly','bunny','carrot','bug','star','f
 let strokes=[],stick=[],fly=[],bits=[],grass=[],stars=[];
 const live=new Map();
 const PLAY=480,DUSK=26;let day=0,night=0,nightT=0,dawn=0,lull=0,idle=0;
-const sn={k:'snail',x:0,y:0,a:0,face:1,mode:'idle',st:null,s:0,t:0,from:null,to:null,q:null,hap:0,blink:2,sq:0,hide:0,R:null,lp:null,circ:0,spin:0,sleep:0,wx:0,wy:0,c:null,cols:[],cp:1,c0:null,rd:null,fx:1,seen:[],cont:null,last:null,off:null};let shellR=null;
+const sn={k:'snail',x:0,y:0,a:0,face:1,mode:'idle',st:null,s:0,t:0,from:null,to:null,q:null,hap:0,blink:2,sq:0,hide:0,R:null,lp:null,circ:0,spin:0,sleep:0,wx:0,wy:0,c:null,cols:[],cp:1,c0:null,rd:null,fx:1,seen:[],trip:[],nx:0,own:0,rnd:0,cont:null,last:null,off:null};let shellR=null;
 function soak(c){if(sn.c===c)return;if(sn.c!=null){sn.cols.push(sn.c);if(sn.cols.length>9)sn.cols.shift()}sn.c0=sn.c;sn.c=c;sn.cp=0}
 
 // at the beach a few flowers of a line are children, but never on the title screen's line. They are the children of the story house (DOLL), without the grown-ups
@@ -220,7 +220,7 @@ function dryA(z,dt,x=z.x,y=z.y){if(!z.fo)return;z.fo=Math.max(0,z.fo-dt*(z.cl?.9
 const useSponge=o=>{const i=stick.indexOf(o);if(i>=0)stick.splice(i,1);toCara={x:o.x,y:o.y,t:0};spT=30;blip()};
 function flySponge(dt,done){const f=toCara;f.t+=dt/.55;const k=ss(f.t),x=lerp(f.x,sn.x,k),y=lerp(f.y,sn.y-U*.6,k)-Math.sin(k*Math.PI)*U*1.5;put('sponge',x,y,f.t*5,1);if(f.t>=1){toCara=null;done()}}
 const loose=()=>stick.filter(z=>z.k!=='sponge'&&!z.dead&&!z.pin&&!z.ride&&!z.grab&&!z.bub),lines=()=>{const h=[...live.values()].map(l=>l.s);return strokes.filter(s=>!s.dead&&!s.pin&&!h.includes(s))};
-function startWash(){sn.lp=null;lather();const L=lines(),Z=loose().sort((a,b)=>!!dressed(a)-!!dressed(b));sn.job={L:L.slice(0,Math.max(1,L.length-1)).slice(0,6),Z:Z.slice(0,Math.ceil(Z.length*.6)),t:0};sn.mode='wash';sn.R=null;sn.st=null;sn.q=null;sn.hide=0;sn.w=null;sn.eat=null;music=null}
+function startWash(){sn.nx=0;sn.lp=null;lather();const L=lines(),Z=loose().sort((a,b)=>!!dressed(a)-!!dressed(b));sn.job={L:L.slice(0,Math.max(1,L.length-1)).slice(0,6),Z:Z.slice(0,Math.ceil(Z.length*.6)),t:0};sn.mode='wash';sn.R=null;sn.st=null;sn.q=null;sn.hide=0;sn.w=null;sn.eat=null;music=null}
 function washed(x,y){for(const z of loose())if(sn.job.Z.includes(z)&&Math.hypot(z.x-x,z.y-y)<U*1.25){z.bub=.01;boing();suds(z.x,z.y,5)}}
 function wash(dt){const J=sn.job;J.t+=dt;if(Math.random()<dt*9)suds(sn.x,sn.y-U*.5,1);const go=(x,y,v)=>{const d=Math.hypot(x-sn.x,y-sn.y),q=Math.min(d,v*dt);if(d>.5){turn(Math.atan2(y-sn.y,x-sn.x),dt,8);sn.x+=(x-sn.x)/d*q;sn.y+=(y-sn.y)/d*q}return d<=q+.5};
   washed(sn.x,sn.y-U*.2);J.L=J.L.filter(s=>!s.dead&&!s.pin&&strokes.includes(s));J.Z=J.Z.filter(z=>!z.dead&&!z.pin&&!z.ride&&!z.bub&&!z.grab&&stick.includes(z));
@@ -263,7 +263,7 @@ function spRing(l,x,y){if(!heldFor(l,x,y,{tap:1}))return false;l.done=1;return t
 let bigSp=null;
 function sweepAll(w,h){bigSp={t:0,w,h};toCara=null;sn.hap=1.4;sn.sq=1;if(paint)for(let i=0;i<9;i++)hitS('squelch',.32,.9+i*.06,w*(i%3+.5)/3,i*.08);else{for(let i=0;i<7;i++)tone(420+i*110,{to:800+i*130,at:i*.09,d:.12,v:.08});twinkle()}}
 function sweepDraw(dt){const S=bigSp;S.t+=dt/1.0;if(S.t>=1){bigSp=null;return}const k=ss(S.t),x=S.w*(.5-.5*Math.cos(k*Math.PI*3)),y=lerp(-U,S.h+U,k);g.setTransform(D,0,0,D,0,0);g.save();g.beginPath();g.rect(0,0,S.w,S.h);g.clip();g.globalAlpha=.85*(1-S.t)**2;g.fillStyle='#f4fcff';g.fillRect(0,0,S.w,S.h);g.globalAlpha=1;if(bits.length<70)suds(x+rnd(-1,1)*U,clamp(y,U,S.h),3);put('sponge',x,y,Math.sin(S.t*22)*.25,2.3);foam(x,y-U*.9);g.restore()}
-function cleanYard(){drop();sn.rd=null;for(const s of strokes)if(!s.dead)s.dead=.001;for(const z of stick)if(!z.dead){z.dead=.001;z.ride=0}fly=[];guest=null;spT=30;music=null;Object.assign(sn,{R:null,q:null,lp:null,circ:0,st:null,job:null,eat:null,mode:'idle',w:null,hide:0,a:0,t:0});sweepAll(GW,GH);save()}
+function cleanYard(){drop();sn.rd=null;for(const s of strokes)if(!s.dead)s.dead=.001;for(const z of stick)if(!z.dead){z.dead=.001;z.ride=0}fly=[];guest=null;spT=30;music=null;Object.assign(sn,{nx:0,R:null,q:null,lp:null,circ:0,st:null,job:null,eat:null,mode:'idle',w:null,hide:0,a:0,t:0});sweepAll(GW,GH);save()}
 function holding(sp){for(const l of live.values()){if(l.gs&&guest||l.tr&&!l.r&&l.it==='sponge'){if(sp&&!slide&&spHeld(l)&&spRing(l,...(l.gs?[guest.x,guest.y]:yd.at[0][0]))){cleanYard();return}continue}
   if(sp)continue;const o=l.z||l.ln;if(!o||l.done||l.s||l.drag||o.dead||slide)continue;if(heldFor(l,l.x,l.y,{tap:1})){l.done=1;keep(o,l.x,l.y)}}}
 function tap(x,y){
@@ -324,7 +324,7 @@ function titleStep(dt){
   trail(ttl.s);for(const f of ttl.s.f){f.t+=dt;f.b=Math.max(0,f.b-dt*1.7);put(kindOf(f),f.x,f.y,Math.sin(time*1.3+f.x)*.08+f.r,pop(f.t*2.2)*f.z)}
   // a letter in the middle of its trick lies on top of the others
   for(const up of[0,1])ttl.L.forEach((l,i)=>{if((l.a!=null&&time-l.a<TRICK)==up)letter(l,i,clamp((ttl.t-.35-i*.24)/.55))});
-  drawBtn();{const I=insets();g.fillStyle='#00000038';g.font='600 10px ui-rounded,system-ui,sans-serif';g.textAlign='left';g.fillText('73',I.l+10,H-Math.max(7,I.b*.45))}const rd=sn.rd;sn.rd=null;drawSnail();sn.rd=rd;specks(dt)}
+  drawBtn();{const I=insets();g.fillStyle='#00000038';g.font='600 10px ui-rounded,system-ui,sans-serif';g.textAlign='left';g.fillText('75',I.l+10,H-Math.max(7,I.b*.45))}const rd=sn.rd;sn.rd=null;drawSnail();sn.rd=rd;specks(dt)}
 function begin(){if(!ttl||ttl.out)return;ttl.out=.001;sn.w=null;sn.t=0;sn.hap=1.4;idle=0;
   ttl.L&&ttl.L.forEach((l,i)=>{pluck(i,.15,.001+i*.055);fly.push({x:l.x+l.w/2,y:l.y-ttl.S*.5,d:.15+i*.05,t:0,k:i%4,p:i,vx:rnd(-.6,.6)*U,vy:-rnd(1.1,1.9)*U})});
   if(ttl.s&&ttl.s.len>U*2&&strokes.filter(s=>!s.dead).length<5){strokes.push(ttl.s);sn.q=ttl.s}}
@@ -579,7 +579,7 @@ function fishWin(dt){const P=paint,F=P.fish;P.nk=clamp(P.nk+(F&&P.neo&&P.in>=1&&
   else{F.go+=dt/1.25;const q=clamp(F.go),u=clamp((q-.35)/.65),z=r*(1+.10*Math.sin(clamp(q/.35)*Math.PI))*lerp(1,.45,ss(u)),x=X+Math.sin(u*Math.PI*.5)*W*.12,y=Y-Math.sin(clamp(q/.35)*Math.PI)*U*.4-u*u*(Y+r);g.save();g.translate(x,y);g.rotate(Math.sin(time*18)*.09*(1-u)-u*.9);g.scale(1,1+Math.sin(time*18)*.05);g.shadowColor='#00000045';g.shadowBlur=14*D;g.shadowOffsetY=6*D;g.drawImage(F.cv,-z,-z,2*z,2*z);if(F.gc){g.shadowColor='transparent';g.globalCompositeOperation='lighter';g.globalAlpha=.8;g.drawImage(F.gc,-z,-z,2*z,2*z)}g.restore();if(u>0&&!F.sp){F.sp=1;splashSay(1);twinkle()}
     if(F.go>=1){P.fish=null;closePaint();openTank()}}}
 function closePaint(){keepSheet();shotPaint(1);squish(0);paint=null;toTitle()}
-function toTitle(){if(night>0||dawn){night=nightT=dawn=day=0;stars=[]}sn.sleep=0;sn.lp=null;toCara=null;sn.job=null;guest=null;live.clear();ttl={t:0};music=null;sn.mode='idle';sn.R=null;sn.q=null;sn.st=null;sn.hide=0;sn.grab=0;sn.a=0;sn.face=sn.fx=1}
+function toTitle(){sn.nx=0;if(night>0||dawn){night=nightT=dawn=day=0;stars=[]}sn.sleep=0;sn.lp=null;toCara=null;sn.job=null;guest=null;live.clear();ttl={t:0};music=null;sn.mode='idle';sn.R=null;sn.q=null;sn.st=null;sn.hide=0;sn.grab=0;sn.a=0;sn.face=sn.fx=1}
 // the painting is kept on the phone, in the browser's own store
 let dbp=null,dbFull=0;
 const dbOpen=()=>dbp||(dbp=new Promise((ok,no)=>{const r=indexedDB.open('caracolor',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>{const d=r.result;d.onclose=()=>dbp=null;d.onversionchange=()=>{d.close();dbp=null};ok(d)};r.onerror=()=>no(r.error)}));
@@ -2582,7 +2582,7 @@ addEventListener('pointermove',e=>{e.preventDefault();if(hm&&hm.id===e.pointerId
     if(!l.s&&Math.hypot(x-l.x0,y-l.y0)>U*.3){if(night>.5){l.x0=x;l.y0=y;tap(x,y);continue}l.s={p:[],f:[],c:yd.col>=0?yd.col:l.dip??nextCol++%7,len:0,nf:U*.5,w:U*.62};strokes.push(l.s);addPoint(l.s,Math.min(l.x0,W>GW?GW-U*.4:W),Math.min(l.y0,H>GH?GH-U*.4:H))}
     if(l.s&&l.s.len<U*70)addPoint(l.s,Math.min(x,W>GW?GW-U*.4:x),Math.min(y,H>GH?GH-U*.4:y))}
   if(l.drag&&l.z){const d=Math.max(.004,(e.timeStamp-(l.ts||e.timeStamp-16))/1000),m=U*15;l.vx=lerp(l.vx||0,clamp((l.x-(l.lx??l.x))/d,-m,m),.5);l.vy=lerp(l.vy||0,clamp((l.y-(l.ly??l.y))/d,-m,m),.5);l.ts=e.timeStamp;l.lx=l.x;l.ly=l.y}},{passive:false});
-function up(e){if(nf.delete(e.pointerId))return;if(hm&&hm.id===e.pointerId){hm=null;yBase();uBase();if(expo||booth||pno||drums||(tank?!tkOut():song&&song.gd?!plotOut():paint||song||story||night>.5||!moveOut())){hmW=1;boing();homeHint()}else save();return}if(uf.has(e.pointerId)){const l=uf.get(e.pointerId);uf.delete(e.pointerId);if(uM()&&!l.mv&&!histS(l.d))nope();return}if(paint){pUp(e);return}if(song){sUp(e);return}if(story){hUp(e);return}if(tank){tkUp(e);return}if(expo){exUp(e);return}if(pno){pnUp(e);return}if(drums){drUp(e);return}if(booth){bUp(e);return}const l=live.get(e.pointerId);if(!l)return;live.delete(e.pointerId);cudUp(l);if(l.k==='hist'){if(!l.mv&&!histS(l.d))nope();return}if(l.tr){yTap(l);save();return}if(l.drag){const o=l.z||sn;o.grab=0;if(l.z){if(o.out){yAway(o,l);save();return}if(o.k==='sponge'){if(Math.hypot(o.x-sn.x,o.y-(sn.y-U*.6))<U*1.5&&!toCara&&sn.mode!=='wash'&&night<.5){useSponge(o);return}yAway(o,l);save();return}o.b=.8;const w=SLOT[o.k]&&wearer(o.x,o.y);if(w){wear(w,o);save();return}if(FOOD[o.k]&&!slide&&night<.5&&offer(o)){save();return}if(o.k==='toy'){if(e.timeStamp-(l.ts||0)<90){o.vx=l.vx;o.vy=l.vy}o.play=5}if(!slide&&atHouse(o)){if(WEAR[o.k])moveIn(o);else hopOff(o);save();return}if(WEAR[o.k]&&!slide&&Math.hypot(o.x-sn.x,o.y-(sn.y-U*1.1))<U*1.4){mount(o);save();return}for(const q of stick)if(q!==o&&!q.dead&&Math.hypot(q.x-o.x,q.y-o.y)<U*2){q.b=.8;SAY[q.k]();break}}else{sn.t=0;sn.sq=1;sn.hap=1;const s=lineAt(sn.x,sn.y);if(s)sn.q=s}tone(420,{to:210,d:.13,v:.14,w:'triangle'});puff(o.x,o.y+U*.5,'#ffffff',6)}else if(l.done){}else if(l.w){if(night>.5)tap(l.x,l.y);else{const o=l.w.o;touchThing(o.x,o===sn?o.y-U*.3:o.y)}}else if(l.s){closeLine(l.s);if(l.s.len>U*1.2){sn.q=l.s;for(const p of[l.s.p[0],l.s.p[l.s.p.length-1]])if(joined(l.s,p.x,p.y)){puff(p.x,p.y,'#fff3b0',12,1.3);[4,7,9].forEach((n,i)=>pluck(n,.11,.001+i*.07))}}const alive=strokes.filter(s=>!s.dead&&!s.pin);let tot=alive.reduce((a,s)=>a+s.len,0),i=0;while((alive.length-i>8||tot>U*110)&&i<alive.length-1){if(alive[i]!==sn.st){release(alive[i]);tot-=alive[i].len}i++}}else tap(l.x,l.y);save()}
+function up(e){if(nf.delete(e.pointerId))return;if(hm&&hm.id===e.pointerId){hm=null;yBase();uBase();if(expo||booth||pno||drums||(tank?!tkOut():song&&song.gd?!plotOut():paint||song||story||night>.5||!moveOut())){hmW=1;boing();homeHint()}else save();return}if(uf.has(e.pointerId)){const l=uf.get(e.pointerId);uf.delete(e.pointerId);if(uM()&&!l.mv&&!histS(l.d))nope();return}if(paint){pUp(e);return}if(song){sUp(e);return}if(story){hUp(e);return}if(tank){tkUp(e);return}if(expo){exUp(e);return}if(pno){pnUp(e);return}if(drums){drUp(e);return}if(booth){bUp(e);return}const l=live.get(e.pointerId);if(!l)return;live.delete(e.pointerId);cudUp(l);if(l.k==='hist'){if(!l.mv&&!histS(l.d))nope();return}if(l.tr){yTap(l);save();return}if(l.drag){const o=l.z||sn;o.grab=0;if(l.z){if(o.out){yAway(o,l);save();return}if(o.k==='sponge'){if(Math.hypot(o.x-sn.x,o.y-(sn.y-U*.6))<U*1.5&&!toCara&&sn.mode!=='wash'&&night<.5){useSponge(o);return}yAway(o,l);save();return}o.b=.8;const w=SLOT[o.k]&&wearer(o.x,o.y);if(w){wear(w,o);save();return}if(FOOD[o.k]&&!slide&&night<.5&&offer(o)){save();return}if(o.k==='toy'){if(e.timeStamp-(l.ts||0)<90){o.vx=l.vx;o.vy=l.vy}o.play=5}if(!slide&&atHouse(o)){if(WEAR[o.k])moveIn(o);else hopOff(o);save();return}if(WEAR[o.k]&&!slide&&Math.hypot(o.x-sn.x,o.y-(sn.y-U*1.1))<U*1.4){mount(o);save();return}for(const q of stick)if(q!==o&&!q.dead&&Math.hypot(q.x-o.x,q.y-o.y)<U*2){q.b=.8;SAY[q.k]();break}}else{sn.nx=0;sn.t=0;sn.sq=1;sn.hap=1;const s=lineAt(sn.x,sn.y);if(s)sn.q=s}tone(420,{to:210,d:.13,v:.14,w:'triangle'});puff(o.x,o.y+U*.5,'#ffffff',6)}else if(l.done){}else if(l.w){if(night>.5)tap(l.x,l.y);else{const o=l.w.o;touchThing(o.x,o===sn?o.y-U*.3:o.y)}}else if(l.s){closeLine(l.s);if(l.s.len>U*1.2){sn.q=l.s;for(const p of[l.s.p[0],l.s.p[l.s.p.length-1]])if(joined(l.s,p.x,p.y)){puff(p.x,p.y,'#fff3b0',12,1.3);[4,7,9].forEach((n,i)=>pluck(n,.11,.001+i*.07))}}const alive=strokes.filter(s=>!s.dead&&!s.pin);let tot=alive.reduce((a,s)=>a+s.len,0),i=0;while((alive.length-i>8||tot>U*110)&&i<alive.length-1){if(alive[i]!==sn.st){release(alive[i]);tot-=alive[i].len}i++}}else tap(l.x,l.y);save()}
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
 for(const n of['gesturestart','gesturechange','dblclick','contextmenu','selectstart','dragstart'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
@@ -2689,21 +2689,29 @@ const nextRide=()=>{const g2=[...new Set(stick.filter(z=>!z.dead&&OWN[z.k]).map(
 // ---------- a closed line is a music box: Cara goes round, every flower is a note, higher up sounds higher ----------
 function closeLine(s){const a=s.p[0],b=s.p[s.p.length-1];if(s.len<U*6||s.f.length<4||Math.hypot(a.x-b.x,a.y-b.y)>U*1.7)return;const x=b.x,y=b.y,n=Math.ceil(Math.hypot(a.x-x,a.y-y)/(U*.3));for(let i=1;i<=n;i++)addPoint(s,lerp(x,a.x,i/n),lerp(y,a.y,i/n));
   s.loop=1;s.wob=1;let mx=0,my=0;for(const f of s.f){f.b=1;mx+=f.x/s.f.length;my+=f.y/s.f.length}puff(mx,my,'#fff3b0',16,1.6);[0,2,4,7,9].forEach((n,i)=>pluck(n,.13,.001+i*.07))}
-function stopLoop(){sn.lp=null;sn.circ=0;sn.R=null;sn.cont=null;sn.last=null;sn.mode='idle';sn.t=0;sn.q=null;sn.st=null}
+function stopLoop(){sn.nx=0;sn.lp=null;sn.circ=0;sn.R=null;sn.cont=null;sn.last=null;sn.mode='idle';sn.t=0;sn.q=null;sn.st=null}
 function loopRide(dt,s){if(night>.6||s.f.length<2){stopLoop();return}const f=s.f,D0=.31;let L=sn.lp;
   if(!L){music=null;sn.cont=null;sn.off=null;sn.R=null;soak(s.c);const b=f.reduce((m,q,i)=>Math.hypot(q.x-sn.x,q.y-sn.y)<Math.hypot(f[m].x-sn.x,f[m].y-sn.y)?i:m,0);L=sn.lp={i:b,a:sn.s,t:0,n:0};L.d=(f[b].s-L.a+s.len)%s.len}
   L.t+=dt;beat+=dt/(D0*2);const o=clamp(L.t/D0);sn.s=(L.a+L.d*o)%s.len;const q=at(s,sn.s);sn.x=q.x;sn.y=q.y;turn(q.a,dt,6);
   if(L.t>=D0){const n=f[L.i%f.length],z=stick.find(z=>!z.dead&&!z.ride&&!z.bub&&HAS[z.k]&&Math.hypot(z.x-n.x,z.y-n.y)<U*1.05),k=clamp(noteAt(n.y),0,10);n.b=1;sn.sq=.35;puff(n.x,n.y,PAL[s.c][2],4);if(z){z.b=Math.max(z.b,.6);inst(z.k,60+SC[k])}else sing(SC[k],.18,D0);
     if(L.n%4===0)tone(hz(36+[0,0,7,5][(L.n>>2)%4]),{d:.34,v:.17,w:'triangle'});else if(L.n%4===2)tone(2400,{to:1500,d:.03,v:.03,w:'triangle'});
     L.n++;L.a=n.s;L.i=(L.i+1)%f.length;L.d=(f[L.i].s-L.a+s.len)%s.len||s.len;L.t-=D0;
-    if(sn.q&&sn.q!==s&&!sn.q.dead){const n=sn.q;go(n);sn.q=null}}}
+    if(sn.q&&sn.q!==s&&!sn.q.dead){const n=sn.q;go(n);sn.q=null}
+    // a few rounds, and a small ring some more, then the next line gets its turn
+    else if(L.n>=Math.max(ROUNDS*f.length,26)&&!sn.q&&free()){const n=nextLine();if(n)go(n,1)}}}
+// ---------- Cara jumps from line to line: at the end of a line, or after a few rounds. The line that waited longest is next, the nearest one of those ----------
+// sn.trip: the lines of this ride. sn.nx: she is about to jump. sn.own: she came here by a jump of her own. s.vis: when she was last on that line
+const ROUNDS=3,TOUR=60,free=()=>!slide&&!toCara&&night<.3&&!cud&&!pkb&&!sn.grab&&![...live.values()].some(l=>l.sn);
+// when nobody has touched anything for TOUR seconds and every line had its turn, there is no next one: she rests, or stays on her ring
+function nextLine(){const h=[...live.values()].map(l=>l.s),L=strokes.filter(s=>!s.dead&&s.f.length>1&&s.len>U*1.2&&!sn.trip.includes(s)&&!h.includes(s)&&(idle<TOUR||!s.vis)),d=s=>Math.hypot(s.p[0].x-sn.x,s.p[0].y-sn.y);
+  return L.sort((a,b)=>(a.vis||0)-(b.vis||0)||d(a)-d(b))[0]}
 // ---------- lines that touch at their ends are one road: Cara goes on, and so does the song ----------
 const JOIN=1.4;
 function joined(st,x,y,seen=[]){let b=null,m=U*JOIN;const h=[...live.values()].map(l=>l.s);for(const t of strokes){if(t===st||t.dead||!t.f.length||seen.includes(t)||h.includes(t))continue;const p=t.p,e=p[p.length-1],d0=Math.hypot(p[0].x-x,p[0].y-y),d1=Math.hypot(e.x-x,e.y-y),d=Math.min(d0,d1)-(t===sn.q?U*.4:0);if(d<m){m=d;b={s:t,rev:d1<d0?1:0}}}return b}
 function onward(s,ex){const n=joined(s,ex.x,ex.y,sn.seen);if(n)return n;if(sn.seen.length>1){const b=joined(s,ex.x,ex.y,strokes.filter(t=>t!==sn.seen[0]));if(b){b.back=1;return b}}return null}
 const exitOf=(s,rev)=>rev?s.p[0]:s.p[s.p.length-1];
-function go(s){sn.lp=null;sn.circ=0;const E=s.p[s.p.length-1],A=s.p[0],l=sn.last;let rev=0;sn.cont=null;sn.off=null;if(l&&Math.hypot(sn.x-l.x,sn.y-l.y)<U){const d0=Math.hypot(A.x-l.x,A.y-l.y),d1=Math.hypot(E.x-l.x,E.y-l.y);if(Math.min(d0,d1)<U*JOIN){rev=d1<d0?1:0;sn.cont={k:l.k,i:l.i,rev}}}
-  sn.last=null;sn.seen=[s];sn.st=s;sn.s=rev?s.len:0;sn.R=null;sn.hide=0;const q=at(s,sn.s),d=Math.hypot(q.x-sn.x,q.y-sn.y);if(d>U*1.6){sn.mode='roll';sn.t=0;sn.from={x:sn.x,y:sn.y};sn.to=q;boing()}else sn.mode='ride'}
+function go(s,own=0){sn.nx=0;sn.own=own;sn.trip=[s];sn.rnd=0;s.vis=time;sn.lp=null;sn.circ=0;const E=s.p[s.p.length-1],A=s.p[0],l=sn.last;let rev=0;sn.cont=null;sn.off=null;if(l&&Math.hypot(sn.x-l.x,sn.y-l.y)<U){const d0=Math.hypot(A.x-l.x,A.y-l.y),d1=Math.hypot(E.x-l.x,E.y-l.y);if(Math.min(d0,d1)<U*JOIN){rev=d1<d0?1:0;sn.cont={k:l.k,i:l.i,rev}}}
+  sn.last=null;sn.seen=[s];sn.st=s;sn.s=rev?s.len:0;sn.R=null;sn.hide=0;const q=at(s,sn.s),d=Math.hypot(q.x-sn.x,q.y-sn.y);if(own||d>U*1.6){sn.mode='roll';sn.t=0;sn.from={x:sn.x,y:sn.y};sn.to=q;boing()}else sn.mode='ride'}
 // facing and slope are separate: the slope follows the line smoothly, the body swings round in about half a second
 const slope=a=>{const t=sn.face>0?a:a-Math.PI;return clamp(Math.atan2(Math.sin(t),Math.cos(t)),-.95,.95)};
 function turn(a,dt,k=7){const c0=Math.cos(a);if(c0>.34)sn.face=1;else if(c0<-.34)sn.face=-1;sn.a+=(slope(a)-sn.a)*(1-Math.exp(-dt*k))}
@@ -2719,19 +2727,20 @@ function snail(dt){
     if(r.t>=r.d){const S=SONG[r.k];
       if(r.i<r.N){const note=S.n[r.i%S.n.length],f=s.f[r.f],d=note[1]*S.b/fast;if(f){f.b=1;puff(f.x,f.y,PAL[s.c][2],5)}{const z=f&&stick.find(z=>!z.dead&&!z.ride&&!z.bub&&HAS[z.k]&&Math.hypot(z.x-f.x,z.y-f.y)<U*1.05);if(z){z.b=Math.max(z.b,.6);inst(z.k,60+note[0],1-night*.6)}else sing(note[0],.21*(1-night*.6),d)}sn.sq=.35;r.i++;if(r.i===3)soak(s.c);
         const n=s.f.length,di=r.i-r.i0,ex=exitOf(s,r.rev);if(di===n&&onward(s,ex))r.N=r.i;const j=n>1?di%(2*n-2):0,g1=n>1?(j<n?j:2*n-2-j):0,g2=r.rev?n-1-g1:g1;r.t=0;r.d=d;r.a=sn.s;r.f=g2;r.b=r.i<r.N?(s.f[g2]||{s:0}).s:r.rev?0:s.len}
-      else{const ex=exitOf(s,r.rev),nx=night<.6&&onward(s,ex);
-        if(nx){const t=nx.s;if(sn.q===t)sn.q=null;if(nx.back){sn.seen=[t];sn.circ=1}else sn.seen.push(t);sn.st=t;sn.s=nx.rev?t.len:0;const q=at(t,sn.s);sn.off={x:sn.x-q.x,y:sn.y-q.y};sn.cont={k:r.k,i:r.i,rev:nx.rev};sn.R=null;sn.sq=.5;puff(q.x,q.y,'#fff3b0',7);return}
+      else{const ex=exitOf(s,r.rev),on=night<.6&&onward(s,ex),nx=on&&on.back&&sn.rnd>=ROUNDS-1&&!sn.q&&free()&&nextLine()?null:on;
+        if(nx){const t=nx.s;if(sn.q===t)sn.q=null;t.vis=time;if(!sn.trip.includes(t))sn.trip.push(t);if(nx.back){sn.seen=[t];sn.circ=1;sn.rnd++}else sn.seen.push(t);sn.st=t;sn.s=nx.rev?t.len:0;const q=at(t,sn.s);sn.off={x:sn.x-q.x,y:sn.y-q.y};sn.cont={k:r.k,i:r.i,rev:nx.rev};sn.R=null;sn.sq=.5;puff(q.x,q.y,'#fff3b0',7);return}
         sn.last={x:ex.x,y:ex.y,k:r.k,i:r.i};lastEnd=time;sn.R=null;sn.circ=0;sn.mode='idle';sn.t=0;sn.hap=1.4;sn.sq=1;if(night<.5&&ax)[5,7,9,10].forEach((n,i)=>pluck(n,.12,.08+i*.1));puff(sn.x,sn.y-U*.6,'#fff3b0',12);for(const z of stick)if(Math.hypot(z.x-sn.x,z.y-sn.y)<U*4)z.b=1;
-        const e=ex,R1=e.x>GW-U*.9,L1=e.x<U*.9;if((R1||L1||!calm&&placeT>(idle>4?150:270))&&placeT>40&&night<.3){sn.q=null;slide=.001;slideD=L1?-1:1;sn.face=slideD;sn.a=0;boing()}
-        else if(Math.random()<.22&&night<.3)sn.hide=7}}
+        const e=ex,R1=e.x>GW-U*.9,L1=e.x<U*.9;if(!sn.own&&(R1||L1||!calm&&placeT>(idle>4?150:270))&&placeT>40&&night<.3){sn.q=null;slide=.001;slideD=L1?-1:1;sn.face=slideD;sn.a=0;boing()}
+        else{sn.nx=1;if(!nextLine()&&Math.random()<.22&&night<.3)sn.hide=7}}}
     if(sn.circ&&sn.q&&!sn.q.dead&&!r.t){const n=sn.q;sn.q=null;if(n!==s){go(n);return}}
     if(sn.q&&sn.q!==s&&!sn.q.dead&&sn.R&&SONG[sn.R.k].e.includes(sn.R.i%SONG[sn.R.k].n.length)&&sn.R.i-sn.R.i0>5&&(x=>{const n=joined(s,x.x,x.y,sn.seen);return!n||n.s!==sn.q})(exitOf(s,sn.R.rev))){const n=sn.q;sn.q=null;go(n)}
     return}
   if(slide)return;if((cud||pkb)&&!sn.grab){turn(sn.face>0?0:Math.PI,dt,9);sn.t=0;sn.w=null;return}if(sn.grab){turn(sn.face>0?0:Math.PI,dt,9);sn.hap=.35;sn.t=0;return}sn.hide=Math.max(0,(sn.hide||0)-dt);
   sn.t+=dt;if(sn.q&&!sn.q.dead&&night<.6){const n=sn.q;sn.q=null;if(n!==sn.st||sn.t>0)go(n);return}
+  if(sn.nx&&sn.t>1.1&&!(sn.hide>0)&&!sn.w&&!sn.eat&&!music&&free()){const n=nextLine();if(n){go(n,1);return}}
   if(night>.6)return;turn(sn.face>0?0:Math.PI,dt,4);
   // nothing happening: it takes a slow walk and paints a little line of its own
-  if(idle>7&&sn.t>3&&!(sn.hide>0)&&!music){if(!sn.w){const d=sn.x<GW/2?1:-1;sn.w={d,y0:sn.y,n:0,s:strokes.filter(s=>!s.dead).length<5?{p:[],f:[],c:nextCol++%7,len:0,nf:U*.5,w:U*.62}:null};sn.w.s&&strokes.push(sn.w.s)}
+  if(idle>7&&sn.t>3&&!(sn.hide>0)&&!music){if(!sn.w){const d=sn.x<GW/2?1:-1;sn.w={d,y0:sn.y,n:0,s:strokes.filter(s=>!s.dead).length<5?{p:[],f:[],c:nextCol++%7,len:0,nf:U*.5,w:U*.62,vis:time}:null};sn.w.s&&strokes.push(sn.w.s)}
     const w=sn.w;w.n+=dt;const ny=clamp(w.y0+Math.sin(w.n*1.1)*U*1.3,U*2,GH-U*1.2);sn.x+=w.d*U*1.5*dt;turn(Math.atan2(ny-sn.y,w.d*U*1.5*dt),dt,3);sn.y=ny;w.s&&addPoint(w.s,sn.x,sn.y);if(w.n>4.2||sn.x<U*1.5||sn.x>GW-U*1.5){sn.w=null;sn.t=-6}}
   else if(sn.w&&idle<1){sn.w=null}
 }
@@ -3226,7 +3235,7 @@ const sTray=i=>{const S=story,a=rowAt(i);return S.tall?[a,S.h+U*2.2]:[S.w+U*2.35
 const pKey=m=>{const K=pno.kb,i=WK.indexOf(m);return i<0?[K.x+(deg(m)+1)*K.kw,K.y+K.h*.32]:[K.x+(i+.5)*K.kw,K.y+K.h*.74]};
 const boothOne=()=>{const B=booth,i=Math.min(wears().length-1,Math.ceil(B.sp/bStep())+1),a=U*.2+(i+.5)*bStep()-B.sp,k=wears()[i],p=PSET[k]||[.4,1.8];return{k,at:B.tall?[a,B.h+U*2.58]:[B.w+U*2.58,a],x:B.w/2,y:B.h*p[0],z:p[1]*Math.min(1.35,Math.min(B.w,B.h*.8)/(U*9.3))}};
 const SHOWS={
-yard:{ok:()=>yd.in>=1&&sn.mode==='idle'&&!sn.grab&&!(sn.hide>0)&&!sn.w&&!sn.q&&!music&&!(rain>0),cara:snC,l:[
+yard:{ok:()=>yd.in>=1&&sn.mode==='idle'&&!sn.grab&&!(sn.hide>0)&&!sn.w&&!sn.q&&!(sn.nx&&nextLine())&&!music&&!(rain>0),cara:snC,l:[
   // a line that ends where it began is a music box
   {T:10.4,go(s){s.c=[GW/2,GH*.53];s.r=Math.min(GW*.30,GH*.27,U*3.3);s.l={p:[],f:[],c:5,len:0,nf:U*.5,w:U*.62};s.stand=[s.c[0],s.c[1]+U*.4];s.u=0},run(s,t,dt){const[x,y]=s.c,at1=u=>[x+Math.sin(u*TAU)*s.r,y-Math.cos(u*TAU)*s.r],l=s.l;
     if(t<3.1){const u=clamp((t-.5)/2.5);hand(s,[[0,x,y-s.r+U],[.5,x,y-s.r,1],[3,x,y-s.r],[3.1,x,y-s.r]]);if(t>=.5){[s.h.x,s.h.y]=at1(ss(u));while(s.u<ss(u)){s.u=Math.min(ss(u),s.u+.02);addPoint(l,...at1(s.u))}}}
