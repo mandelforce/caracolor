@@ -339,12 +339,15 @@ On a bigger screen the animals grow a little, and most of the space becomes room
 - `sw.js`: keeps a copy on the phone for offline use. Change the name `N` with every update, or phones keep the old version. Sounds, icons and the face finder stay on the phone from one update to the next: change `S` too when one of them changes
 - `sounds/`: the recorded instruments of the piano, with their licence
 - `manifest.json`, `icon*.png`, `logo.png`: name and pictures
+- `share.jpg`: the picture a messenger shows next to a shared link. The text for it stands at the top of `index.html`. The phone does not keep this one, because the app never shows it
+
+The app needs a browser from about 2020 or later, and the beach on an iPhone or iPad needs iOS 15. A browser that cannot start the app shows a short message in the four languages instead of an empty page.
 
 Everything is saved only on the device itself, and nothing is sent anywhere. If the app is deleted, the gallery goes with it, so send the best pictures to Photos.
 
 ## Publishing
 
-Every change on `main` goes to https://mandelforce.github.io/caracolor/ (GitHub Pages) and, by encrypted FTP, to https://caracolor.es (all-inkl.com). `.github/workflows/caracolor-es.yml` does the upload with the repository secrets `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`, and then checks that the new version really shows. The FTP user must open straight into the folder of the domain. Nothing on the server is ever deleted. `.htaccess` sends www and http to the one address https://caracolor.es, because browsers keep pictures and castles per address.
+Every change on `main` goes to https://mandelforce.github.io/caracolor/ (GitHub Pages) and, by encrypted FTP, to https://caracolor.es (all-inkl.com). `.github/workflows/caracolor-es.yml` does the upload with the repository secrets `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`, and then checks that the new version really shows. The FTP user must open straight into the folder of the domain. Nothing on the server is ever deleted. `.htaccess` sends www and http to the one address https://caracolor.es, because browsers keep pictures and castles per address. It also sends the pages packed, at about a third of their size.
 
 ## Music
 

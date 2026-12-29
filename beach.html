@@ -119,7 +119,7 @@ function splash(ax,dest,p,size=.5){const P={air:.5,body:.5,drops:.5,len:.5,brigh
 const PA=(()=>{try{return parent!==window&&parent.CARABEACH||null}catch(e){return null}})();let OUT=null,PAUSED=false,AWAY=0,NAP=0;
 const $=i=>document.getElementById(i),cv=$('c'),gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});let W,H,D,S,V,buf,tex,old={},mesh=0;
 const tip=(t,s=6)=>{const e=$('tip');e.textContent=t;e.style.opacity=1;clearTimeout(tip.t);tip.t=setTimeout(()=>e.style.opacity=0,s*1000)};
-if(!gl)tip('The beach needs WebGL 2, which this browser does not offer.',1e5);
+if(!gl){let l='';try{l=localStorage.getItem('caracolor-lang')||''}catch(e){}tip({de:'Der Strand braucht einen neueren Browser. Alle anderen Abenteuer funktionieren.',es:'La playa necesita un navegador más nuevo. Las demás aventuras funcionan.',pt:'A praia precisa de um navegador mais novo. As outras aventuras funcionam.'}[l||String(navigator.language).slice(0,2)]||'The beach needs a newer browser. All the other adventures work.',1e5)}
 const HEAD='#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;\n',
 NOI=`float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
