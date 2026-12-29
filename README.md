@@ -41,7 +41,7 @@ The app always starts on the title screen. To get back there, hold the little ho
 
 In the garden, animals can also live in the house. Drag one onto it and it moves in, hat and all. Tap the house and one comes out again. The first one in is the first one out.
 
-At the beach a few children play along the lines, never more than four at once (five on a tablet). They are the children of the story house. Light, middle and dark skin tones take turns, and no child is there twice, nor two with the same hairstyle or the same colour of top. The children in a line stay the same when the app is opened again.
+At the beach a few children play along the lines, never more than four at once (five on a tablet). They are the children of the story house. Light, middle and dark skin tones take turns, and no child is there twice, nor two with the same hairstyle or the same colour of top. When there are a few, one of them usually comes in the wheelchair of the story house, never two at once. Touched, it rolls to and fro. The children in a line stay the same when the app is opened again.
 
 The garden has three places: the meadow, the beach and the snow. The round button in the top left corner shows the next one; tap it to go there. Each place keeps its own lines while the app is open. The places also change by themselves after a few minutes, or when Cara wanders off the edge.
 
