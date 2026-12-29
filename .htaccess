@@ -1,0 +1,19 @@
+# For caracolor.es (Apache at all-inkl.com). GitHub Pages does not read this file.
+DirectoryIndex index.html
+
+# One address only. Browsers keep pictures and castles per address, so www or http would look like an empty app,
+# and the camera and playing offline need https.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://caracolor.es%{REQUEST_URI} [R=302,L]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://caracolor.es%{REQUEST_URI} [R=302,L]
+</IfModule>
+
+# Always ask whether there is a newer version
+<IfModule mod_headers.c>
+Header set Cache-Control "no-cache"
+</IfModule>
+AddType application/json .json

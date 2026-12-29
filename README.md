@@ -288,6 +288,10 @@ On a bigger screen the animals grow a little, and most of the space becomes room
 
 Everything is saved only on the device itself, and nothing is sent anywhere. If the app is deleted, the gallery goes with it, so send the best pictures to Photos.
 
+## Publishing
+
+Every change on `main` goes to https://mandelforce.github.io/caracolor/ (GitHub Pages) and, by encrypted FTP, to https://caracolor.es (all-inkl.com). `.github/workflows/caracolor-es.yml` does the upload with the repository secrets `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`, and then checks that the new version really shows. The FTP user must open straight into the folder of the domain. Nothing on the server is ever deleted. `.htaccess` sends www and http to the one address https://caracolor.es, because browsers keep pictures and castles per address.
+
 ## Music
 
 The piano plays "Au clair de la lune", "Hot cross buns", "Mary had a little lamb", "Alle meine Entchen", "Old MacDonald", "Marcha soldado", Beethoven's "Ode to joy", "Frère Jacques", "Atirei o pau no gato" and "Twinkle, twinkle, little star". All of them are old enough to be free for everyone.
