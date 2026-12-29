@@ -65,16 +65,16 @@ When nobody has touched the screen for about 20 seconds, Cara hops over and show
 
 Touch the rainbow with the fingerprints on the title screen. You get a sheet of paper, seven pots of wet finger paint and a row of stickers.
 
-- Touch a pot to change colour, or slide from the pot straight onto the paper.
+- Touch a pot to change colour, or slide from the pot straight onto the paper. Touch the chosen pot again for a thin, medium or thick line.
 - A tap leaves a fingerprint. The paint smears, mixes (blue and yellow make green) and runs out on a long line.
 - Keep the finger on one spot and more and more paint runs out into a puddle.
 - Tap the bucket to make it small, medium or large. Carry it onto the paper and let go to pour out the chosen colour. Swipe it quickly and the paint splashes forward, the way you swiped. A faster swipe throws further.
 - Tap the arrow under the little house to take one step back. A second arrow then goes forward again. Hold the arrow and slide to move through many steps. A clean sheet can be taken back too.
 - Tap a sticker or drag it onto the paper. Drag it back to the tray to remove it.
-- Tap the sponge. It flies to Cara, and for a few seconds she cleans the paper. Drag her, or let her find the fullest spots herself. Rub the sponge over a sticker to wash it. Hold it for a second and the whole sheet is clean.
+- Tap the sponge. It flies to Cara, and for a few seconds she cleans the paper. Drag her, or let her find the fullest spots herself. Pull the sponge over the paper to wipe paint away, or rub it over a sticker to wash it. Hold it for a second and the whole sheet is clean.
 - Hold the page corner for a second for a clean sheet. With the corner and with the sponge, the finished painting goes to the exhibition.
 - Drag Cara the snail through the wet paint. She has no paint of her own, but she smears the colours into each other, and her shell takes the colour she crosses.
-- Hold Cara for a cuddle. She hides in her shell and hums, and hearts line up in a bow around the finger. Let go, and she pops out: peekaboo! The longer the cuddle, the more hearts and stars. This also works in the song meadow, and in the garden when she is resting. The little house is the way back to the title.
+- Hold Cara for a cuddle. She hides in her shell and hums, and hearts line up in a bow around the finger. Let go, and she pops out: peekaboo! The longer the cuddle, the more hearts and stars. This also works in the song meadow, the aquarium, the exhibition, at the piano and the drums, and in the garden when she is resting. The little house is the way back to the title.
 
 ### A painting grows again
 
@@ -116,7 +116,7 @@ Touch the music note with the dog and the frog on the title screen. Every colour
 - Tap an animal again to remove it. Drag it to move it.
 - Hold a microphone and speak, up to 2.5 seconds. Let go, and your voice is an instrument that sings high and low.
 - Tap Cara to go faster, then to let her sleep, then to start again. Hold her for a cuddle.
-- Tap the sponge and Cara washes the song away on her next round. Hold it for a second to clear everything at once.
+- Tap the sponge and Cara washes the song away on her next round. Pull it out to wash single notes away. Hold it for a second to clear everything at once.
 - The two arrows under the little house go a step back and forward, here and in the sound garden.
 
 Recordings stay on the phone.
@@ -132,7 +132,7 @@ Tap the flower button in the song meadow. The button with the coloured lines goe
 - Drag a flower onto the house and it moves in. Tap the house and it goes back to its own place. The first one in is the first one out.
 - Drag a flower into the tray to delete it.
 - A flower that is bumped too often curls up for a moment, so she never gets stuck.
-- Tap the sponge and Cara washes away the next flowers she touches. Hold it for a second to clear the whole sound garden.
+- Tap the sponge and Cara washes away the next flowers she touches. Pull it over a flower to wash that one away. Hold it for a second to clear the whole sound garden.
 
 ## The animal piano
 
@@ -144,7 +144,7 @@ Touch the piano with the chicken on the title screen. It has eight coloured keys
 - The two small sheets on the white bar show the song before and the song after. Swiping the sheet works too. The shortest and easiest songs come first, the long ones last.
 - The lower row chooses the sound: piano, soft electric piano (the star), harp, guitar, organ (the cloud), recorder, accordion, or the animals, with a different one on every key. Tablets, and phones held sideways, also have a singing voice. Sideways on a phone the sounds stand in two columns on the right.
 - Slide a finger over the keys to play them all. Several fingers can play at once.
-- The sheet with Cara's shell is empty. It writes down whatever is played, up to 48 notes, and the blue button plays it back. The sponge washes it clean.
+- The sheet with Cara's shell is empty. It writes down whatever is played, up to 48 notes, and the blue button plays it back. Tap the sponge to wash it clean, or pull it over single notes.
 - Tap the heart to keep a melody of three notes or more. This works on the song sheets too: play something else than the song, and the heart lights up and keeps what was just played. After a pause of six seconds a new tune begins, and turning the sheet forgets it. The kept melody gets a pink sheet with a friend of its own, a frog or a kitten for example, and hangs just before the empty sheet. It can be played along like any other song. Twelve fit. To delete one, hold the sponge in its corner for a second.
 - On the empty sheet and the pink ones, the two arrows under the little house go a step back and forward: one note at a time, and a washed, kept or deleted melody too.
 - Tap a note on the sheet to hear it. Tap the animal in the picture and it answers.
@@ -158,7 +158,7 @@ Touch the drums on the title screen. Four smiling drums, two flowers that ring l
 - Tap a friend in the tray and it plays its own beat, from the slow turtle to the quick chicken. Tap it again to stop.
 - The line at the top shows the beat: eight dots, each with a picture of the drum to play. Cara slides over them, and a white ring closes around the next drum. Whoever plays along with her gets stars and a high jump. There are no wrong notes.
 - Make your own beat: play a drum, then tap a dot to put it there. Tap the dot again to take it away.
-- Tap Cara to go faster, then to let her sleep, then to start again. The sponge washes the line clean. Hold it for a second to clear all eight dots at once.
+- Tap Cara to go faster, then to let her sleep, then to start again. Hold her for a cuddle. The sponge washes the line clean. Pull it over single dots to wash only those. Hold it for a second to clear all eight dots at once.
 - Four sets of sounds: drums, animals, the kitchen and water.
 - The two arrows under the little house go a step back and forward in the beat.
 
