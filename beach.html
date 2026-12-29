@@ -492,12 +492,14 @@ function findStep(){for(const C of castles){if(S.t%3===0)for(const L of C.loot)i
   for(const f of finds){f.t++;if(f.drag){if(held(f))continue;f.fly=1;f.vx=f.vy=f.vz=f.w=0}if(f.on){if(stuck(f)&&!waves.some(w=>!w.hold&&Math.abs(f.z-w.pos)<4&&f.y<S.b[Math.round(f.z)*S.nx+Math.round(f.x)]+wAmp(w,f.z))){f.r+=(f.r1-f.r)*.2;continue}f.on=null;f.fly=1;f.t=0;f.vx=rnd(-.12,.12);f.vy=rnd(.15,.35);f.vz=camZ()*rnd(.10,.22);f.w=rnd(-.1,.1)}f.hop=Math.max(0,f.hop-1);const X=Math.max(1,Math.min(S.nx-2,Math.round(f.x))),Z=Math.max(1,Math.min(S.ny-2,Math.round(f.z)));
     if(f.k==='cara'){const g=f.g0;if(f.t<0)continue;const up=f.t<34?ssm(f.t/34):f.t>f.end?1-ssm((f.t-f.end)/40):1;f.y=Math.max(g,Math.min(g+9,hAt(X,Z)))+f.s*.62*up-(1-up)*f.s*1.3+(f.hop?Math.abs(Math.sin(f.hop*.2))*4:0);f.r=Math.sin(f.t*.11)*.07;f.up=up;if(f.t===8){dust(f.x,g+2,f.z+camZ()*3,16,.4);chime(1)}if(f.t>f.end+42)f.gone=1;continue}
     const g=hAt(X,Z)+f.s*.80;for(const w of waves)if(!w.hold&&Math.abs(f.z-w.pos)<4&&wAmp(w,f.z)>4){f.fly=1;f.vz=.35+.4*w.A/WMAX;f.vy=.25+w.A*.008;f.vx=rnd(-.2,.2);f.w=rnd(-.09,.09)}
-    if(f.fly){f.vy-=.035;f.x+=f.vx;f.y+=f.vy;f.z+=f.vz;f.r+=f.w;f.x=clX(f.x);f.z=clZ(f.z);if(f.y<g&&f.vy<0){f.y=g;if(f.vy<-.35){f.vy*=-.38;f.vx*=.5;f.vz*=.5;f.w*=.4;pat(.10)}else{f.fly=0;f.r=Math.atan2(Math.sin(f.r),Math.cos(f.r));f.t=0}}}
+    if(f.fly){f.vy-=.035;f.x+=f.vx;f.y+=f.vy;f.z+=f.vz;f.r+=f.w;f.x=clX(f.x);f.z=clZ(f.z);if(f.y<g&&f.vy<0){f.y=g;if(f.vy<-.35){f.vy*=-.38;f.vx*=.5;f.vz*=.5;f.w*=.4;pat(.10)}else{f.fly=0;f.r=Math.atan2(Math.sin(f.r),Math.cos(f.r));f.t=0;if(f.mine){f.mine=0;alike(f)}}}}
     else{f.y+=(g-f.y)*.3;f.r+=(Math.sin(f.t*.04+f.x)*.06-f.r)*.12;
       // the crab goes sideways, in little hops
       if(f.k==='crab'){const q=f.t%260;if(q>70&&q<(f.run?230:150)){f.x+=f.d*(f.run?.34:.17);f.y+=Math.abs(Math.sin(q*.42))*.9;f.r=Math.sin(q*.42)*.10;if(f.x<=13||f.x>=S.nx-14)f.d*=-1}else if(q===0){f.run=0;if(Math.abs(f.x-S.nx/2-fx)>half()*.7)f.d=f.x>S.nx/2+fx?-1:1;else if(Math.random()<.5)f.d*=-1}}}
     if(f.out){f.s*=.93;if(f.s<.4)f.gone=1}}
   finds=finds.filter(f=>!f.gone)}
+// shells next to shells, stars next to stars: the ones that belong together hop one after another, with one note for each
+function alike(f){const kind=q=>q.k.replace(/\d+$/,''),G=[f];for(const a of G)for(const b of finds)if(!G.includes(b)&&!b.on&&!b.drag&&!b.out&&kind(b)===kind(f)&&Math.hypot(a.x-b.x,a.z-b.z)<20)G.push(b);if(G.length<2)return;G.sort((a,b)=>a.x-b.x);G.slice(0,10).forEach((q,i)=>setTimeout(()=>{if(q.gone||q.on||q.drag||!finds.includes(q))return;q.fly=1;q.vx=q.vz=q.w=0;q.vy=.5;note(60+[0,2,4,5,7,9,11,12,14,16][i],.11,.32)},140+i*230));if(G.length>3)setTimeout(()=>chime(1),260+Math.min(10,G.length)*230)}
 const ssm=k=>{k=sat(k);return k*k*(3-2*k)};
 // Cara was in there all along
 function peek(C){C.cara=0;const x=C.X+rnd(-.12,.12)*C.w,z=C.Z+camZ()*(C.dep*.45+3);finds=finds.filter(f=>f.k!=='cara');finds.push({k:'cara',x,z,g0:S.b[Math.round(z)*S.nx+Math.round(x)],y:-20,r:0,s:9,hop:0,t:waves.length?-110:-26,end:270})}
@@ -595,7 +597,7 @@ function carry(l){const o=l.o,pin=isPin(o.k),y=l.y-(pin?12:Math.min(26,(l.up=(l.
   const q=hit(l.x,y),j=Math.round(clZ(q[1]))*S.nx+Math.round(clX(q[0]));if(q.length<4&&q[0]>9&&q[0]<S.nx-10&&q[1]>S.shore+3&&q[1]<S.ny-8){o.x=q[0];o.z=q[1];o.y=S.h[j]+(pin?-.4:o.s*.8);return}
   const C=nearCastle(l.x,l.y),r=ray(l.x,y),z=C?C.Z:S.shore+fz,t=(z-V.e[2])/r[2];o.x=clX(V.e[0]+r[0]*t);o.z=clZ(z);o.y=V.e[1]+r[1]*t}
 function setDown(l){const o=l.o,pin=isPin(o.k);o.drag=null;if(l.s){if(pin){o.C=l.s[1];o.on=1;o.gr=0;o.lie=0;o.pl=0}else{o.on=l.s[1];o.fly=0;o.r1=rnd(-.3,.3)}pat(.2);o.bump=10}
-  else if(pin){o.a=null;o.on=0;o.lie=0;o.pl=1;o.vx=o.vy=o.vz=o.w=0}else{o.on=null;o.fly=1;o.vx=o.vy=o.vz=0;o.w=0;o.t=0}
+  else if(pin){o.a=null;o.on=0;o.lie=0;o.pl=1;o.vx=o.vy=o.vz=o.w=0}else{o.on=null;o.fly=1;o.vx=o.vy=o.vz=0;o.w=0;o.t=0;o.mine=1}
   const q=toys.filter(t=>t.kid&&t.on);if(q.length>24)Object.assign(q[0],{a:null,gr:0,C:null});const f=finds.filter(f=>f.on);if(f.length>16){f[0].on=null;f[0].fly=1;f[0].vx=f[0].vz=0;f[0].vy=.2;f[0].w=.05;f[0].out=1}}
 function newDeco(l){const k=DECO[deco];let o;if(isPin(k)){o={k,x:0,y:-50,z:0,on:0,r:0,r0:rnd(-.08,.08),t:0,kid:1};o.r=o.r0;toys.push(o)}else{const v=k==='star0'?['star0','star1','star2']:['shell0','shell1','shell2'];o={k:v[Math.random()*3|0],x:0,y:-50,z:0,r:0,s:4.2,hop:0,d:1,t:0};finds.push(o)}l.o=o;o.drag=l;l.k='carry';l.up=18;carry(l)}
 // something that is already there: lying shells always, planted things only with the decorating tool
@@ -805,7 +807,7 @@ function start(d){setup();const was=unpack(d);if(!was){size();for(let i=0;i<240;
 const ready=gl?PA&&PA.kept?PA.kept().then(start):Promise.resolve(start()):Promise.resolve();
 window.BEACH={keep,get castles(){return castles},get bodies(){return bodies},get balls(){return balls},get toys(){return toys},get plops(){return plops},throwBall,drop4,surge,get waves(){return waves},get finds(){return finds},get cara(){return cara},setNight(v){night=nightTo=v},get night(){return night},get flies(){return flies},skin,settle,setTool(t){tool=t;trayShow()},get tool(){return tool},get S(){return S},get V(){return V},get air(){return air},get runs(){return runs},get streams(){return streams},setFlip(v){flip=v;yk=v;camera()},get yk(){return yk},get pats(){return pats3},look,setTr(v){tr=v},FR,get fx(){return fx},get fz(){return fz},set vk(v){vk=v;camera()},get vk(){return vk},aim,get D(){return D},step,fly,hands,F,draw,ground,hit,get E(){return E}};
 // ---- inside the app: the little house, held for a second, and going to sleep while another room is open
-if(PA){const h=$('home'),st=document.documentElement.style;h.hidden=false;document.body.classList.add('in');h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();wake2();pat(.16)});holdBtn(h,{T:HOLD,done:()=>PA.home(),early:holdBack});
+if(PA){const h=$('home'),st=document.documentElement.style;h.hidden=false;document.body.classList.add('in');h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();wake2();pat(.16)});holdBtn(h,{T:HOLD,done:()=>PA.home(),early(){holdBack();PA.hint&&PA.hint()}});
   h.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});h.addEventListener('keydown',e=>{if(e.key==='Enter')PA.home()});
   // Cara shows a trick when nobody has touched anything for a while. The app draws it on top and needs to know where things are
   for(const n of['pointerdown','pointerup','pointercancel'])addEventListener(n,e=>PA.touch(e.pointerId,n==='pointerdown',e.isPrimary),true);

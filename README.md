@@ -37,13 +37,17 @@ When the garden gets full, a sponge floats by in a bubble. Tap it and Cara washe
 
 After about eight minutes it gets dark, and the garden goes to sleep with a lullaby. Tap the moon next to the little house and it is morning again. Once it has been fully dark for a few seconds, a touch anywhere does the same. If nobody touches the screen, it stays night. Opening the garden again always starts in daylight.
 
-The app always starts on the title screen. To get back there, hold the little house in the top right corner for a second. Everything that wants to be held shows it the same way: a ring around the finger fills up, soft notes climb, and a little pling says that it is done. Let go too early and the ring springs back and the button wiggles. On things that delete the ring is red. The garden, the painting and the song are kept.
+The app always starts on the title screen. To get back there, hold the little house in the top right corner for a second. Everything that wants to be held shows it the same way: a ring around the finger fills up, soft notes climb, and a little pling says that it is done. Let go too early and the ring springs back and the button wiggles. A short tap on the little house also says in words that it wants to be held. On things that delete the ring is red. The garden, the painting and the song are kept.
 
 In the garden, animals can also live in the house. Drag one onto it and it moves in, hat and all. Tap the house and one comes out again. The first one in is the first one out.
 
 At the beach a few children play along the lines, never more than four at once (five on a tablet). They are the children of the story house. Light, middle and dark skin tones take turns, and no child is there twice, nor two with the same hairstyle or the same colour of top. The children in a line stay the same when the app is opened again.
 
 The garden has three places: the meadow, the beach and the snow. The round button in the top left corner shows the next one; tap it to go there. Each place keeps its own lines while the app is open. The places also change by themselves after a few minutes, or when Cara wanders off the edge.
+
+### A seed that needs days
+
+In the bottom right corner of the meadow lies a seed. A drop above it asks for water. One tap brings a small rain cloud, and something new grows: a sprout, leaves, a bud, and on the fifth day a flower. After that two more flowers open, and later every watering brings butterflies. It drinks once a day. A second tap makes it sway, and a moon and a sun say: tomorrow again. It never withers, however long nobody comes. The code is under `sdTap` and `sdDraw` in `index.html`.
 
 ## Cara shows how
 
@@ -69,6 +73,10 @@ Touch the rainbow with the fingerprints on the title screen. You get a sheet of 
 - Hold the page corner for a second for a clean sheet. With the corner and with the sponge, the finished painting goes to the exhibition.
 - Drag Cara the snail through the wet paint. She has no paint of her own, but she smears the colours into each other, and her shell takes the colour she crosses.
 - Hold Cara for a cuddle. She hides in her shell and hums, and hearts line up in a bow around the finger. Let go, and she pops out: peekaboo! The longer the cuddle, the more hearts and stars. This also works in the song meadow, and in the garden when she is resting. The little house is the way back to the title.
+
+### A painting grows again
+
+After every stroke the table takes a small photo, at most 30 for one picture. In the exhibition, tap a painting and then the green button: it paints itself again, stroke by stroke. Pictures from before version 73 have no such photos and no green button.
 
 ### Paint a fish
 
@@ -192,6 +200,30 @@ Touch the little house on the title screen to play house. The tray has seven gro
 - **Step back:** the arrow under the little house is always there and goes a step back, also to the place where everybody was before. It is pale when there is nothing to take back. A second arrow goes forward again.
 - **Go places:** living room, kitchen, bedroom, playroom, kindergarten, garden, street, beach and snow. Dolls and animals come along with what they wear and hold. Everything else waits in its own place.
 
+### The story book
+
+The book button under the moon opens a book. It holds scenes from the rooms, one after another, so that small scenes become a bigger story.
+
+- **Add a scene:** the room as it is now shines through the empty page. Tap the plus and it is in the book. Go back with the round picture top left, change the room, and add the next one.
+- **Tell it:** tap the microphone, tell what happens, tap again to stop (15 seconds at most). After that a tap plays the voice, and holding the microphone records it anew.
+- **Listen:** the green button plays all pages one after another, with the child's voice. Pages without a voice stay for a few seconds and get two soft notes. A tap turns the page.
+- **Change it:** the pencil opens the scene as a room to play in. The book button, now with a yellow ring, puts it back into the book. The rooms of the house stay as they were.
+- **Order:** drag the small pictures. Hold the bin (red ring, 1.5 seconds) to throw a page away.
+
+There are three books with ten pages each. Pictures and voices stay on the device and are part of the copy in the grown-ups' corner. When the microphone is switched off there, its button is gone. The code is under `openBook` in `index.html`.
+
+### Hide and seek
+
+The button with Cara's eyes, under the book: Cara hides behind furniture, trees or the edge of the room, giggles and peeks out. Tap her: hearts, and she hides again. The longer it takes, the further she looks out, and after a while she comes out by herself. Tap the button again to stop. There are no points.
+
+### Tea for everybody
+
+Whoever is at the table and has no cup dreams of one now and then. Every cup that is given counts by itself: one note and one number for each guest. When all have one, they cheer. Nobody has to finish it.
+
+### Own paintings on the wall
+
+The living room shows the child's own paintings, the ones with a heart first. A tap brings the next one.
+
 ## The aquarium
 
 Touch the fish bowl on the title screen. The tray has swimmers, things for the sand, fish food and a sponge.
@@ -224,6 +256,10 @@ Touch the sandcastle on the title screen. A castle of wet sand is waiting, and i
 
 Hold the little house for a second to go back to the title. The castles stay as they are, also when the app is closed and opened again: broken walls, drip towers, holes, flags and shells. Only the flag for a fresh beach clears everything.
 
+### What belongs together
+
+Put a shell next to shells, or a starfish next to starfish: they hop one after another, with one note for each. The code is under `alike` in `beach.html`.
+
 ## For grown-ups
 
 Hold the three small dots on the title for a second.
@@ -235,6 +271,11 @@ A short tap on the dots opens nothing, it only says that they want to be held.
 - While Cara sleeps, a touch only lights a little star. Hold the small moon to give 5 more minutes or to wake her. After three hours the next touch starts a new playtime. Closing the app does not wake her, and does not stop the time.
 - **Volume:** quiet, medium or full, for every sound in the app. The volume of the device comes on top.
 - **A copy of everything:** "Save a copy" puts all pictures, tunes and adventures into one file: the garden, the painting table, the story house, the beach castles, the aquarium with the painted fish, the piano melodies, the drum beats, the sound garden with the recorded voices, and the photo stickers. It opens in any browser and shows the pictures. "Bring a copy back" first hangs up the pictures and tunes that are missing and never pushes anything off the wall. Then it asks before it puts the adventures back, because they replace what is there now. Use it when the app moves to a new phone or a new address: browsers keep everything per address, so nothing moves by itself. The file can hold photos and voices of the child, so keep it somewhere private.
+
+- **Camera, microphone and calm mode:** three switches. A camera or microphone that is switched off here is never asked for, but a photo can still be chosen from the library. Calm mode has fewer sparkles and no flashes, the fish swim more slowly, and the garden stays in one place. Without a choice it follows the device's setting for less movement.
+- **Language:** English, German, Spanish or Portuguese for everything a grown-up reads. It starts in the language of the device. The words are in `TEXT` in `index.html`.
+
+When the browser loses its way to the saved pictures, as iPhones sometimes do after a while in the background, the app opens it again by itself.
 
 ## Full screen
 
@@ -273,7 +314,7 @@ Touch the picture frame with the red ribbon on the title screen. A red ribbon ha
 - The camera button in the aquarium and in the story house takes a picture for the wall.
 - Swipe along the wall. Tap a picture to see it big. There you can give it a heart, hold the arrow to send it to Photos or to someone, or hold the bin for a second and a half to delete it.
 - The brush in the big picture puts a copy on the painting table. The paint is still wet and the stickers are loose. The original stays on the wall, and so does the painting that was on the table. Photos get face paint.
-- 40 pictures and 30 tunes fit in. After that the oldest one without a heart makes room.
+- 40 pictures and 30 tunes fit in. After that the oldest one without a heart makes room. Hearts are never thrown away, and the newest picture always stays: with many hearts the wall gets longer.
 
 **The DJ desk**
 
@@ -287,13 +328,13 @@ A melody or a sound garden becomes a record when the child leaves it, or when th
 
 ## Tablets
 
-On a bigger screen the animals grow a little, and most of the space becomes room to play. The melody has 12 or 16 steps instead of 8 or 12, the sound garden holds 32 flowers, the aquarium holds more fish, and ten fingers can play at once, so two children can share it. It works upright, sideways and in split screen. On a slow device the app lowers the sharpness by itself.
+On a bigger screen the animals grow a little, and most of the space becomes room to play. The melody has 12 or 16 steps instead of 8 or 12 (a song made sideways keeps all its steps when the device is turned), the sound garden holds 32 flowers, the aquarium holds more fish, and ten fingers can play at once, so two children can share it. It works upright, sideways and in split screen. On a slow device the app lowers the sharpness by itself. When nobody has touched the screen for 15 seconds, it draws half as many pictures and saves battery.
 
 ## Files
 
 - `index.html`: the whole app except the beach, with no libraries and no build step
 - `beach.html`: the sandcastle beach. The app opens it as a room of its own
-- `sw.js`: keeps a copy on the phone for offline use. Change the name in the first line with every update, or phones keep the old version
+- `sw.js`: keeps a copy on the phone for offline use. Change the name `N` with every update, or phones keep the old version. Sounds, icons and the face finder stay on the phone from one update to the next: change `S` too when one of them changes
 - `sounds/`: the recorded instruments of the piano, with their licence
 - `manifest.json`, `icon*.png`, `logo.png`: name and pictures
 
