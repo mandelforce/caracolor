@@ -339,7 +339,7 @@ function titleStep(dt){
   trail(ttl.s);for(const f of ttl.s.f){f.t+=dt;f.b=Math.max(0,f.b-dt*1.7);put(kindOf(f),f.x,f.y,Math.sin(time*1.3+f.x)*.08+f.r,pop(f.t*2.2)*f.z)}
   // a letter in the middle of its trick lies on top of the others
   for(const up of[0,1])ttl.L.forEach((l,i)=>{if((l.a!=null&&time-l.a<TRICK)==up)letter(l,i,clamp((ttl.t-.35-i*.24)/.55))});
-  drawBtn();{const I=insets();g.fillStyle='#00000038';g.font='600 10px ui-rounded,system-ui,sans-serif';g.textAlign='left';g.fillText('79',I.l+10,H-Math.max(7,I.b*.45))}const rd=sn.rd;sn.rd=null;drawSnail();sn.rd=rd;specks(dt)}
+  drawBtn();{const I=insets();g.fillStyle='#00000038';g.font='600 10px ui-rounded,system-ui,sans-serif';g.textAlign='left';g.fillText('80',I.l+10,H-Math.max(7,I.b*.45))}const rd=sn.rd;sn.rd=null;drawSnail();sn.rd=rd;specks(dt)}
 function begin(){if(!ttl||ttl.out)return;ttl.out=.001;sn.w=null;sn.t=0;sn.hap=1.4;idle=0;
   ttl.L&&ttl.L.forEach((l,i)=>{pluck(i,.15,.001+i*.055);fly.push({x:l.x+l.w/2,y:l.y-ttl.S*.5,d:.15+i*.05,t:0,k:i%4,p:i,vx:rnd(-.6,.6)*U,vy:-rnd(1.1,1.9)*U})});
   if(ttl.s&&ttl.s.len>U*2&&strokes.filter(s=>!s.dead).length<5){strokes.push(ttl.s);sn.q=ttl.s}}
@@ -3094,7 +3094,7 @@ function openPanel(){if(panel)return;const P=panel=document.createElement('div')
   for(const n of['pointerdown','pointermove','pointerup','pointercancel','touchstart','touchmove','touchend'])P.addEventListener(n,e=>e.stopPropagation());for(const n of['selectstart','contextmenu'])P.addEventListener(n,e=>{const q=e.target;if((q.closest?q:q.parentNode).closest('.addr'))e.stopPropagation()});
   // the pages behind the corner: about, and legal, which opens from both. Back goes where the grown-up came from
   P.way=[];const show=w=>{const i=$('.info'),on=w[w.length-1],from=P.way.length>w.length?P.top:0;if(P.way.length<w.length)P.top=P.scrollTop;P.way=w;if(on)i.innerHTML=on==='legal'?LEGAL():ABOUT();i.hidden=!on;$('.card').hidden=!!on;(on?i:$('.card')).focus({preventScroll:true});P.scrollTop=from};
-  const close=()=>{clearInterval(P.iv);P.remove();panel=null;if(LINK.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}},look=()=>{const x=tx(),left=bd?bd.end-Date.now():0,z=bd&&bd.z;$('.bt').textContent=!bd?x.pick:z?x.asleep:left>0?x.dusk(left>9e4?Math.round(left/6e4):1):x.dark;
+  const close=()=>{clearInterval(P.iv);P.remove();panel=null;if(LINK.test(location.hash))noHash()},look=()=>{const x=tx(),left=bd?bd.end-Date.now():0,z=bd&&bd.z;$('.bt').textContent=!bd?x.pick:z?x.asleep:left>0?x.dusk(left>9e4?Math.round(left/6e4):1):x.dark;
     $('.t').hidden=!!z;$('.r').hidden=!bd;$('.off').textContent=z?x.wake:x.off;P.querySelectorAll('.v button').forEach((b,i)=>b.setAttribute('aria-pressed',i===volN));P.querySelectorAll('.l button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang()));P.querySelectorAll('.w button').forEach(b=>{const k=b.dataset.w,on=k==='cam'?!noCam:k==='mic'?!noMic:!!calm;b.setAttribute('aria-checked',on);b.innerHTML=x[k]+'<br><small>'+(on?x.on:x.offS)+'</small>'})};
   P.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===P||b&&b.className==='x'){close();return}if(!b)return;if(b.className==='copy'){copyMail(b.parentNode);return}if(b.className==='about'||b.className==='legal')return show([...P.way,b.className]);if(b.className==='back')return show(P.way.slice(0,-1));if(b.dataset.m){const z=bd&&bd.on;bedIn(+b.dataset.m);wake();if(z){close();return}}else if(b.className==='off'){const z=bd&&bd.z;bedOff();if(z){close();return}}else if(b.dataset.v){setVol(+b.dataset.v);audio();if(ax&&!asleep())for(const[i,m]of[0,4,7].entries())tone(hz(60+m),{at:.08+i*.14,v:.2,d:.9})}
     else if(b.dataset.l){if(P.busy||P.back||moved)return;const y=P.scrollTop;langN=b.dataset.l;setOpt('lang',langN);pageLang();draw();P.scrollTop=y;ready()}
@@ -3103,9 +3103,17 @@ function openPanel(){if(panel)return;const P=panel=document.createElement('div')
   const ask=r=>{P.back=r;$('.q').hidden=!r;$('.s').hidden=!!r};
   // the whole copy is made ready now, because a phone only opens its share sheet straight after a tap
   const ready=()=>{look();say('…');(P.pack=P.pack||galLoad().then(packRooms).catch(()=>null)).then(R=>{if(panel!==P||P.back||P.busy)return;P.rooms=R;const n=gal.p.length+gal.s.length,x=tx();$('.save').disabled=!n&&!R;say((dbFull?x.full+' ':'')+(n||R?x.only(held(gal.p.length,gal.s.length,R))+(onApple()&&!alone()?' '+x.safari:''):x.nothing))})};
-  P.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.body.appendChild(P);ready();P.iv=setInterval(look,1000);$('.card').focus({preventScroll:true});P.show=show}
+  P.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.body.appendChild(P);ready();P.iv=setInterval(look,1000);$('.card').focus({preventScroll:true});P.show=show;P.shut=close}
+const noHash=()=>{try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}};
 // caracolor.es/#privacy (or #legal) opens that page straight away, so that the link can be given to somebody
 const LINK=/^#(privacy|legal)$/,openLink=()=>{if(!LINK.test(location.hash))return;openPanel();if(!panel.way.includes('legal'))panel.show(['legal'])};addEventListener('hashchange',openLink);
+// ---- the back button of an Android phone. While something is open, one extra step lies in the browser's history, and going back takes it away: the grown-ups' corner closes, an adventure goes to the title. On the title there is no extra step, so back leaves the app as usual.
+// The browser only counts a step that was added after a touch. Never on an iPhone or iPad: there the step would switch on the swipe from the edge, and painting would throw the child out
+const BACK=!APPLE&&!/^iP/.test(navigator.platform)&&(/Android/.test(navigator.userAgent)||/^Linux/.test(navigator.platform)&&navigator.maxTouchPoints>0);let stepT=0,stepOwn=0;
+const anyOpen=()=>!!panel||!ttl||!!ttl.out,stepIn=()=>!!(history.state&&history.state.cara);
+function backTick(){if(stepOwn){if(performance.now()-stepOwn>1500)stepOwn=0;return}const o=anyOpen(),h=stepIn();try{if(o&&!h&&stepT)history.pushState({cara:1},'');else if(!o&&h){stepOwn=performance.now();history.back()}}catch(e){}}
+if(BACK){for(const n of['pointerup','keydown'])addEventListener(n,()=>stepT=1,true);setInterval(backTick,150);
+  addEventListener('popstate',()=>{const own=stepOwn;stepOwn=0;if(stepIn())return;stepT=0;if(!own&&anyOpen()){if(panel)panel.shut();else goHome()}if(!panel&&LINK.test(location.hash))noHash()})}
 // ---- the rooms: everything the adventures keep, besides the gallery
 const LSK=['snail-garden',...['lang','nocam','nomic','calm','story','stove','gramo','tank','drums','piano','song','song-pads','song-garden','song-house','song-mode','seed'].map(k=>'caracolor-'+k)],DBK=['sheet','face','faces','voice0','voice1','fish','beach','book'],BIN={Uint8Array,Uint8ClampedArray,Int8Array,Int16Array,Uint16Array,Int32Array,Uint32Array,Float32Array,Float64Array};
 const b64=u=>u.length?new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.slice(r.result.indexOf(',')+1));r.onerror=()=>no(r.error);r.readAsDataURL(new Blob([u]))}):Promise.resolve('');
