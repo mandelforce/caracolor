@@ -1,5 +1,6 @@
-The eight recordings in this folder are single notes. The piano comes from the Fluid (R3) GM SoundFont, the others from MuseScore_General, which is based on it.
-They were cut, evened out in loudness and saved as MP3 for this app.
+The eight instruments in this folder are single notes. The piano comes from the Fluid (R3) GM SoundFont, the others from MuseScore_General, which is based on it.
+The three files that start with "drums-" are single drum sounds from MuseScore_General (Power, TR-808 and Electronic kits).
+All were cut, evened out in loudness and saved as MP3 for this app. Some drums were made warmer, and the electronic snare got some extra noise.
 
 MuseScore_General_HQ SoundFont (MIT, parts PD or CC0):
 
