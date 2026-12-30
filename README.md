@@ -159,7 +159,7 @@ Touch the drums on the title screen. Four smiling drums, two flowers that ring l
 - The line at the top shows the beat: eight dots, each with a picture of the drum to play. Cara slides over them, and a white ring closes around the next drum. Whoever plays along with her gets stars and a high jump. There are no wrong notes.
 - Make your own beat: play a drum, then tap a dot to put it there. Tap the dot again to take it away.
 - Tap Cara to go faster, then to let her sleep, then to start again. Hold her for a cuddle. The sponge washes the line clean. Pull it over single dots to wash only those. Hold it for a second to clear all eight dots at once.
-- Four sets of sounds: drums, animals, the kitchen and water.
+- Seven sets of sounds: the soft garden drums, a real recorded drumset (red drums and golden cymbals), a classic drum machine (the box with the coloured keys), electronic drums from the eighties with a hand clap (the glowing pads), animals, the kitchen and water.
 - The two arrows under the little house go a step back and forward in the beat.
 
 - The button at the top left, with the shell and the hand, is for playing together with Cara.
